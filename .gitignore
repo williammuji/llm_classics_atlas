@@ -2,3 +2,5 @@ papers/*.pdf
 slides/*.pptx
 slides/*.pdf
 .DS_Store
+tmp/
+.DS_Store
