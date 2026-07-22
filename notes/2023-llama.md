@@ -102,8 +102,8 @@ SwiGLU(x)  = (swish(xW1) ⊙ xW3) W2
 
 左侧把 13B/1T 与 GPT-3 175B/300B 画成“更小模型、更多 token、推理更便宜”的对照；右侧展示公开数据混合与 RMSNorm/SwiGLU/RoPE 配方；底部明确 MMLU 反例和研究许可边界。
 
-- 原创图：[LLaMA：训练更久，换取更便宜的长期推理](../assets/figures/2023-llama-data-scale.png)
-- 可编辑源文件：`assets/diagrams/2023-llama-data-scale.svg`
+- 原创图：[LLaMA：训练更久，换取更便宜的长期推理](../deck/assets/diagrams/2023-llama-data-scale.svg)
+- 图文件：`deck/assets/diagrams/2023-llama-data-scale.svg`
 - 论文原图备选：Fig. 1（训练曲线）、Table 2（尺寸）、Table 3/9（常识/MMLU）。
 
 ## 附：分享时的三句防误读

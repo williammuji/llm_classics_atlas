@@ -48,7 +48,7 @@
 ## 9. 幻灯片保留的一张图
 
 > 如果 slides 里只能放一张图,放哪张?是论文原图(标注出处)还是需要原创重画?
-> 图文件路径:`assets/figures/xxx.png`
+> 图文件路径:`deck/assets/diagrams/xxx.svg`
 
 ## 附:金句摘录与个人疑问
 

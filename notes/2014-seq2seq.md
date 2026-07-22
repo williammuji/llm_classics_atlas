@@ -87,8 +87,8 @@ P(y_1,...,y_T' | x_1,...,x_T)
 
 **原创重画“固定向量瓶颈”图**:左侧 Encoder 把 8–10 个源 token 全部挤入一个红色窄口 `v`,右侧 Decoder 再逐词吐出目标句;在源句倒序处标注“optimization trick:25.9→30.6 BLEU”。下一页用 Bahdanau 的多条动态读取路径把红色窄口打开,两页连播即可形成 W2 的核心叙事。
 
-- W2 原创对比图:[从固定瓶颈到动态注意力](../assets/figures/2015-bahdanau-attention-bottleneck.png)
-- 可编辑源文件:`assets/diagrams/2015-bahdanau-attention-bottleneck.svg`
+- W2 原创对比图:[从固定瓶颈到动态注意力](../deck/assets/diagrams/2015-bahdanau-attention-bottleneck.svg)
+- 图文件:`deck/assets/diagrams/2015-bahdanau-attention-bottleneck.svg`
 - 原论文可作依据:Fig.1(架构)、Table 1(34.81 BLEU);分享时建议重画而非直接截图。
 
 ## 附:金句摘录与个人疑问

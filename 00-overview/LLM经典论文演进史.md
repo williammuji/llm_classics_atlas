@@ -69,7 +69,7 @@ timeline
 - **相对前作**:把"词是离散符号"变成"词是可学习的向量",相似词自动共享统计强度。
 - **后续影响**:embedding 概念的源头;今天所有 LLM 的第一层仍然是它。
 - **局限**:训练极慢,窗口固定,无法建模长依赖。
-- **幻灯片一张图**:[W1 原创架构图](../assets/figures/2003-nnlm-architecture.png):查表 → 拼接 → softmax,标出"embedding 在这里诞生"。
+- **幻灯片一张图**:[W1 原创架构图](../deck/assets/diagrams/2003-nnlm-architecture.svg):查表 → 拼接 → softmax,标出"embedding 在这里诞生"。
 
 ### [P0-02] Efficient Estimation of Word Representations (Word2Vec, 2013) — Mikolov et al.
 
@@ -84,7 +84,7 @@ timeline
 - **相对前作**:证明"简单目标 + 海量数据"胜过"复杂模型 + 小数据"——这是 Scaling 思想的第一次预演。
 - **后续影响**:词向量成为 NLP 标配;"预训练表示 + 下游任务"的雏形。
 - **局限**:一词一向量,无法处理一词多义;表示是静态的、与上下文无关。
-- **幻灯片一张图**:[W1 原创类比图](../assets/figures/2013-word2vec-analogy.png):king/queen/man/woman 平行四边形 + CBOW/Skip-gram 结构。
+- **幻灯片一张图**:[W1 原创类比图](../deck/assets/diagrams/2013-word2vec-analogy.svg):king/queen/man/woman 平行四边形 + CBOW/Skip-gram 结构。
 
 **P1 扩展**:[✅ GloVe 扫读卡](../notes/2014-glove-p1.md)(2014, 全局共现矩阵视角)。
 
@@ -106,7 +106,7 @@ timeline
 - **相对前作**:并非最早的 Encoder-Decoder;关键推进是用大规模深层 LSTM、直接解码与倒序 trick 把这条路线做成完整主系统。
 - **后续影响**:今天 LLM 的对话生成本质仍是这个公式,只是没有独立 encoder。
 - **局限**:整句压进一个固定向量;RNN 严格串行;80k 目标词表外只能输出 `UNK`;主结果依赖 5 模型 ensemble。
-- **幻灯片一张图**:[W2 原创对比图](../assets/figures/2015-bahdanau-attention-bottleneck.png):两个 LSTM 首尾相接,中间一个"信息瓶颈"向量被标红。
+- **幻灯片一张图**:[W2 原创对比图](../deck/assets/diagrams/2015-bahdanau-attention-bottleneck.svg):两个 LSTM 首尾相接,中间一个"信息瓶颈"向量被标红。
 
 ### [P0-04] Neural Machine Translation by Jointly Learning to Align and Translate (2015) — Bahdanau et al.
 
@@ -120,7 +120,7 @@ timeline
 - **相对前作**:从"压缩后再解码"变为"随取随用",信息瓶颈被拆除。
 - **后续影响**:将内容寻址软注意力确立为 NMT 标准模块;Transformer 后来保留“打分→softmax→加权和”,并用 Q/K/V 取代 RNN 查询。
 - **局限**:仍依赖 RNN 顺序计算;每个目标词扫描全部源位置,约 `O(T_xT_y)`;30k 词表造成严重 `UNK` 问题。
-- **幻灯片一张图**:[W2 原创对比图](../assets/figures/2015-bahdanau-attention-bottleneck.png);如用论文原图则选英法注意力热力图(Fig.3)。
+- **幻灯片一张图**:[W2 原创对比图](../deck/assets/diagrams/2015-bahdanau-attention-bottleneck.svg);如用论文原图则选英法注意力热力图(Fig.3)。
 
 **P1 扩展**:[✅ Luong Attention 扫读卡](../notes/2015-luong-attention-p1.md)(2015, 简化打分函数与 global/local 变体)。
 
@@ -142,7 +142,7 @@ timeline
 - **相对前作**:训练时每层顺序步骤从 `O(n)` 降到 `O(1)`,任意两 token 最大路径从 `O(n)` 降到 `O(1)`;但自回归推理仍逐 token。
 - **后续影响**:GPT 取 Decoder、BERT 取 Encoder、T5 保留 Encoder-Decoder;LLaMA/DeepSeek 仍沿用 Attention + MLP 主干。
 - **局限**:全局注意力 `O(n²d)` 且显存 `O(n²)`;位置必须显式注入;原版 Post-LN 难扩深;生成仍串行。
-- **幻灯片一张图**:[W3 原创 QKV 图](../assets/figures/2017-transformer-qkv.png),从矩阵形状讲清 `QKᵀ→softmax→V`。
+- **幻灯片一张图**:[W3 原创 QKV 图](../deck/assets/diagrams/2017-transformer-qkv.svg),从矩阵形状讲清 `QKᵀ→softmax→V`。
 
 ### [P0-06] Improving Language Understanding by Generative Pre-Training (GPT-1, 2018) — Radford et al., OpenAI
 
@@ -155,7 +155,7 @@ timeline
 - **相对前作**:并非首创 LM 预训练/微调;关键是 Transformer + 统一输入变换 + 广泛任务验证,证明深层整模型参数可迁移。
 - **后续影响**:奠定 decoder-only GPT 路线;GPT-2/3 沿生成目标放大,输入序列化也预告 prompt/instruction 接口。
 - **局限**:严格单向、512 context、每任务仍需标注与独立微调;辅助 LM loss 并非所有任务都增益。
-- **幻灯片一张图**:[W4 GPT-1 vs BERT 对比图](../assets/figures/2018-gpt1-vs-bert.png)。
+- **幻灯片一张图**:[W4 GPT-1 vs BERT 对比图](../deck/assets/diagrams/2018-gpt1-vs-bert.svg)。
 
 ### [P0-07] BERT: Pre-training of Deep Bidirectional Transformers (2018) — Devlin et al., Google
 
@@ -168,7 +168,7 @@ timeline
 - **相对前作**:相对 GPT 改为深层双向 Encoder;相对 ELMo 从两个方向顶层拼接变成每层联合双向,并默认整模型微调。
 - **后续影响**:成为理解/检索/NER/问答底座,催生 RoBERTa、ALBERT、ELECTRA、DeBERTa;与 GPT 形成 Encoder/Decoder 分叉。
 - **局限**:`[MASK]` mismatch、只监督 15% token、不能自然生成、512 context、每任务仍需独立微调;NSP 后来被证明非必需。
-- **幻灯片一张图**:[W4 GPT-1 vs BERT 对比图](../assets/figures/2018-gpt1-vs-bert.png),用 attention 可见矩阵解释单向/双向差异。
+- **幻灯片一张图**:[W4 GPT-1 vs BERT 对比图](../deck/assets/diagrams/2018-gpt1-vs-bert.svg),用 attention 可见矩阵解释单向/双向差异。
 
 ### [P0-08] Exploring the Limits of Transfer Learning with T5 (2019) — Raffel et al., Google
 
@@ -181,7 +181,7 @@ timeline
 - **相对前作**:保留 BERT 的双向去噪,用 Decoder 生成缺失 span;相对 GPT 的单向源表示,Encoder 可完整读取输入;下游不再替换专用输出头。
 - **后续影响**:C4 与 span corruption 成为标准资源/text-to-text 配方;短任务前缀是 FLAN、T0 等 instruction tuning 的直接接口前史。
 - **局限**:短固定前缀不等于现代开放式指令遵循,最佳结果仍逐任务微调;11B 成本高;英文 C4 未让三项 WMT 翻译达到 SOTA。
-- **幻灯片一张图**:[W5 T5 统一 Text-to-Text 范式](../assets/figures/2019-t5-text-to-text.png),并在底部串起 span corruption 预训练。
+- **幻灯片一张图**:[W5 T5 统一 Text-to-Text 范式](../deck/assets/diagrams/2019-t5-text-to-text.svg),并在底部串起 span corruption 预训练。
 
 **P1 扩展**:[✅ ELMo 扫读卡](../notes/2018-elmo-p1.md)(2018, 上下文相关词向量,承前启后);[✅ GPT-2 扫读卡](../notes/2019-gpt2-p1.md)(2019, 1.5B,零样本多任务,"语言模型是无监督多任务学习器")。
 
@@ -202,7 +202,7 @@ timeline
 - **相对前作**:从报告单个最大 checkpoint 转为拟合整族模型的连续响应曲线,把 scaling 从经验直觉变成预算工具。
 - **后续影响**:直接指导 GPT-3 的“大参数、相对少 token、远未收敛早停”;predictable scaling 成为大模型研发方法。
 - **局限**:Kaplan 得出的 `N_opt∝C^0.73,D∝C^0.27` 后被 Chinchilla 修正;WebText2/英语/Decoder-only 指数并非普适常数;更低 loss 不保证对齐与事实性。
-- **幻灯片一张图**:[W6 Scaling Laws 到 GPT-3 ICL](../assets/figures/2020-scaling-to-icl.png),左侧三条 log-log 幂律线。
+- **幻灯片一张图**:[W6 Scaling Laws 到 GPT-3 ICL](../deck/assets/diagrams/2020-scaling-to-icl.svg),左侧三条 log-log 幂律线。
 
 ### [P0-10] Language Models are Few-Shot Learners (GPT-3, 2020) — Brown et al., OpenAI
 
@@ -215,7 +215,7 @@ timeline
 - **相对前作**:GPT-2 已有 zero-shot 个案,GPT-3 新增的是跨规模、跨任务的系统 ICL 证据;相对 T5 从统一训练接口进一步转向统一推理交互接口。
 - **后续影响**:prompt engineering、通用模型 API 与 request-level task switching 成为默认范式;也暴露 base LM 与“听懂用户意图”之间的缺口,推动 instruction tuning/RLHF。
 - **局限**:不是 instruction-tuned chatbot;ICL 不一定真从零学习且 few-shot 不总更好;SuperGLUE/NLI/阅读理解仍弱;存在污染、事实错误、偏见、滥用与高推理成本。
-- **幻灯片一张图**:[W6 Scaling Laws 到 GPT-3 ICL](../assets/figures/2020-scaling-to-icl.png),右侧明确 `θ_after=θ_before`。
+- **幻灯片一张图**:[W6 Scaling Laws 到 GPT-3 ICL](../deck/assets/diagrams/2020-scaling-to-icl.svg),右侧明确 `θ_after=θ_before`。
 
 ### [P0-11] Training Compute-Optimal Large Language Models (Chinchilla, 2022) — Hoffmann et al., DeepMind
 
@@ -228,7 +228,7 @@ timeline
 - **相对前作**:保留 Kaplan 的平滑幂律,修正其 `N∝C^0.73,D∝C^0.27` 资源分配;scaling 没被推翻,计算最优前沿被重画。
 - **后续影响**:行业进入万亿 token 时代;LLaMA 等进一步超量训练小模型,把推理成本与模型生命周期纳入优化。
 - **局限**:20:1 依赖当时的 Dense 架构、数据和训练制度;只优化训练 FLOPs,没有计入推理流量、数据质量、多 epoch、污染与安全成本。
-- **幻灯片一张图**:[W7 IsoFLOP 与 Gopher/Chinchilla 对比](../assets/figures/2022-chinchilla-isoflop.png),必须标注“训练算力最优,不是普适部署最优”。
+- **幻灯片一张图**:[W7 IsoFLOP 与 Gopher/Chinchilla 对比](../deck/assets/diagrams/2022-chinchilla-isoflop.svg),必须标注“训练算力最优,不是普适部署最优”。
 
 **P1 扩展**:PaLM (2022, 540B 工程报告);Emergent Abilities (2022, 涌现能力及其争议);GPT-4 Technical Report (2023, 多模态+可预测 scaling,细节未公开)。
 
@@ -249,7 +249,7 @@ timeline
 - **相对前作**:从“用标签教唯一答案”扩展为“人比较开放式回答→学习奖励→策略探索”,并把真实 API prompts 上的人类盲评置于任务 accuracy 之前。
 - **后续影响**:成为 ChatGPT 的经典技术前身,确立“预训练获得能力、后训练塑造行为”;PPO 复杂性又推动 DPO 等直接偏好优化方法。
 - **局限**:偏好来自约 40 名筛选标注员与以英语为主的 API 用户,不等于普世人类价值;模型仍会偏见、幻觉和服从有害请求,RM 可被利用且 PPO 工程复杂。
-- **幻灯片一张图**:[W8 RLHF 三阶段与两条护栏](../assets/figures/2022-instructgpt-rlhf.png),除 SFT→RM→PPO 外保留 KL 与预训练混合。
+- **幻灯片一张图**:[W8 RLHF 三阶段与两条护栏](../deck/assets/diagrams/2022-instructgpt-rlhf.svg),除 SFT→RM→PPO 外保留 KL 与预训练混合。
 
 ### [P0-13] Chain-of-Thought Prompting Elicits Reasoning (CoT, 2022) — Wei et al., Google
 
@@ -262,7 +262,7 @@ timeline
 - **相对前作**:GPT-3 证明 ICL 可识别任务,CoT 证明 in-context 示例还可规定**解题过程的形状**,把潜伏能力从直接答案中释放出来。
 - **后续影响**:Self-Consistency/Zero-shot CoT/STaR/过程监督/test-time scaling;DeepSeek-R1 再把 prompt 唤起升级为 RL 塑造。
 - **局限**:小模型常生成流畅但错误的步骤;CoT 可能事后合理化、过程错而答案巧合正确;更多 token 增加延迟、费用与风险暴露。
-- **幻灯片一张图**:[W9 标准提示 vs CoT](../assets/figures/2022-cot-prompting.png),保留 `17.9%→56.9%` 与“可读不等于忠实”。
+- **幻灯片一张图**:[W9 标准提示 vs CoT](../deck/assets/diagrams/2022-cot-prompting.svg),保留 `17.9%→56.9%` 与“可读不等于忠实”。
 
 ### [P0-14] Direct Preference Optimization (DPO, 2023) — Rafailov et al., Stanford
 
@@ -275,7 +275,7 @@ timeline
 - **相对前作**:保留 InstructGPT 的成对偏好与 KL 思想,把“拟合奖励→用 RL 追奖励”改为一个可用普通 LM fine-tuning 栈训练的分类目标。
 - **后续影响**:成为开源偏好对齐强基线,衍生 IPO/KTO/ORPO/SimPO 等;也推动对 offline support 与在线探索差异的研究。
 - **局限**:依赖偏好模型、reference 和离线数据覆盖;仍可能过优化;论文最大只测到 6B,且大量评测使用受 prompt 影响的 GPT-4 judge。
-- **幻灯片一张图**:[W9 PPO-RLHF vs DPO](../assets/figures/2023-dpo-vs-ppo.png),明确“消去 RM/RL loop,没有消去 reference 与偏好假设”。
+- **幻灯片一张图**:[W9 PPO-RLHF vs DPO](../deck/assets/diagrams/2023-dpo-vs-ppo.svg),明确“消去 RM/RL loop,没有消去 reference 与偏好假设”。
 
 ### [P0-15] DeepSeek-R1: Incentivizing Reasoning Capability via RL (2025) — DeepSeek
 
@@ -288,7 +288,7 @@ timeline
 - **相对前作**:把 CoT 从提示期 scratchpad 变为训练期在线探索;把宽泛人类偏好奖励换成数学答案/代码测试等可验证 outcome。
 - **后续影响**:公开 o1 风格 reasoning RL 路线,GRPO、verifier、synthetic reasoning traces 与 test-time scaling 成为 2025 主线。
 - **局限**:纯 RL 结论只适用于 R1-Zero,最终 R1 是多阶段系统;开放任务难造可靠奖励,且存在 overthinking、语言混合、prompt 敏感、工具弱和安全风险。
-- **幻灯片一张图**:[R1-Zero 准确率与长度同步增长](../assets/figures/2025-deepseek-r1-evolution.png),标注当前版本 `15.6→77.9`,避免混用旧版 71%。
+- **幻灯片一张图**:[R1-Zero 准确率与长度同步增长](../deck/assets/diagrams/2025-deepseek-r1-evolution.svg),标注当前版本 `15.6→77.9`,避免混用旧版 71%。
 
 **P1 扩展**:Deep RL from Human Preferences (2017, RLHF 源头);FLAN (2021, 指令微调解锁零样本);Self-Consistency (2022, 多路径投票);Constitutional AI (2022, AI 反馈替代人类标注);STaR (2022, 自举推理);Let's Verify Step by Step (2023, 过程奖励模型);Tree of Thoughts (2023, 搜索式推理)。
 
@@ -309,7 +309,7 @@ timeline
 - **相对前作**:把 DPR 的非参数检索与通用生成器统一,无 passage 标签也能由答案 loss 学 retriever;不是今天常见的简单 top-k prompt 拼接。
 - **后续影响**:奠定企业知识库、私域问答、引用与可更新外部记忆架构,推动 embedding/reranker/vector DB 技术栈。
 - **局限**:检索与证据使用都可能失败;grounded 不等于 factual;推理更贵,且增加索引投毒、权限、隐私和 prompt injection 攻击面。
-- **幻灯片一张图**:[参数记忆 + 非参数记忆](../assets/figures/2020-rag-memory.png),下半保留 RAG-Sequence/RAG-Token 概率差异。
+- **幻灯片一张图**:[参数记忆 + 非参数记忆](../deck/assets/diagrams/2020-rag-memory.svg),下半保留 RAG-Sequence/RAG-Token 概率差异。
 
 ### [P0-17] ReAct: Synergizing Reasoning and Acting (2022) — Yao et al., Princeton & Google
 
@@ -321,7 +321,7 @@ timeline
 - **相对前作**:CoT 只在参数记忆中推理,RAG 主要一次检索;ReAct 让模型在推理过程中主动、多轮地选择工具并吸收 observation。
 - **后续影响**:形成现代 LLM agent 的最小循环;工具调用、浏览器/代码 agent 与工作流框架广泛采用相近 trajectory 结构。
 - **局限**:无信息搜索占 23% 错误,还会循环与耗尽 context;工具不可靠、恶意 observation、权限和可见 Thought 忠实性仍是风险。
-- **幻灯片一张图**:[Thought/Action/Observation 闭环](../assets/figures/2022-react-loop.png),底部同时保留决策提升和 HotpotQA 反例。
+- **幻灯片一张图**:[Thought/Action/Observation 闭环](../deck/assets/diagrams/2022-react-loop.svg),底部同时保留决策提升和 HotpotQA 反例。
 
 **P1 扩展**:WebGPT (2021, 人类反馈 + 浏览器);Toolformer (2023, 自监督学会调 API)。
 
@@ -341,7 +341,7 @@ timeline
 - **相对前作**:没有推翻 Chinchilla,而是把目标从一次训练 compute-optimal 扩展为训练 + 大量推理的生命周期成本。
 - **后续影响**:开放权重推动 Alpaca/Vicuna、LoRA/QLoRA、量化与本地部署生态;RMSNorm/SwiGLU/RoPE 成为常见配方。
 - **局限**:初版为非商业研究许可,并非 OSI 开源;base model 未对齐、英语中心、context 仅 2K,训练数据也非逐条透明。
-- **幻灯片一张图**:[更小参数 × 更多数据](../assets/figures/2023-llama-data-scale.png),同时标注 MMLU 反例与开放许可边界。
+- **幻灯片一张图**:[更小参数 × 更多数据](../deck/assets/diagrams/2023-llama-data-scale.svg),同时标注 MMLU 反例与开放许可边界。
 
 ### [P0-19] DeepSeek-V3 Technical Report (2024) — DeepSeek
 
@@ -353,7 +353,7 @@ timeline
 - **相对前作**:MLA 始于 V2,各组件也非都首次提出;V3 的推进是把稀疏架构、FP8 数值稳定性与通信调度共同扩展到旗舰规模。
 - **后续影响**:成为 DeepSeek-R1 底座,推动业界以架构—并行—硬件拓扑协同和透明 GPU-hour 账本讨论模型效率。
 - **局限**:671B 权重部署仍重,推荐单元可达 40 nodes/320 GPUs;557.6 万美元仅为官方 runs 估算,不含研发、数据、人员、硬件与服务;主方法虽称无辅助损失,仍有极小序列级辅助项。
-- **幻灯片一张图**:[671B→37B 的协同设计](../assets/figures/2024-deepseek-v3-codesign.png),底部保留 official-runs-only 成本脚注。
+- **幻灯片一张图**:[671B→37B 的协同设计](../deck/assets/diagrams/2024-deepseek-v3-codesign.svg),底部保留 official-runs-only 成本脚注。
 
 **P1 扩展**:LLaMA-2 (2023, 开源+对齐完整管线);Mistral-7B (2023, GQA+滑窗);Mixtral (2024, 开源 MoE);LoRA (2021, 低秩适配微调);QLoRA (2023, 4bit 微调);DeepSeek-V2 (2024, MLA 首次提出)。
 

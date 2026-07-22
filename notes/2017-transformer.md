@@ -150,8 +150,8 @@ MultiHead(Q,K,V) = Concat(head_1,...,head_h) W^O
 
 **原创 QKV 数据流图**:从 token 矩阵 `X` 分出 Q/K/V,明确标出每个矩阵形状;用“爱”这一行展示 `QKᵀ/√d_k → softmax → 加权 V`,再把 8 个 head concat 回 512 维。底部只保留三项架构权衡:`O(1)` 训练顺序步骤、`O(1)` 最大路径、`O(n²d)` 每层成本。
 
-- 原创图:[Transformer 的 QKV 数据流](../assets/figures/2017-transformer-qkv.png)
-- 可编辑源文件:`assets/diagrams/2017-transformer-qkv.svg`
+- 原创图:[Transformer 的 QKV 数据流](../deck/assets/diagrams/2017-transformer-qkv.svg)
+- 图文件:`deck/assets/diagrams/2017-transformer-qkv.svg`
 - 若使用论文原图,架构讲解选 Fig.1,QKV 公式讲解选 Fig.2;必须标注“Vaswani et al., NeurIPS 2017”。
 
 ## 附:金句摘录与个人疑问
@@ -160,4 +160,3 @@ MultiHead(Q,K,V) = Concat(head_1,...,head_h) W^O
 - §4 的关键边界条件:`self-attention` 只在 `n<d` 时比 recurrent layer 的渐近计算更省;论文讨论的翻译句子通常满足,长上下文 LLM 未必满足。
 - 分享互动题:为什么要分 K 和 V?因为“用什么地址匹配”与“匹配后取回什么内容”可以是两个不同的学习空间;若强制相同会降低路由自由度。
 - 分享纠错题:Transformer 是否让生成完全并行?否。它消除了**层内表征计算的递归**,没有消除自回归解码的时间依赖。
-

@@ -111,8 +111,8 @@ C ≈ 6ND
 
 一张合并图即可讲清反转：左侧画同一 FLOPs 下 loss 对参数量的 U 型 IsoFLOP 曲线；右侧把 Gopher 的 280B/300B 与 Chinchilla 的 70B/1.4T 并排；底部对比 Kaplan 的 0.73/0.27 与 Chinchilla 的约 0.5/0.5。
 
-- 原创图：[同算力，不必选最大模型](../assets/figures/2022-chinchilla-isoflop.png)
-- 可编辑源文件：`assets/diagrams/2022-chinchilla-isoflop.svg`
+- 原创图：[同算力，不必选最大模型](../deck/assets/diagrams/2022-chinchilla-isoflop.svg)
+- 图文件：`deck/assets/diagrams/2022-chinchilla-isoflop.svg`
 - 论文原图备选：Fig. 2（IsoFLOP profiles）与 Fig. 3（最优 N、D 随 C 的变化）。
 
 ## 附：分享时的三句防误读

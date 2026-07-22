@@ -159,7 +159,7 @@ Transformer(2017)是全场枢纽:它之前是"如何表示与对齐",它之后�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2003-nnlm-architecture.png)
+![bg fit](../deck/assets/diagrams/2003-nnlm-architecture.svg)
 
 <!--
 NNLM(Bengio 2003):第一次用神经网络同时学"词向量"和"语言模型"。查表矩阵 C 就是今天所有 LLM 第一层的祖先。关键数字:Brown 语料困惑度比最好 n-gram 低 24%。局限:softmax 输出层是计算瓶颈,慢——这直接催生了下一篇。
@@ -171,7 +171,7 @@ NNLM(Bengio 2003):第一次用神经网络同时学"词向量"和"语言模型"�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2013-word2vec-analogy.png)
+![bg fit](../deck/assets/diagrams/2013-word2vec-analogy.svg)
 
 <!--
 Word2Vec(Mikolov 2013):砍掉隐藏层,十亿词一天训完。king−man+woman≈queen 说明向量空间里有语义代数。核心信念:"简单目标+海量数据 > 复杂模型+小数据"——这是 scaling 思想的第一次预演。注意:负采样其实来自同年 NIPS 姊妹篇,本文用的是层次 softmax。
@@ -196,7 +196,7 @@ Word2Vec(Mikolov 2013):砍掉隐藏层,十亿词一天训完。king−man+woman�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2015-bahdanau-attention-bottleneck.png)
+![bg fit](../deck/assets/diagrams/2015-bahdanau-attention-bottleneck.svg)
 
 <!--
 一张图讲两篇:Seq2Seq(Sutskever 2014)用两个 LSTM 首尾相接,中间一个固定向量是信息瓶颈(倒序输入的 trick 让 BLEU 从 25.9 升到 30.6)。Bahdanau(2015)让解码每步动态"注意"源句不同位置,瓶颈被拆除,长句 BLEU 不再衰减(全测试集 28.45 vs 固定向量 17.82)。Attention 从这里诞生,三年后成为 Transformer 的唯一机制。
@@ -221,7 +221,7 @@ Word2Vec(Mikolov 2013):砍掉隐藏层,十亿词一天训完。king−man+woman�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2017-transformer-qkv.png)
+![bg fit](../deck/assets/diagrams/2017-transformer-qkv.svg)
 
 <!--
 Transformer(Vaswani 2017):全片枢纽。一行公式 Attention(Q,K,V)=softmax(QKᵀ/√d)V 是现代 LLM 最重要的公式。任意两 token 距离恒为 1、训练完全并行。WMT'14 英德 28.4 BLEU,base 版 8 卡 12 小时训完。之后 GPT 取 Decoder、BERT 取 Encoder、T5 保留两者。这一页可以多花时间,手推一遍 QKV。
@@ -294,7 +294,7 @@ Transformer(Vaswani 2017):全片枢纽。一行公式 Attention(Q,K,V)=softmax(Q
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2018-gpt1-vs-bert.png)
+![bg fit](../deck/assets/diagrams/2018-gpt1-vs-bert.svg)
 
 <!--
 一张图讲两篇路线分叉:GPT-1(2018)用 Decoder 单向、生成式预训练+微调,9/12 任务 SOTA。BERT(2018)用 Encoder 双向、Masked LM 完形填空,GLUE 80.5 碾压。当时 BERT 风头更盛(理解任务强),但后来规模化竞赛是 Decoder-only 路线胜出——这个"历史反转"值得讲。
@@ -306,7 +306,7 @@ Transformer(Vaswani 2017):全片枢纽。一行公式 Attention(Q,K,V)=softmax(Q
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2019-t5-text-to-text.png)
+![bg fit](../deck/assets/diagrams/2019-t5-text-to-text.svg)
 
 <!--
 T5(Raffel 2019):把翻译/分类/摘要/回归全部统一成"文本进、文本出",再做地毯式消融。它的意义不只是模型,而是"用自然语言描述任务"这个思想——直接预告了后来的 instruction tuning。C4 数据集也从这里来。
@@ -331,7 +331,7 @@ T5(Raffel 2019):把翻译/分类/摘要/回归全部统一成"文本进、文本
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2020-scaling-to-icl.png)
+![bg fit](../deck/assets/diagrams/2020-scaling-to-icl.svg)
 
 <!--
 一张图讲两篇:Scaling Laws(Kaplan 2020)发现损失随参数/数据/算力呈幂律平滑下降,横跨 7 个数量级——直接促成 GPT-3 立项。GPT-3(2020)175B 参数验证了预言,并带来 In-context Learning:不更新权重、prompt 里给几个例子就能做新任务。范式从"预训练+微调"变成"预训练+提示"。但 GPT-3 会幻觉、不听指令——这催生了下一阶段的对齐。
@@ -343,7 +343,7 @@ T5(Raffel 2019):把翻译/分类/摘要/回归全部统一成"文本进、文本
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2022-chinchilla-isoflop.png)
+![bg fit](../deck/assets/diagrams/2022-chinchilla-isoflop.svg)
 
 <!--
 Chinchilla(Hoffmann 2022):修正 Kaplan。同样算力下,参数和数据应当等比例增长(约 20 tokens/参数)。70B 的 Chinchilla 全面击败 4 倍大的 280B Gopher。结论:此前的大模型普遍"参数过大、数据欠喂"。全行业从此转向"小模型、多数据"。
@@ -368,7 +368,7 @@ Chinchilla(Hoffmann 2022):修正 Kaplan。同样算力下,参数和数据应当�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2022-instructgpt-rlhf.png)
+![bg fit](../deck/assets/diagrams/2022-instructgpt-rlhf.svg)
 
 <!--
 InstructGPT(Ouyang 2022):ChatGPT 的直接技术基础,必讲图。SFT→奖励模型→PPO 三步 RLHF 管线,把"人类偏好"变成优化目标。震撼结论:1.3B 的 InstructGPT 输出被人类偏好超过 175B 的 GPT-3——对齐比单纯变大更重要。
@@ -380,7 +380,7 @@ InstructGPT(Ouyang 2022):ChatGPT 的直接技术基础,必讲图。SFT→奖励�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2022-cot-prompting.png)
+![bg fit](../deck/assets/diagrams/2022-cot-prompting.svg)
 
 <!--
 Chain-of-Thought(Wei 2022):在示例里展示中间推理步骤,模型就会一步步想。PaLM 540B 在 GSM8K 从 18% 跳到 57%。关键:CoT 的收益只在大模型上"涌现",小模型无效。它发现推理是大模型的潜伏能力,只需正确唤起——这是 o1/R1 长思维链的思想源头。
@@ -392,7 +392,7 @@ Chain-of-Thought(Wei 2022):在示例里展示中间推理步骤,模型就会一�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2023-dpo-vs-ppo.png)
+![bg fit](../deck/assets/diagrams/2023-dpo-vs-ppo.svg)
 
 <!--
 DPO(Rafailov 2023):把 RLHF 的复杂 PPO 循环用数学变换消掉,"你的语言模型偷偷就是个奖励模型"。一个简单的分类损失就能做偏好优化。意义:把对齐从大厂专属工程变成一张 GPU 卡也能做,开源社区对齐由此爆发。
@@ -404,7 +404,7 @@ DPO(Rafailov 2023):把 RLHF 的复杂 PPO 循环用数学变换消掉,"你的语
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2025-deepseek-r1-evolution.png)
+![bg fit](../deck/assets/diagrams/2025-deepseek-r1-evolution.svg)
 
 <!--
 DeepSeek-R1(2025):把 CoT 从"prompt 唤起"升级为"RL 训得的内生能力"。纯强化学习(GRPO+可验证奖励)让 R1-Zero 无需任何 SFT 就自发涌现反思、自我纠错("aha moment"),回答长度自动增长。AIME 2024 从 15.6% 升到 77.9%,达到 o1 同级,且完全开源。把 RLHF 的"人类偏好奖励"换成"可验证正确性奖励"。
@@ -429,7 +429,7 @@ DeepSeek-R1(2025):把 CoT 从"prompt 唤起"升级为"RL 训得的内生能力"�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2020-rag-memory.png)
+![bg fit](../deck/assets/diagrams/2020-rag-memory.svg)
 
 <!--
 RAG(Lewis 2020):生成前先检索,把"参数化记忆"和"非参数化记忆(向量库)"结合。知识更新只需换索引、不用重训。它是 2023 年后几乎所有企业级 LLM 应用的默认架构,也催生了整个向量数据库行业。
@@ -441,7 +441,7 @@ RAG(Lewis 2020):生成前先检索,把"参数化记忆"和"非参数化记忆(�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2022-react-loop.png)
+![bg fit](../deck/assets/diagrams/2022-react-loop.svg)
 
 <!--
 ReAct(Yao 2022):Thought→Action→Observation 交替循环,推理指导行动、行动结果反哺推理。现代 LLM Agent 的最小闭环。防误读:ReAct 单独并非处处胜过 CoT——HotpotQA 上 27.4 反而低于 CoT 29.4,最强是二者组合(35.1)。它的价值是可交互、可纠错的轨迹结构。
@@ -466,7 +466,7 @@ GPT-3 之后最强模型全部闭源。这一阶段是开源社区的反击,以�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2023-llama-data-scale.png)
+![bg fit](../deck/assets/diagrams/2023-llama-data-scale.svg)
 
 <!--
 LLaMA(Touvron 2023):只用公开数据,把 Chinchilla 思路推向极致——为了推理便宜,故意"过训练"小模型(13B 喂 1T tokens)。RMSNorm+SwiGLU+RoPE+Decoder-only 成为此后开源模型的标准配方。防误读:初版是"开放权重研究发布",不是 OSI 开源;"13B 超 GPT-3"只对多数所测基准,MMLU 平均 63.4 仍低于 Chinchilla 67.5。
@@ -478,7 +478,7 @@ LLaMA(Touvron 2023):只用公开数据,把 Chinchilla 思路推向极致——�
 <!-- _header: '' -->
 <!-- _footer: '' -->
 <!-- _paginate: false -->
-![bg fit](../assets/figures/2024-deepseek-v3-codesign.png)
+![bg fit](../deck/assets/diagrams/2024-deepseek-v3-codesign.svg)
 
 <!--
 DeepSeek-V3(2024):671B 总参/37B 激活的 MoE,算法×系统协同设计的教科书。MLA 压缩 KV cache + 细粒度 MoE + FP8 训练 + DualPipe + MTP。14.8T tokens 全程无不可恢复的 loss spike。防误读:557.6 万美元只是官方训练运行账本,不含研发/消融/数据/人力。它是 R1 的基座。
@@ -514,7 +514,7 @@ DeepSeek-V3(2024):671B 总参/37B 激活的 MoE,算法×系统协同设计的教
 <span class="small">训练侧:并行 / 显存 / MoE　·　推理侧:FlashAttn / KV cache / 投机解码</span>
 
 <!--
-不用逐个讲,给一个框架:训练侧解决"装得下、算得快",推理侧解决"服务得起"。想深入的同学看仓库 08-systems 和 P1 清单。
+不用逐个讲,给一个框架:训练侧解决"装得下、算得快",推理侧解决"服务得起"。想深入的同学看 `references/paper_manifest.csv` 中 `08-systems` 阶段的 P1 清单。
 -->
 
 ---

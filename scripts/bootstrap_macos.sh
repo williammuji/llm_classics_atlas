@@ -8,19 +8,9 @@ cd "$ROOT"
 
 DIRS=(
   00-overview
-  01-foundations
-  02-seq2seq-attention
-  03-transformer-pretraining
-  04-scaling
-  05-alignment-reasoning
-  06-rag-agents
-  07-open-models-efficiency
-  08-systems
-  09-frontier-watch
   notes
   papers
-  assets/figures
-  assets/diagrams
+  deck/assets/diagrams
   slides
   references
   scripts
@@ -31,10 +21,7 @@ for d in "${DIRS[@]}"; do
 done
 
 # 空目录放 .gitkeep,便于纳入 git
-for d in 01-foundations 02-seq2seq-attention 03-transformer-pretraining \
-         04-scaling 05-alignment-reasoning 06-rag-agents \
-         07-open-models-efficiency 08-systems 09-frontier-watch \
-         papers slides assets/figures assets/diagrams; do
+for d in papers slides deck/assets/diagrams; do
   [[ -n "$(ls -A "$d" 2>/dev/null)" ]] || touch "$d/.gitkeep"
 done
 

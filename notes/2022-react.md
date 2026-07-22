@@ -93,8 +93,8 @@ ReAct 的关键增量是把推理 token 变成 action selection 的工作区，�
 
 中央画 `Thought → Action → Observation` 闭环，左侧对比 CoT“只想不查”和 Act“只做不想”，底部同时保留成功与反例数字，避免把 ReAct 讲成全面胜利。
 
-- 原创图：[ReAct：让推理与环境反馈闭环](../assets/figures/2022-react-loop.png)
-- 可编辑源文件：`assets/diagrams/2022-react-loop.svg`
+- 原创图：[ReAct：让推理与环境反馈闭环](../deck/assets/diagrams/2022-react-loop.svg)
+- 图文件：`deck/assets/diagrams/2022-react-loop.svg`
 - 论文原图备选：Fig. 1（范式对比）、Table 1（QA）、Table 3/4（ALFWorld/WebShop）。
 
 ## 附：分享时的三句防误读

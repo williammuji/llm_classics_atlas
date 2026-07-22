@@ -163,7 +163,7 @@
   <p style="font-size:15px;color:#565656;margin:6px 0;">防误读:557.6 万美元只是官方一次训练运行的账本,不含研发 / 消融 / 数据 / 人力;671B 部署仍然很重。</p>
 
   <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段八 · 系统工程(第 32–33 页)</h2>
-  <p style="font-size:16px;margin:6px 0;">不用逐个讲,给一个框架就够:<strong>训练侧</strong>解决"装得下、算得快"(张量并行 Megatron、显存分片 ZeRO、稀疏专家 Switch / MoE);<strong>推理侧</strong>解决"服务得起"(FlashAttention 省显存、GQA 压 KV cache、Speculative Decoding 与 vLLM / PagedAttention 提吞吐)。想深入的同学看仓库 08-systems 和 P1 清单。</p>
+  <p style="font-size:16px;margin:6px 0;">不用逐个讲,给一个框架就够:<strong>训练侧</strong>解决"装得下、算得快"(张量并行 Megatron、显存分片 ZeRO、稀疏专家 Switch / MoE);<strong>推理侧</strong>解决"服务得起"(FlashAttention 省显存、GQA 压 KV cache、Speculative Decoding 与 vLLM / PagedAttention 提吞吐)。想深入的同学看 <code>references/paper_manifest.csv</code> 中 <code>08-systems</code> 阶段的 P1 清单。</p>
 
   <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段九 · 前沿观察(第 34–35 页)</h2>
   <p style="font-size:16px;margin:6px 0;">诚实很重要:前沿 ≠ 经典。这一区每季度回顾,证明了持久影响力的才升级进主线。几条值得盯:推理与 test-time scaling(o 系列、Kimi K1.5、s1)、开源旗舰迭代(Qwen3、Llama 4、Kimi K2)、非 Transformer 路线(Mamba / SSM)、多模态原生化、Agent RL。</p>

@@ -91,8 +91,8 @@ answer = argmax_w  cos(vec(w), X)     # 排除输入的三个词
 2. 论文 Fig.1:CBOW vs Skip-gram 的输入-投影-输出对比图(讲清两个架构的差异)。
 
 分享建议:主图用平行四边形讲"向量里有语义",副位小图放 CBOW/Skip-gram 结构。
-- 原创图:[Word2Vec:向量空间里出现了语义代数](../assets/figures/2013-word2vec-analogy.png)
-- 可编辑源文件:`assets/diagrams/2013-word2vec-analogy.svg`
+- 原创图:[Word2Vec:向量空间里出现了语义代数](../deck/assets/diagrams/2013-word2vec-analogy.svg)
+- 图文件:`deck/assets/diagrams/2013-word2vec-analogy.svg`
 
 ## 附:金句摘录与个人疑问
 

@@ -111,8 +111,8 @@ MLA 首见于 DeepSeek-V2，MoE/FP8/MTP 也非单项首次；V3 的经典性在�
 
 中央用 `671B total → 37B active/token` 定锚，周围四块连接 MLA/KV、1+256 experts/top-8、FP8+DualPipe、MTP；底部给出 GPU-hour 加法账本，并把“official runs only”做成醒目脚注。
 
-- 原创图：[DeepSeek-V3：算法与系统协同把稀疏巨型模型训出来](../assets/figures/2024-deepseek-v3-codesign.png)
-- 可编辑源文件：`assets/diagrams/2024-deepseek-v3-codesign.svg`
+- 原创图：[DeepSeek-V3：算法与系统协同把稀疏巨型模型训出来](../deck/assets/diagrams/2024-deepseek-v3-codesign.svg)
+- 图文件：`deck/assets/diagrams/2024-deepseek-v3-codesign.svg`
 - 论文原图备选：Fig. 2/3（架构与 MTP）、Fig. 4（DualPipe）、Table 1（成本）、Table 3/6（能力）。
 
 ## 附：分享时的三句防误读

@@ -111,8 +111,8 @@ R_rule = R_accuracy + R_format
 
 一张双轴训练曲线：横轴 RL steps，左轴 AIME accuracy 从 15.6% 升到 77.9%，右轴平均 response length 同步增长；中间插入 “Wait… re-evaluate” 的 aha moment，底部补一句“R1-Zero 证明纯 RL，最终 R1 仍是多阶段系统”。
 
-- 原创图：[R1-Zero：奖励正确答案，模型学会多想](../assets/figures/2025-deepseek-r1-evolution.png)
-- 可编辑源文件：`assets/diagrams/2025-deepseek-r1-evolution.svg`
+- 原创图：[R1-Zero：奖励正确答案，模型学会多想](../deck/assets/diagrams/2025-deepseek-r1-evolution.svg)
+- 图文件：`deck/assets/diagrams/2025-deepseek-r1-evolution.svg`
 - 论文原图备选：Fig. 1（准确率/长度曲线）、Fig. 2（完整 R1 管线）、Fig. 3（PPO vs GRPO）。
 
 ## 附：分享时的三句防误读

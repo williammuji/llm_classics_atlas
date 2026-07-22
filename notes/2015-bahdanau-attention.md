@@ -115,8 +115,8 @@ c_i  = Σ_{j=1}^{T_x} α_ij h_j
 
 若只能用论文原图,选 **Fig.3 的英法软对齐热力图**;它展示注意力不仅提高分数,还学会了语言重排。引用时标注“Bahdanau et al., ICLR 2015, Fig.3”。
 
-- W2 原创对比图:[从固定瓶颈到动态注意力](../assets/figures/2015-bahdanau-attention-bottleneck.png)
-- 可编辑源文件:`assets/diagrams/2015-bahdanau-attention-bottleneck.svg`
+- W2 原创对比图:[从固定瓶颈到动态注意力](../deck/assets/diagrams/2015-bahdanau-attention-bottleneck.svg)
+- 图文件:`deck/assets/diagrams/2015-bahdanau-attention-bottleneck.svg`
 
 ## 附:金句摘录与个人疑问
 

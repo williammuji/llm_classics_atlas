@@ -149,8 +149,8 @@ C ≈ 6 N D
 
 使用 W6 合并图左半:三个 log-log 资源轴对应三条平滑下降线,强调“直线意味着可外推”;中间把 Kaplan 配方连到 GPT-3 的 175B / 300B tokens;右半展示同一模型通过 prompt 做 zero/one/few-shot 且不更新权重。
 
-- 原创图:[Scaling Laws 到 GPT-3 ICL](../assets/figures/2020-scaling-to-icl.png)
-- 可编辑源文件:`assets/diagrams/2020-scaling-to-icl.svg`
+- 原创图:[Scaling Laws 到 GPT-3 ICL](../deck/assets/diagrams/2020-scaling-to-icl.svg)
+- 图文件:`deck/assets/diagrams/2020-scaling-to-icl.svg`
 - 论文原图备选:Fig.1(三条幂律)或 Fig.14(固定算力的最优参数与 step)。
 
 ## 附:金句摘录与个人疑问

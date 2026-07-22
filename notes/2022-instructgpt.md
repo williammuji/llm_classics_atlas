@@ -106,8 +106,8 @@ E_[x,y~pi_RL] [r_theta(x,y)
 
 画成三段数据闭环：人写示范训练 SFT；人对 4–9 个候选排序训练 RM；策略用 PPO 追求 reward，同时用 KL 锚定 SFT、用预训练梯度保能力。底部只留三组数字：`1.3B > 175B base`、`85±3%`、`幻觉 41%→21%`。
 
-- 原创图：[从续写器到指令助手：RLHF 三阶段](../assets/figures/2022-instructgpt-rlhf.png)
-- 可编辑源文件：`assets/diagrams/2022-instructgpt-rlhf.svg`
+- 原创图：[从续写器到指令助手：RLHF 三阶段](../deck/assets/diagrams/2022-instructgpt-rlhf.svg)
+- 图文件：`deck/assets/diagrams/2022-instructgpt-rlhf.svg`
 - 论文原图备选：Fig. 2（三步流程）与 Fig. 1（人类偏好胜率）。
 
 ## 附：分享时的三句防误读
