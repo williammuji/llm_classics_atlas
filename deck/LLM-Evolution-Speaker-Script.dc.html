@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  doc-page:not(:defined){visibility:hidden}
+  body{margin:0;}
+</style>
+<script src="./doc-page.js"></script>
+</helmet>
+<doc-page margin="0.9in">
+
+<div style="font-family:'Noto Sans SC',sans-serif;color:#1a1a1a;line-height:1.75;">
+
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#8a8780;">Speaker Script · 配套演讲稿</div>
+  <h1 style="font-family:'Noto Serif SC',serif;font-size:34px;font-weight:700;line-height:1.2;margin:8px 0 0;">LLM 经典论文演进史 · 演讲稿</h1>
+  <p style="font-size:16px;color:#565656;margin:10px 0 0;">配合《LLM 经典论文演进史》幻灯片(37 页)使用。幻灯片只放高度提炼的 key point 与讲解图,背景、台词与展开都在这份稿子里。建议时长 30 分钟。</p>
+
+  <div style="border:1px solid rgba(0,0,0,0.14);border-radius:4px;padding:16px 20px;margin:20px 0 6px;background:#fafafa;break-inside:avoid;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#8a8780;margin-bottom:8px;">开讲前先记住三句话</div>
+    <p style="font-size:16px;margin:0;line-height:1.7;"><strong>① 表示的演进</strong>:词是向量 → 句子是向量 → 上下文即表示。<br><strong>② 范式的演进</strong>:每任务一个模型 → 预训练+微调 → 预训练+提示 → 预训练+对齐 → 预训练+推理 RL。<br><strong>③ 杠杆的演进</strong>:更大参数 → 更多数据 → 更好对齐 → 更多思考时间 → 更省的系统。</p>
+    <p style="font-size:15px;color:#565656;margin:10px 0 0;">开场先埋一句,结尾再回收。如果听众今天只带走三句话,就是这三条。全程反复问同一个问题:<strong>这篇相对前作,到底新增了什么?</strong></p>
+  </div>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">导入 · 框架(第 1–5 页)</h2>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P1 · 封面</h3>
+  <p style="font-size:16px;margin:6px 0;">开场定调:今天不是给你一份论文清单,而是一条主线故事。我们只挑 19 篇"缺了它,历史就断"的论文——不胜在多,而胜在精。讲完你会得到一张能自己往下扩展的地图,而不是一堆孤立的名词。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P2 · 怎么读这份地图</h3>
+  <p style="font-size:16px;margin:6px 0;">先讲方法论,再讲内容。三档优先级:<strong>P0(19 篇)</strong>是今天的主角,必须讲清;<strong>P1(29 篇)</strong>是架构与训练系统的扩展,按兴趣扫读;<strong>P2</strong>是前沿观察,暂不武断称经典。每篇论文都用同一套九字段拆解——历史问题、一句话创新、方法、核心公式、实验证据、相对前作、后续影响、局限、一张图。反复强调"相对前作新增了什么",这是把论文串成线的钥匙。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P3 · 全景:20 年演进逻辑</h3>
+  <p style="font-size:16px;margin:6px 0;">给听众一张地图。强调这条链不是线性时间,而是"能力叠加":每个阶段都在解决上一阶段暴露出来的瓶颈。表示 → 架构 → 规模 → 对齐 → 推理 → 工具 → 效率。Transformer(2017)在正中间,它之前是"怎么表示与对齐",它之后所有主角都是它的变体。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P4 · 时间线:19 篇 P0</h3>
+  <p style="font-size:16px;margin:6px 0;">给三个记得住的时间锚点:<strong>2017 Transformer</strong>(架构奇点)、<strong>2020 GPT-3</strong>(规模与 in-context learning)、<strong>2022 InstructGPT</strong>(ChatGPT 背后的对齐)。其余论文都可以挂在这三个点前后。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P5 · 三条主线叙事</h3>
+  <p style="font-size:16px;margin:6px 0;">这一页是全片的记忆锚点,慢一点讲。表示、范式、杠杆三条线会在后面每个阶段反复出现;讲到具体论文时可以回头指一句"这就是第②条线往前走了一步"。</p>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段一 · 神经语言模型与词向量(第 6–8 页)</h2>
+  <p style="font-size:15px;color:#565656;margin:8px 0;">过渡:深度学习之前,词是离散符号,彼此毫无关系。这一阶段的突破是把词变成向量,让相似的词共享统计强度。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P7 · NNLM(Bengio, 2003)</h3>
+  <p style="font-size:16px;margin:6px 0;"><strong>定位</strong>:embedding 的源头。第一次用神经网络<strong>同时</strong>学"词的分布式表示"和"基于它的语言模型"。</p>
+  <p style="font-size:16px;margin:6px 0;"><strong>怎么讲</strong>:传统 n-gram 受维度灾难困扰,没见过的词组合就没法泛化。NNLM 把词查表变成低维稠密向量,拼接上文再经前馈网络 + softmax 预测下一个词。那张查表矩阵 C,就是今天所有 LLM 第一层的祖先。</p>
+  <ul style="font-size:16px;margin:6px 0;padding-left:22px;">
+    <li>记住一个数:Brown 语料困惑度比最好的 n-gram 低约 24%。</li>
+    <li>相对前作:把"词是离散符号"变成"词是可学习的向量"。</li>
+    <li>局限(接下一篇):softmax 输出层是计算瓶颈,训练极慢——十年后 Word2Vec 靠砍隐藏层破局。</li>
+  </ul>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P8 · Word2Vec(Mikolov, 2013)</h3>
+  <p style="font-size:16px;margin:6px 0;"><strong>定位</strong>:把词向量做成 NLP 标配,也是 Scaling 思想的第一次预演。</p>
+  <p style="font-size:16px;margin:6px 0;"><strong>怎么讲</strong>:砍掉隐藏层,用 Skip-gram / CBOW 两个极简目标 + 负采样,十亿词级语料一天训完。最出圈的证据是词类比:<code>king − man + woman ≈ queen</code>,说明向量空间里存在语义代数。</p>
+  <ul style="font-size:16px;margin:6px 0;padding-left:22px;">
+    <li>核心信念:"简单目标 + 海量数据" 胜过 "复杂模型 + 小数据"。这句话后面会反复应验。</li>
+    <li>局限:一词一向量,处理不了一词多义,表示与上下文无关——这正是后来 ELMo / BERT 要解决的。</li>
+  </ul>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段二 · Seq2Seq 与 Attention(第 9–10 页)</h2>
+  <p style="font-size:15px;color:#565656;margin:8px 0;">过渡:翻译任务逼出了 Encoder-Decoder,但把整句压进一个固定向量会丢信息,长句尤其糟。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P10 · Seq2Seq(2014)+ Bahdanau Attention(2015)</h3>
+  <p style="font-size:16px;margin:6px 0;"><strong>一张图讲两篇。</strong> Seq2Seq(Sutskever)用两个深层 LSTM 首尾相接,源句压成一个固定向量再逐词解码;倒序输入这个 trick 让 BLEU 从 25.9 升到 30.6。但那个中间向量是"信息瓶颈"。</p>
+  <p style="font-size:16px;margin:6px 0;">Bahdanau 的解法:让解码每一步都动态"注意"源句的不同位置——用可学习的软对齐做"按需检索",取代"一次性压缩"。瓶颈被拆除,长句 BLEU 不再衰减(全测试集 28.45 vs 固定向量 17.82)。</p>
+  <ul style="font-size:16px;margin:6px 0;padding-left:22px;">
+    <li>关键一句:Attention 从这里诞生,三年后成为 Transformer 的唯一机制。它保留的就是"打分 → softmax → 加权求和"这套动作。</li>
+  </ul>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段三 · Transformer 与预训练(第 11–17 页)</h2>
+  <p style="font-size:15px;color:#565656;margin:8px 0;">这一阶段是全片核心。Transformer 解决"并行 + 长程",然后 GPT-1 / BERT / T5 三条路线分别探索"怎么用预训练"。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P12 · Transformer(Vaswani, 2017)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;"><strong>定位</strong>:全片枢纽,可以多花时间。用多头自注意力在每层直接连接所有位置,配合逐位置 FFN,首次在主干里同时去掉循环和卷积。</p>
+  <p style="font-size:16px;margin:6px 0;">一行公式是现代 LLM 最重要的一行:<code>Attention(Q,K,V) = softmax(QKᵀ/√dₖ) V</code>。记住一个数:WMT'14 英德 28.4 BLEU,base 版 8 卡训练仅 12 小时。之后 GPT 取 Decoder、BERT 取 Encoder、T5 保留两者。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P13 · Q、K、V 手推</h3>
+  <p style="font-size:16px;margin:6px 0;">拿"它"举例做四步手推:每个 token 通过三组可学习矩阵投影出 <strong>Q(想找什么)、K(如何被匹配)、V(真正传递的内容)</strong>;<code>QKᵀ</code> 得到两两分数,除以 <code>√dₖ</code> 是为了防止维度大时点积方差过大、softmax 过饱和;归一化后对 V 加权求和。</p>
+  <p style="font-size:16px;margin:6px 0;"><strong>要点</strong>:Attention 不只是"看哪里",而是为每个 token 动态重写一份上下文化表示。<strong>强调</strong>:这些分数是学出来的,不是人为写死的"指代规则"。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P14 · Multi-head、Mask、Cross-attention</h3>
+  <p style="font-size:16px;margin:6px 0;">多头 = 在不同投影子空间并行聚合,不必把所有关系挤进一张注意力图。三种 attention 各司其职:Encoder self-attn 全看;Decoder masked self-attn 因自回归必须遮未来(把未来位置分数设为 −∞);Cross-attn 用 Decoder 的 Q 去读 Encoder 的 K/V。GPT 只留 masked decoder self-attn,BERT 只留 encoder self-attn。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">易误解:注意力头会呈现位置、指代或句法模式,但"某个头固定负责某种语义"并不是机制保证,别过度拟人化。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P15 · 复杂度权衡</h3>
+  <p style="font-size:16px;margin:6px 0;">这是 Transformer 为什么能 scale 的答案。相比 RNN,self-attention 的顺序操作数和最长依赖路径都是 O(1):序列内 token 可并行,任意两 token 一层直接交互。代价是 O(n²) 的注意力矩阵——FlashAttention、稀疏/线性注意力、KV-cache 优化都是从这个代价里长出来的。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">补一句:Transformer ≠ 只有 Attention,FFN 往往占更多参数和 FLOPs;原版用 post-norm,现代大模型常改 pre-norm 以稳住深层训练。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P16 · GPT-1 vs BERT(2018)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">路线分叉。GPT-1 用 Decoder 单向、生成式预训练 + 微调,12 个任务里 9 个 SOTA。BERT 用 Encoder 双向、Masked LM 完形填空,GLUE 80.5 碾压当时。</p>
+  <p style="font-size:16px;margin:6px 0;"><strong>值得讲的历史反转</strong>:当年 BERT 风头更盛(理解任务强),但后来规模化竞赛是 Decoder-only 路线胜出。这说明"当下最强"和"最有前途"未必是同一个。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P17 · T5(Raffel, 2019)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">把翻译、分类、摘要甚至回归全部改写成"文本进、文本出",共用一个 Encoder-Decoder 做地毯式消融。它的真正意义不是模型,而是"用自然语言描述任务"这个思想——直接预告了后来的 instruction tuning。顺带产出了 C4 数据集。</p>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段四 · Scaling 与规模(第 18–20 页)</h2>
+  <p style="font-size:15px;color:#565656;margin:8px 0;">这一阶段把"要不要做大"从信仰问题变成算术问题,再由 GPT-3 验证收益、Chinchilla 修正配比。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P19 · Scaling Laws(2020)→ GPT-3(2020)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">一张图讲两篇。Kaplan 发现 loss 随参数、数据、算力呈平滑幂律下降,横跨约 7 个数量级——可以用小实验外推大训练,直接促成 GPT-3 立项。GPT-3 用 175B 参数验证了预言,还带来 <strong>In-context Learning</strong>:不更新权重,prompt 里给几个例子就能做新任务。范式从"预训练 + 微调"变成"预训练 + 提示"。</p>
+  <ul style="font-size:16px;margin:6px 0;padding-left:22px;">
+    <li>记住一个数:LAMBADA few-shot 从旧 SOTA 68.0 升到 86.4。</li>
+    <li>缺口(接下一阶段):GPT-3 会幻觉、不听指令,能力强不等于有用——催生对齐。</li>
+  </ul>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P20 · Chinchilla(Hoffmann, 2022)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">修正 Kaplan。同样训练算力下,参数和数据应当<strong>等比例</strong>增长(经验值约 20 tokens/参数)。70B 的 Chinchilla 全面击败 4 倍大的 280B Gopher(MMLU 67.6 vs 60.0)。结论:此前的大模型普遍"参数过大、数据欠喂",全行业从此转向"小一点的模型、多得多的数据"。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">注意口径:20:1 只对当时的 Dense 架构与训练制度成立,而且只优化训练 FLOPs,没算推理成本——这正是 LLaMA 要接着往下推的地方。</p>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段五 · 对齐与推理(第 21–25 页)</h2>
+  <p style="font-size:15px;color:#565656;margin:8px 0;">这一阶段回答"能力 ≠ 有用"。对齐把已有能力释放出来,推理让模型学会多想一会儿。ChatGPT 之后最热的战场。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P22 · InstructGPT(Ouyang, 2022)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;"><strong>ChatGPT 的直接技术基础,必讲。</strong> 三步 RLHF 管线:SFT 教格式 → 训练奖励模型学人类排序偏好 → PPO 让策略追求奖励,同时用 KL 锚定 SFT、混入预训练梯度守住能力。</p>
+  <p style="font-size:16px;margin:6px 0;"><strong>震撼结论</strong>:1.3B 的 InstructGPT 输出被人类偏好超过 175B 的 GPT-3。也就是说,对齐(会不会听人话)有时比单纯变大更重要。封闭域幻觉率从 41% 降到 21%。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P23 · Chain-of-Thought(Wei, 2022)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">在少量示例里展示中间推理步骤,足够大的模型无需更新权重就会一步步想再回答。PaLM 540B 在 GSM8K 从 17.9% 跳到 56.9%。</p>
+  <p style="font-size:16px;margin:6px 0;"><strong>关键</strong>:CoT 的收益主要在 ~100B 以上模型才"涌现",小模型无效。它证明推理是大模型的潜伏能力,只需正确唤起——这是 o1 / R1 长思维链的思想源头。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">诚实提醒:可读的推理链不等于忠实的推理过程,模型可能事后合理化、过程错而答案巧对。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P24 · DPO(Rafailov, 2023)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">把 RLHF 复杂的 PPO 在线循环用一个数学变换消掉——"你的语言模型偷偷就是个奖励模型"。用一个普通的分类损失(在离线偏好数据上训练)就能做偏好优化,不再需要显式奖励模型和在线 rollout。</p>
+  <p style="font-size:16px;margin:6px 0;"><strong>意义</strong>:把对齐从大厂专属工程变成"一张 GPU 卡也能做",开源社区的对齐由此爆发。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">口径:它消去了奖励模型和 RL loop,但没有消去 reference 模型与成对偏好假设;论文最大只测到 6B。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P25 · DeepSeek-R1(2025)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">把 CoT 从"prompt 唤起"升级为"RL 训得的内生能力"。R1-Zero 在 base 模型上不用任何推理 SFT,只靠 GRPO + 规则可验证奖励(数学答案对不对、代码测试过不过),就自发涌现出延长思考、回溯、自检("aha moment"),回答长度自动增长。</p>
+  <p style="font-size:16px;margin:6px 0;">记住一个数:AIME 从 15.6% 升到 77.9%,达到 o1 同级,且完全开源。相对前作:把 RLHF 的"人类偏好奖励"换成了"可验证正确性奖励"。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">口径:纯 RL 结论只适用于 R1-Zero;最终 R1 是冷启动 + 多轮 SFT/RL 的多阶段系统。开放任务难造可靠奖励。</p>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段六 · 知识与工具(第 26–28 页)</h2>
+  <p style="font-size:15px;color:#565656;margin:8px 0;">参数化记忆有三个硬伤:无法更新、无法溯源、容易幻觉。RAG 用检索补知识,ReAct 让模型用工具。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P27 · RAG(Lewis, 2020)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">生成前先检索,把"参数化记忆(模型权重)"和"非参数化记忆(向量库)"结合。知识更新只需换索引、不用重训。它是 2023 年后几乎所有企业级 LLM 应用的默认架构,也催生了整个向量数据库行业。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">提醒:检索到 ≠ 用对,grounded ≠ factual;还引入索引投毒、权限、prompt injection 等新的攻击面。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P28 · ReAct(Yao, 2022)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">Thought → Action → Observation 交替循环:推理指导行动,行动结果反哺推理。这是现代 LLM Agent 的最小闭环——工具调用、浏览器 / 代码 Agent 都用类似的轨迹结构。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">防误读:ReAct 单独并非处处胜过 CoT(HotpotQA 上 27.4 反而低于 CoT 29.4),最强是二者组合(35.1)。它的价值是可交互、可纠错的轨迹,而不是单点分数。</p>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段七 · 开源与效率(第 29–31 页)</h2>
+  <p style="font-size:15px;color:#565656;margin:8px 0;">GPT-3 之后最强模型全部闭源。这一阶段是开源社区的反击,以及"系统工程即竞争力"的集中展示。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P30 · LLaMA(Touvron, 2023)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">只用公开数据,把 Chinchilla 思路推向极致——为了推理便宜,故意"过训练"小模型(13B 喂 1T tokens)。目标从"一次训练 compute-optimal"扩展为"训练 + 大量推理的全生命周期成本"。RMSNorm + SwiGLU + RoPE + Decoder-only 成为此后开源模型的标准配方。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">防误读:初版是"开放权重研究发布",不是 OSI 开源;"13B 超 GPT-3"只对多数所测基准,MMLU 平均 63.4 仍低于 Chinchilla 67.5。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P31 · DeepSeek-V3(2024)· 图</h3>
+  <p style="font-size:16px;margin:6px 0;">算法 × 系统协同设计的教科书:671B 总参数、每 token 只激活 37B 的 MoE。MLA 压缩 KV cache + 细粒度 MoE + FP8 训练 + DualPipe + MTP,14.8T tokens 全程无不可恢复的 loss spike。它是 DeepSeek-R1 的基座。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">防误读:557.6 万美元只是官方一次训练运行的账本,不含研发 / 消融 / 数据 / 人力;671B 部署仍然很重。</p>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段八 · 系统工程(第 32–33 页)</h2>
+  <p style="font-size:16px;margin:6px 0;">不用逐个讲,给一个框架就够:<strong>训练侧</strong>解决"装得下、算得快"(张量并行 Megatron、显存分片 ZeRO、稀疏专家 Switch / MoE);<strong>推理侧</strong>解决"服务得起"(FlashAttention 省显存、GQA 压 KV cache、Speculative Decoding 与 vLLM / PagedAttention 提吞吐)。想深入的同学看仓库 08-systems 和 P1 清单。</p>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">阶段九 · 前沿观察(第 34–35 页)</h2>
+  <p style="font-size:16px;margin:6px 0;">诚实很重要:前沿 ≠ 经典。这一区每季度回顾,证明了持久影响力的才升级进主线。几条值得盯:推理与 test-time scaling(o 系列、Kimi K1.5、s1)、开源旗舰迭代(Qwen3、Llama 4、Kimi K2)、非 Transformer 路线(Mamba / SSM)、多模态原生化、Agent RL。</p>
+  <p style="font-size:15px;color:#565656;margin:6px 0;">给新人的判断标准:一篇论文值不值得从 P2 升到 P0,看它是否改变了后续所有人的做法。</p>
+
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;">收束(第 36–37 页)</h2>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P36 · 给新人的学习路径</h3>
+  <p style="font-size:16px;margin:6px 0;">把"读论文"变成可执行的习惯:① 先建地图,再填细节;② 每篇只问"它相对前作新增了什么";③ P0 读原文,P1 / P2 先读笔记;④ Attention、Scaling Law、DPO 各手推一遍;⑤ 前沿先进 P2,季度回顾再定级。最想传递的是第②点——不要记结论,要理解每一步为什么必须发生。</p>
+
+  <h3 style="font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;">P37 · 收尾</h3>
+  <p style="font-size:16px;margin:6px 0;">回收三条主线:表示 → 架构 → 规模 → 对齐 → 推理 → 工具 → 效率。留一句行动号召:这份 Atlas 不是我一个人的,是我们团队的——19 篇 P0 只是骨架,欢迎每个人往里加论文、纠错、画新图。谢谢。</p>
+
+</div>
+
+</doc-page>
+</x-dc>
+</body>
+</html>

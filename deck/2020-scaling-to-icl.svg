@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">从 Scaling Laws 到 GPT-3 In-context Learning</title>
+  <desc id="desc">左侧展示模型、数据和计算增加时测试损失按幂律平滑下降;右侧展示 GPT-3 在权重不变时通过零样本、单样本和少样本提示执行任务。</desc>
+  <defs>
+    <linearGradient id="header" x1="0" x2="1"><stop offset="0" stop-color="#dde1e6"></stop><stop offset="1" stop-color="#d2d7dd"></stop></linearGradient>
+    <linearGradient id="bridge" x1="0" x2="1">
+      <stop offset="0" stop-color="#e5ecf4"></stop>
+      <stop offset="1" stop-color="#f3e8ff"></stop>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#111c28" flood-opacity="0.12"></feDropShadow>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64768b"></path>
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#4675aa"></path>
+    </marker>
+    
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc"></rect>
+  <rect width="1600" height="124" fill="url(#header)"></rect>
+  <text x="70" y="62" class="cn title" fill="#141414">2020:可预测的 Scaling,催生可编程的 Prompt</text>
+  <text x="72" y="99" class="cn subtitle" fill="#141414">Kaplan:loss 随 N/D/C 平滑下降　→　GPT-3:规模让模型更会从上下文识别任务</text>
+
+  
+  <rect x="54" y="158" width="694" height="572" rx="24" fill="#ffffff" filter="url(#shadow)"></rect>
+  <circle cx="88" cy="201" r="14" fill="#5685ba"></circle>
+  <text x="116" y="211" class="cn panel-title">Scaling Laws:log-log 上是一条直线</text>
+  <text x="86" y="244" class="cn panel-sub">当其他资源不构成瓶颈,扩大模型/数据/算力都会稳定降低 cross-entropy</text>
+
+  
+  <line x1="132" y1="608" x2="672" y2="608" stroke="#94a5b8" stroke-width="2"></line>
+  <line x1="132" y1="608" x2="132" y2="292" stroke="#94a5b8" stroke-width="2"></line>
+  <text x="92" y="316" class="cn axis" transform="rotate(-90 92 316)">测试损失 L (log)</text>
+  <text x="374" y="646" class="cn axis">资源规模 X (log)</text>
+  <line x1="132" y1="530" x2="672" y2="530" stroke="#e2e8f0" stroke-width="1"></line>
+  <line x1="132" y1="452" x2="672" y2="452" stroke="#e2e8f0" stroke-width="1"></line>
+  <line x1="132" y1="374" x2="672" y2="374" stroke="#e2e8f0" stroke-width="1"></line>
+  <line x1="267" y1="292" x2="267" y2="608" stroke="#f1f5f9" stroke-width="1"></line>
+  <line x1="402" y1="292" x2="402" y2="608" stroke="#f1f5f9" stroke-width="1"></line>
+  <line x1="537" y1="292" x2="537" y2="608" stroke="#f1f5f9" stroke-width="1"></line>
+
+  <path d="M152 342 L242 374 L332 407 L422 438 L512 470 L602 502 L652 520" fill="none" stroke="#5685ba" stroke-width="4"></path>
+  <path d="M152 380 L242 408 L332 438 L422 465 L512 494 L602 522 L652 538" fill="none" stroke="#27415e" stroke-width="4"></path>
+  <path d="M152 420 L242 444 L332 468 L422 490 L512 514 L602 537 L652 550" fill="none" stroke="#4675aa" stroke-width="4"></path>
+  <g fill="#ffffff" stroke-width="3">
+    <circle cx="152" cy="342" r="5" stroke="#5685ba"></circle><circle cx="242" cy="374" r="5" stroke="#5685ba"></circle><circle cx="332" cy="407" r="5" stroke="#5685ba"></circle><circle cx="422" cy="438" r="5" stroke="#5685ba"></circle><circle cx="512" cy="470" r="5" stroke="#5685ba"></circle><circle cx="602" cy="502" r="5" stroke="#5685ba"></circle>
+    <circle cx="152" cy="380" r="5" stroke="#27415e"></circle><circle cx="242" cy="408" r="5" stroke="#27415e"></circle><circle cx="332" cy="438" r="5" stroke="#27415e"></circle><circle cx="422" cy="465" r="5" stroke="#27415e"></circle><circle cx="512" cy="494" r="5" stroke="#27415e"></circle><circle cx="602" cy="522" r="5" stroke="#27415e"></circle>
+    <circle cx="152" cy="420" r="5" stroke="#4675aa"></circle><circle cx="242" cy="444" r="5" stroke="#4675aa"></circle><circle cx="332" cy="468" r="5" stroke="#4675aa"></circle><circle cx="422" cy="490" r="5" stroke="#4675aa"></circle><circle cx="512" cy="514" r="5" stroke="#4675aa"></circle><circle cx="602" cy="537" r="5" stroke="#4675aa"></circle>
+  </g>
+  <rect x="432" y="304" width="264" height="98" rx="14" fill="#f8fafc" stroke="#e2e8f0"></rect>
+  <line x1="452" y1="329" x2="491" y2="329" stroke="#5685ba" stroke-width="4"></line><text x="504" y="334" class="mono line-label" fill="#4777ae">N: alpha=0.076</text>
+  <line x1="452" y1="354" x2="491" y2="354" stroke="#27415e" stroke-width="4"></line><text x="504" y="359" class="mono line-label" fill="#27415e">D: alpha=0.095</text>
+  <line x1="452" y1="379" x2="491" y2="379" stroke="#4675aa" stroke-width="4"></line><text x="504" y="384" class="mono line-label" fill="#4675aa">C: alpha=0.050</text>
+
+  <rect x="86" y="667" width="630" height="42" rx="12" fill="#eff6ff"></rect>
+  <text x="106" y="693" class="cn body">Kaplan 配方:N_opt ∝ C^0.73 · 数据增长较慢 · 大模型远未收敛就停</text>
+
+  
+  <rect x="852" y="158" width="694" height="572" rx="24" fill="#ffffff" filter="url(#shadow)"></rect>
+  <circle cx="886" cy="201" r="14" fill="#4675aa"></circle>
+  <text x="914" y="211" class="cn panel-title">GPT-3:任务写进 context,权重不变</text>
+  <text x="884" y="244" class="cn panel-sub">同一个 base LM 通过 instruction 与 demonstrations 在请求级切换任务</text>
+
+  <rect x="884" y="276" width="630" height="86" rx="16" fill="#f8fafc" stroke="#e2e8f0"></rect>
+  <rect x="884" y="378" width="630" height="112" rx="16" fill="#faf5ff" stroke="#e1e9f3"></rect>
+  <rect x="884" y="506" width="630" height="150" rx="16" fill="#f5f3ff" stroke="#e1e9f3"></rect>
+
+  <rect x="902" y="294" width="102" height="28" rx="14" fill="#e2e8f0"></rect>
+  <text x="953" y="314" class="cn prompt-label" text-anchor="middle">Zero-shot</text>
+  <text x="1024" y="315" class="mono prompt">Translate English to French: cheese =&gt;</text>
+  <text x="1024" y="342" class="cn small">0 个示例 · 只给任务说明</text>
+
+  <rect x="902" y="396" width="102" height="28" rx="14" fill="#f3e8ff"></rect>
+  <text x="953" y="416" class="cn prompt-label" text-anchor="middle">One-shot</text>
+  <text x="1024" y="415" class="mono prompt">sea otter =&gt; loutre de mer</text>
+  <text x="1024" y="440" class="mono prompt">cheese =&gt;</text>
+  <text x="1024" y="470" class="cn small">1 个示例 · 示范标签与输出格式</text>
+
+  <rect x="902" y="524" width="102" height="28" rx="14" fill="#ede9fe"></rect>
+  <text x="953" y="544" class="cn prompt-label" text-anchor="middle">Few-shot</text>
+  <text x="1024" y="543" class="mono prompt">sea otter =&gt; loutre de mer</text>
+  <text x="1024" y="568" class="mono prompt">peppermint =&gt; menthe poivree</text>
+  <text x="1024" y="593" class="mono prompt">cheese =&gt;</text>
+  <text x="1024" y="625" class="cn small">通常 10-100 个示例 · 受 2,048 token context 限制</text>
+
+  <rect x="884" y="674" width="630" height="36" rx="12" fill="#2f4f74"></rect>
+  <text x="1199" y="698" class="cn heading" text-anchor="middle" style="fill:#ffffff" fill="#ffffff">theta_after = theta_before · 不做 gradient update</text>
+
+  
+  <path d="M730 450 H870" stroke="#4675aa" stroke-width="4" marker-end="url(#arrow-purple)"></path>
+  <rect x="720" y="370" width="160" height="64" rx="22" fill="url(#bridge)" stroke="#c9d8e9"></rect>
+  <text x="800" y="393" class="cn small" text-anchor="middle">工程下注</text>
+  <text x="800" y="418" class="cn heading" text-anchor="middle">175B · 300B tokens</text>
+
+  
+  <rect x="54" y="762" width="1492" height="88" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+  <line x1="420" y1="778" x2="420" y2="834" stroke="#e2e8f0" stroke-width="2"></line>
+  <line x1="790" y1="778" x2="790" y2="834" stroke="#e2e8f0" stroke-width="2"></line>
+  <line x1="1160" y1="778" x2="1160" y2="834" stroke="#e2e8f0" stroke-width="2"></line>
+  <text x="86" y="792" class="cn small">LAMBADA accuracy</text><text x="86" y="824" class="cn metric">68.0 SOTA → GPT-3 few-shot 86.4</text>
+  <text x="452" y="792" class="cn small">SuperGLUE test</text><text x="452" y="824" class="cn metric">GPT-3 FS 71.8 vs SOTA 89.0</text>
+  <text x="822" y="792" class="cn small">2 位加法</text><text x="822" y="824" class="cn metric">13B ≈50% → 175B FS 100%</text>
+  <text x="1192" y="792" class="cn small">关键边界</text><text x="1192" y="824" class="cn metric">loss 平滑 ≠ 每项能力都平滑可靠</text>
+
+  <text x="54" y="882" class="cn source">左侧曲线为按论文指数绘制的讲解示意,不复刻原始坐标值。</text>
+  <text x="1546" y="882" class="cn source" text-anchor="end">依据:Kaplan et al., 2020; Brown et al., 2020</text>
+</svg>

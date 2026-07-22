@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  a { color: #141414; }
+  a:hover { color: #141414; }
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%" data-uneditable="">
+
+<section data-label="封面" data-speaker-notes="开场:这不是论文清单,而是一条主线故事。我们只挑 19 篇缺了它历史就断的论文,把 20 年 LLM 演进串成一条可讲的线。今天讲完,你会有一张能自己往下扩展的地图,而不是一堆孤立名词。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <h1 style="font-family:'Noto Serif SC',serif;font-size:96px;font-weight:700;line-height:1.08;margin:0;letter-spacing:0.01em;">LLM 经典论文演进史</h1>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:40px 0 0;width:560px;"></div>
+  <p style="font-family:'Noto Serif SC',serif;font-size:38px;font-weight:400;line-height:1.4;margin:36px 0 0;color:#565656;">从 2003 到 2025 · 大模型是怎么一步步来的</p>
+</section>
+
+<section data-label="主线" data-speaker-notes="一句话点题:每一次突破,都在解决上一次留下的问题。今天顺着这条线,从 2003 走到 2025,不求全,只讲最关键的几步。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:92px 120px 78px;display:flex;flex-direction:column;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:#8a8780;">导入</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:58px;font-weight:600;line-height:1.14;margin:12px 0 0;">看懂大模型,只需一条线索</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:34px 0 0;"></div>
+  <div style="margin-top:auto;margin-bottom:auto;max-width:1400px;">
+    <p style="font-family:'Noto Serif SC',serif;font-size:46px;font-weight:600;line-height:1.4;margin:0;">每一次突破,都是在解决上一次留下的问题。</p>
+    <p style="font-size:32px;line-height:1.6;margin:32px 0 0;color:#565656;">今天顺着这条"问题 → 突破"的线,从 2003 走到 2025 —— 不求全,只讲最关键的几步。</p>
+  </div>
+</section>
+
+<section data-label="全景演进" data-speaker-notes="先给全景,让听众心里有地图。注意这条链不是线性时间,而是能力叠加:每个阶段解决上一阶段暴露出的瓶颈。表示→架构→规模→对齐→推理→工具→效率。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:92px 120px 78px;display:flex;flex-direction:column;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:#8a8780;">Panorama</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:58px;font-weight:600;line-height:1.14;margin:12px 0 0;">全景:20 年演进逻辑</h2>
+  <p style="font-size:30px;color:#6a6862;margin:16px 0 0;">不是线性时间,而是能力叠加 —— 每一步都在解上一步暴露的瓶颈</p>
+  <div style="height:1px;background:rgba(27,27,26,0.16);margin:34px 0 0;"></div>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 14px;margin-top:44px;">
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">神经语言模型 <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">2003</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">词向量 <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">2013</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">Seq2Seq <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">2014</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">Attention <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">2015</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid #141414;border-radius:2px;padding:14px 22px;font-size:25px;font-weight:600;background:#ffffff;color:#141414;">Transformer <span style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:#565656;">2017</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">预训练与迁移 <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">2018–19</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">Scaling 与 ICL <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">2020–22</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">对齐 RLHF / DPO <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">2022–23</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">CoT 与推理 RL <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">2022–25</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">RAG / Agent <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">2020–23</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">开源与效率 <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">2023–24</span></span>
+    <span style="color:#a3a09a;font-size:26px;">→</span>
+    <span style="border:1px solid rgba(27,27,26,0.2);border-radius:2px;padding:14px 20px;font-size:25px;background:#fff;">系统工程 <span style="color:#a3a09a;font-family:'IBM Plex Mono',monospace;font-size:24px;">MoE / FlashAttn / vLLM</span></span>
+  </div>
+</section>
+
+<section data-label="时间线" data-speaker-notes="Transformer(2017)是全场枢纽:它之前是如何表示与对齐,它之后所有主角都是它的变体。让听众记住三个时间锚点:2017 Transformer、2020 GPT-3、2022 InstructGPT(ChatGPT 背后)。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:92px 120px 78px;display:flex;flex-direction:column;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:#8a8780;">Timeline</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:58px;font-weight:600;line-height:1.14;margin:12px 0 0;">关键论文时间线</h2>
+  <div style="height:1px;background:rgba(27,27,26,0.16);margin:30px 0 0;"></div>
+  <div style="display:grid;grid-template-columns:repeat(9,1fr);margin-top:80px;flex:1;">
+    <div style="border-top:1px solid rgba(27,27,26,0.28);padding-top:26px;position:relative;">
+      <div style="width:9px;height:9px;background:#6a6862;border-radius:50%;position:absolute;top:-5px;left:0;"></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;">2003</div>
+      <div style="font-size:24px;margin-top:14px;line-height:1.5;">NNLM</div>
+    </div>
+    <div style="border-top:1px solid rgba(27,27,26,0.28);padding-top:26px;position:relative;">
+      <div style="width:9px;height:9px;background:#6a6862;border-radius:50%;position:absolute;top:-5px;left:0;"></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;">2013</div>
+      <div style="font-size:24px;margin-top:14px;line-height:1.5;">Word2Vec</div>
+    </div>
+    <div style="border-top:1px solid rgba(27,27,26,0.28);padding-top:26px;position:relative;">
+      <div style="width:9px;height:9px;background:#6a6862;border-radius:50%;position:absolute;top:-5px;left:0;"></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;">2014–15</div>
+      <div style="font-size:24px;margin-top:14px;line-height:1.5;">Seq2Seq<br>Bahdanau Attn</div>
+    </div>
+    <div style="border-top:1px solid #141414;padding-top:26px;position:relative;">
+      <div style="width:13px;height:13px;background:#141414;border-radius:50%;position:absolute;top:-7px;left:0;"></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:700;color:#141414;">2017</div>
+      <div style="font-size:24px;margin-top:14px;line-height:1.5;font-weight:600;">Transformer</div>
+    </div>
+    <div style="border-top:1px solid rgba(27,27,26,0.28);padding-top:26px;position:relative;">
+      <div style="width:9px;height:9px;background:#6a6862;border-radius:50%;position:absolute;top:-5px;left:0;"></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;">2018–19</div>
+      <div style="font-size:24px;margin-top:14px;line-height:1.5;">GPT-1 · BERT<br>T5</div>
+    </div>
+    <div style="border-top:1px solid rgba(27,27,26,0.28);padding-top:26px;position:relative;">
+      <div style="width:9px;height:9px;background:#6a6862;border-radius:50%;position:absolute;top:-5px;left:0;"></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;">2020</div>
+      <div style="font-size:24px;margin-top:14px;line-height:1.5;">GPT-3 · Scaling<br>Laws · RAG</div>
+    </div>
+    <div style="border-top:1px solid rgba(27,27,26,0.28);padding-top:26px;position:relative;">
+      <div style="width:9px;height:9px;background:#6a6862;border-radius:50%;position:absolute;top:-5px;left:0;"></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;">2022</div>
+      <div style="font-size:24px;margin-top:14px;line-height:1.5;">Chinchilla · Instruct<br>GPT · CoT · ReAct</div>
+    </div>
+    <div style="border-top:1px solid rgba(27,27,26,0.28);padding-top:26px;position:relative;">
+      <div style="width:9px;height:9px;background:#6a6862;border-radius:50%;position:absolute;top:-5px;left:0;"></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;">2023</div>
+      <div style="font-size:24px;margin-top:14px;line-height:1.5;">LLaMA · DPO</div>
+    </div>
+    <div style="border-top:1px solid rgba(27,27,26,0.28);padding-top:26px;position:relative;">
+      <div style="width:9px;height:9px;background:#6a6862;border-radius:50%;position:absolute;top:-5px;left:0;"></div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;">2024–25</div>
+      <div style="font-size:24px;margin-top:14px;line-height:1.5;">DeepSeek-V3<br>DeepSeek-R1</div>
+    </div>
+  </div>
+  <div style="font-size:24px;color:#6a6862;margin-top:20px;">三个记忆锚点:<span style="color:#141414;font-weight:500;">2017 Transformer</span> · <span style="color:#141414;font-weight:500;">2020 GPT-3</span> · <span style="color:#141414;font-weight:500;">2022 InstructGPT</span></div>
+</section>
+
+<section data-label="三条主线" data-speaker-notes="这三句话是整场的记忆锚点。建议开场先埋一句、结尾再回收。如果听众只记住三句话,就是这三条。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:92px 120px 78px;display:flex;flex-direction:column;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:#8a8780;">Three Threads</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:58px;font-weight:600;line-height:1.14;margin:12px 0 0;">三条主线叙事(全片收束)</h2>
+  <div style="height:1px;background:rgba(27,27,26,0.16);margin:30px 0 0;"></div>
+  <div style="display:flex;flex-direction:column;gap:0;margin-top:34px;flex:1;justify-content:center;">
+    <div style="display:flex;gap:40px;align-items:baseline;padding:30px 0;border-bottom:1px solid rgba(27,27,26,0.14);">
+      <div style="font-family:'Noto Serif SC',serif;font-size:44px;color:#141414;font-weight:600;width:220px;flex-shrink:0;">① 表示</div>
+      <div style="font-size:29px;line-height:1.5;">词是向量(NNLM / Word2Vec)→ 句子是向量(Seq2Seq)→ 上下文即表示(Attention / Transformer)</div>
+    </div>
+    <div style="display:flex;gap:40px;align-items:baseline;padding:30px 0;border-bottom:1px solid rgba(27,27,26,0.14);">
+      <div style="font-family:'Noto Serif SC',serif;font-size:44px;color:#141414;font-weight:600;width:220px;flex-shrink:0;">② 范式</div>
+      <div style="font-size:29px;line-height:1.5;">每任务一个模型 → 预训练+微调(GPT-1 / BERT / T5)→ 预训练+提示(GPT-3)→ 预训练+对齐(InstructGPT / DPO)→ 预训练+推理 RL(R1)</div>
+    </div>
+    <div style="display:flex;gap:40px;align-items:baseline;padding:30px 0;">
+      <div style="font-family:'Noto Serif SC',serif;font-size:44px;color:#141414;font-weight:600;width:220px;flex-shrink:0;">③ 杠杆</div>
+      <div style="font-size:29px;line-height:1.5;">更大参数(Scaling Laws)→ 更多数据(Chinchilla)→ 更好对齐(RLHF)→ 更多思考时间(CoT / R1)→ 更省的系统(V3)</div>
+    </div>
+  </div>
+</section>
+
+<section data-label="§1 基础" data-speaker-notes="过渡:在深度学习之前,词是离散符号,彼此毫无关系。这一阶段的突破是把词变成向量,让相似的词共享统计强度。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.26em;color:#8a8780;">阶段一 / STAGE 01 · FOUNDATIONS</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">神经语言模型与词向量</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1200px;">阶段问题:语言如何变成机器可学习的连续向量?统计 n-gram 的稀疏性瓶颈如何突破?</p>
+</section>
+
+<section data-label="NNLM 2003" data-speaker-notes="NNLM(Bengio 2003):第一次用神经网络同时学词向量和语言模型。查表矩阵 C 就是今天所有 LLM 第一层的祖先。Brown 语料困惑度比最好 n-gram 低 24%。局限:softmax 输出层是计算瓶颈,慢——直接催生了下一篇。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2003-nnlm-architecture.svg" alt="NNLM 2003 架构:查表 → 拼接 → softmax,embedding 在这里诞生" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="Word2Vec 2013" data-speaker-notes="Word2Vec(Mikolov 2013):砍掉隐藏层,十亿词一天训完。king−man+woman≈queen 说明向量空间里有语义代数。核心信念:简单目标+海量数据 &gt; 复杂模型+小数据——scaling 思想的第一次预演。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2013-word2vec-analogy.svg" alt="Word2Vec 2013 类比:king/queen/man/woman 平行四边形 + CBOW/Skip-gram" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="§2 序列建模" data-speaker-notes="翻译任务逼出了 Encoder-Decoder。但把整句压进一个向量会丢信息,长句尤其糟——Attention 就是为解决这个瓶颈而生。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.26em;color:#8a8780;">阶段二 / STAGE 02 · SEQ2SEQ &amp; ATTENTION</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">Seq2Seq 与 Attention</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1200px;">阶段问题:如何让网络处理"一个序列进、另一个序列出"?固定向量的信息瓶颈如何拆除?</p>
+</section>
+
+<section data-label="Seq2Seq+Attn" data-speaker-notes="一张图讲两篇:Seq2Seq(Sutskever 2014)用两个 LSTM 首尾相接,中间固定向量是信息瓶颈(倒序输入让 BLEU 25.9→30.6)。Bahdanau(2015)让解码每步动态注意源句不同位置,瓶颈被拆除,长句 BLEU 不再衰减(全测试集 28.45 vs 17.82)。Attention 从这里诞生。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  
+<img src="assets/diagrams/2015-bahdanau-attention-bottleneck.svg" alt="Seq2Seq 信息瓶颈 vs Bahdanau Attention 按需检索" style="width:100%;height:100%;object-fit:cover;display:block;"></section>
+
+<section data-label="§3 架构与预训练" data-speaker-notes="本阶段是全片核心。Transformer 解决并行+长程,然后 GPT-1/BERT/T5 三条路线分别探索怎么用预训练。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.26em;color:#8a8780;">阶段三 / STAGE 03 · ARCHITECTURE &amp; PRETRAINING</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">Transformer / GPT-1 / BERT / T5</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1200px;">阶段问题:能否彻底抛弃 RNN 实现并行训练?预训练能否成为 NLP 的通用底座?</p>
+</section>
+
+<section data-label="Transformer 2017" data-speaker-notes="Transformer(Vaswani 2017):全片枢纽。一行公式 Attention(Q,K,V)=softmax(QKᵀ/√d)V 是现代 LLM 最重要的公式。任意两 token 距离恒为 1、训练完全并行。WMT14 英德 28.4 BLEU,base 版 8 卡 12 小时。之后 GPT 取 Decoder、BERT 取 Encoder、T5 保留两者。这一页多花时间,手推 QKV。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2017-transformer-qkv.svg" alt="Transformer QKV:project → match → retrieve 完整矩阵路径" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="QKV 手推" data-speaker-notes="真正手推 QKV。拿它举例:每个 token 通过三组可学习矩阵投影。Q 是检索需求,K 是可匹配索引,V 是被取回内容。QKᵀ 得两两分数,除以根号 dk 防止维度大时点积方差过大、softmax 过饱和;归一化后对 V 加权。强调分数是学出来的,不是人为写入指代规则。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:92px 120px 78px;display:flex;flex-direction:column;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:#8a8780;">Transformer · 专题一</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:54px;font-weight:600;line-height:1.14;margin:12px 0 0;">Q、K、V:一次检索式的信息聚合</h2>
+  <div style="height:1px;background:rgba(27,27,26,0.16);margin:28px 0 0;"></div>
+  <div style="display:grid;grid-template-columns:200px 1fr 1.35fr;margin-top:32px;font-size:26px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8780;padding:14px 0;">投影</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8780;padding:14px 0;">直觉</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.14em;text-transform:uppercase;color:#8a8780;padding:14px 0;">在"猫趴在垫子上,它睡着了"中的角色</div>
+    <div style="font-weight:600;padding:20px 0;border-top:1px solid rgba(27,27,26,0.14);">Query</div>
+    <div style="padding:20px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">当前 token 想找什么</div>
+    <div style="padding:20px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">"它"在寻找自己的指代对象</div>
+    <div style="font-weight:600;padding:20px 0;border-top:1px solid rgba(27,27,26,0.14);">Key</div>
+    <div style="padding:20px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">每个 token 可以被怎样匹配</div>
+    <div style="padding:20px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">"猫""垫子""睡着"分别提供匹配线索</div>
+    <div style="font-weight:600;padding:20px 0;border-top:1px solid rgba(27,27,26,0.14);">Value</div>
+    <div style="padding:20px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">匹配后真正传递什么信息</div>
+    <div style="padding:20px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">把高权重 token 的内容汇入"它"的新表示</div>
+  </div>
+  <div style="display:flex;gap:40px;align-items:center;margin-top:auto;padding-top:30px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:27px;color:#141414;line-height:1.6;flex:1;">Q = XW<sub>Q</sub>&nbsp;&nbsp;K = XW<sub>K</sub>&nbsp;&nbsp;V = XW<sub>V</sub><br>Attention(Q,K,V) = softmax(QKᵀ / √d<sub>k</sub>) V</div>
+    <div style="font-size:24px;color:#6a6862;line-height:1.6;flex:1;border-left:1px solid rgba(27,27,26,0.16);padding-left:36px;">四步手推:投影 Q/K/V → 计算相似度 → softmax 归一化 → 对 V 加权求和。<span style="color:#141414;">Attention 不只是"看哪里",而是为每个 token 动态重写一份上下文化表示。</span></div>
+  </div>
+</section>
+
+<section data-label="Multi-head/Mask" data-speaker-notes="上一页讲单头,这一页讲为什么要多头和 mask。每个 head 独立投影,拼接再映射,增加的是表示子空间,不应拟人化成固定语法头。三种 attention:Encoder 全看,Decoder 因自回归遮未来,Cross-attention 用 Decoder query 读 Encoder key/value。GPT 只留 masked decoder self-attn;BERT 只留 encoder self-attn。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:92px 120px 78px;display:flex;flex-direction:column;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:#8a8780;">Transformer · 专题二</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:54px;font-weight:600;line-height:1.14;margin:12px 0 0;">Multi-head、Mask、Cross-attention 各司其职</h2>
+  <div style="height:1px;background:rgba(27,27,26,0.16);margin:24px 0 0;"></div>
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:25px;color:#141414;line-height:1.6;margin-top:26px;">head<sub>i</sub> = Attention(QW<sub>i</sub><sup>Q</sup>, KW<sub>i</sub><sup>K</sup>, VW<sub>i</sub><sup>V</sup>)&nbsp;·&nbsp;MultiHead = Concat(head<sub>1</sub>…head<sub>h</sub>) W<sup>O</sup></div>
+  <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;margin-top:30px;font-size:25px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:12px 0;">模块</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:12px 0;">Q 来自</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:12px 0;">K / V 来自</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:12px 0;">可见范围</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);">Encoder self-attention</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">Encoder 当前层</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">同一序列</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">全部位置</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);">Decoder masked self-attn</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">Decoder 当前层</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">已生成序列</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">只看当前及之前</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);">Encoder-decoder attention</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">Decoder</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">Encoder 输出</div>
+    <div style="padding:18px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">完整源序列</div>
+  </div>
+  <div style="display:flex;gap:50px;margin-top:auto;padding-top:28px;font-size:24px;color:#4a4843;line-height:1.55;">
+    <div style="flex:1;"><span style="font-weight:600;color:#141414;">Multi-head:</span> 在不同投影子空间并行聚合,不必把所有关系挤进一张注意力图。</div>
+    <div style="flex:1;"><span style="font-weight:600;color:#141414;">Causal mask:</span> 把未来位置分数设为 −∞,softmax 后权重为 0。</div>
+  </div>
+  <div style="border-top:1px solid rgba(27,27,26,0.16);margin-top:24px;padding-top:16px;font-size:24px;color:#6a6862;"><span style="font-family:'IBM Plex Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;font-size:17px;">注意 &nbsp;</span> 注意力头可呈现位置、指代或句法模式,但"某个头固定负责某种语义"不是机制保证。</div>
+</section>
+
+<section data-label="复杂度权衡" data-speaker-notes="这是 Transformer 为什么能 scale 的答案。原论文 Table 1 对比复杂度、顺序操作和最大路径。RNN 单步不一定更贵,但必须按 n 步串行;self-attention 路径长度恒为 1 且整句并行。代价是 n 平方注意力矩阵。提醒:Transformer 不等于只有 Attention,FFN 往往占更多参数和 FLOPs;原版 post-norm,现代常改 pre-norm。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:92px 120px 78px;display:flex;flex-direction:column;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:#8a8780;">Transformer · 专题三</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:54px;font-weight:600;line-height:1.14;margin:12px 0 0;">赢在并行与短路径,代价是二次复杂度</h2>
+  <div style="height:1px;background:rgba(27,27,26,0.16);margin:28px 0 0;"></div>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;margin-top:34px;font-size:26px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:14px 0;">层类型</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:14px 0;text-align:right;">单层复杂度</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:14px 0;text-align:right;">顺序操作数</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:14px 0;text-align:right;">最长依赖路径</div>
+    <div style="padding:22px 0;border-top:1px solid #141414;font-weight:600;">Self-attention</div>
+    <div style="padding:22px 0;border-top:1px solid #141414;text-align:right;font-family:'IBM Plex Mono',monospace;">O(n²·d)</div>
+    <div style="padding:22px 0;border-top:1px solid #141414;text-align:right;font-family:'IBM Plex Mono',monospace;color:#141414;font-weight:600;">O(1)</div>
+    <div style="padding:22px 0;border-top:1px solid #141414;text-align:right;font-family:'IBM Plex Mono',monospace;color:#141414;font-weight:600;">O(1)</div>
+    <div style="padding:22px 0;border-top:1px solid rgba(27,27,26,0.14);">Recurrent</div>
+    <div style="padding:22px 0;border-top:1px solid rgba(27,27,26,0.14);text-align:right;font-family:'IBM Plex Mono',monospace;">O(n·d²)</div>
+    <div style="padding:22px 0;border-top:1px solid rgba(27,27,26,0.14);text-align:right;font-family:'IBM Plex Mono',monospace;">O(n)</div>
+    <div style="padding:22px 0;border-top:1px solid rgba(27,27,26,0.14);text-align:right;font-family:'IBM Plex Mono',monospace;">O(n)</div>
+    <div style="padding:22px 0;border-top:1px solid rgba(27,27,26,0.14);">Convolutional</div>
+    <div style="padding:22px 0;border-top:1px solid rgba(27,27,26,0.14);text-align:right;font-family:'IBM Plex Mono',monospace;">O(k·n·d²)</div>
+    <div style="padding:22px 0;border-top:1px solid rgba(27,27,26,0.14);text-align:right;font-family:'IBM Plex Mono',monospace;">O(1)</div>
+    <div style="padding:22px 0;border-top:1px solid rgba(27,27,26,0.14);text-align:right;font-family:'IBM Plex Mono',monospace;">O(logₖ n)</div>
+  </div>
+  <div style="display:flex;gap:50px;margin-top:auto;padding-top:28px;font-size:24px;color:#4a4843;line-height:1.55;">
+    <div style="flex:1;"><span style="font-weight:600;color:#141414;">训练杠杆:</span> 序列内 token 可并行,GPU 一次做大矩阵乘。</div>
+    <div style="flex:1;"><span style="font-weight:600;color:#141414;">建模杠杆:</span> 任意两 token 一层直接交互,长程信号无需走过 n 个 RNN step。</div>
+  </div>
+  <div style="border-top:1px solid rgba(27,27,26,0.16);margin-top:24px;padding-top:16px;font-size:24px;color:#6a6862;"><span style="font-family:'IBM Plex Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;font-size:17px;">代价 &nbsp;</span> O(n²) 时间/显存随上下文快速增长 —— FlashAttention、稀疏/线性注意力、KV-cache 优化都从这里长出来。</div>
+</section>
+
+<section data-label="GPT-1 vs BERT" data-speaker-notes="一张图讲两篇路线分叉:GPT-1(2018)用 Decoder 单向、生成式预训练+微调,9/12 任务 SOTA。BERT(2018)用 Encoder 双向、Masked LM 完形填空,GLUE 80.5 碾压。当时 BERT 风头更盛,但后来规模化竞赛是 Decoder-only 路线胜出——这个历史反转值得讲。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2018-gpt1-vs-bert.svg" alt="GPT-1 单向 Decoder vs BERT 双向 Encoder 路线分叉" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="T5 2019" data-speaker-notes="T5(Raffel 2019):把翻译/分类/摘要/回归全部统一成文本进、文本出,再做地毯式消融。意义不只是模型,而是用自然语言描述任务这个思想——直接预告了后来的 instruction tuning。C4 数据集也从这里来。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2019-t5-text-to-text.svg" alt="T5 统一 text-to-text 范式 + span corruption 预训练" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="§4 规模" data-speaker-notes="这一阶段把要不要做大从信仰问题变成算术问题,再由 GPT-3 验证收益、Chinchilla 修正配比。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.26em;color:#8a8780;">阶段四 / STAGE 04 · SCALING</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">Scaling Laws / GPT-3 / Chinchilla</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1200px;">阶段问题:模型做大到底有没有尽头?参数、数据、算力应当如何分配?</p>
+</section>
+
+<section data-label="Scaling→GPT-3" data-speaker-notes="一张图讲两篇:Scaling Laws(Kaplan 2020)发现损失随参数/数据/算力呈幂律平滑下降,横跨 7 个数量级——直接促成 GPT-3 立项。GPT-3(2020)175B 验证预言,并带来 In-context Learning:不更新权重、prompt 里给几个例子就能做新任务。范式从预训练+微调变成预训练+提示。但 GPT-3 会幻觉、不听指令——催生下一阶段的对齐。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2020-scaling-to-icl.svg" alt="Scaling Laws 幂律 → GPT-3 in-context learning" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="Chinchilla 2022" data-speaker-notes="Chinchilla(Hoffmann 2022):修正 Kaplan。同样算力下,参数和数据应等比例增长(约 20 tokens/参数)。70B 的 Chinchilla 全面击败 4 倍大的 280B Gopher。结论:此前大模型普遍参数过大、数据欠喂。全行业转向小模型、多数据。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2022-chinchilla-isoflop.svg" alt="Chinchilla IsoFLOP 与 Gopher/Chinchilla 对比" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="§5 对齐与推理" data-speaker-notes="本阶段回答能力≠有用。对齐把已有能力释放出来,推理让模型学会多想一会儿。这是 ChatGPT 之后最热的战场。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.26em;color:#8a8780;">阶段五 / STAGE 05 · ALIGNMENT &amp; REASONING</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">InstructGPT / CoT / DPO / DeepSeek-R1</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1200px;">阶段问题:模型能力强了,如何让它听懂人话、符合偏好?又如何让它真正会推理?</p>
+</section>
+
+<section data-label="InstructGPT" data-speaker-notes="InstructGPT(Ouyang 2022):ChatGPT 的直接技术基础,必讲图。SFT→奖励模型→PPO 三步 RLHF 管线,把人类偏好变成优化目标。震撼结论:1.3B 的 InstructGPT 输出被人类偏好超过 175B 的 GPT-3——对齐比单纯变大更重要。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2022-instructgpt-rlhf.svg" alt="InstructGPT RLHF 三阶段 SFT→RM→PPO 与两条护栏" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="CoT 2022" data-speaker-notes="Chain-of-Thought(Wei 2022):在示例里展示中间推理步骤,模型就会一步步想。PaLM 540B 在 GSM8K 从 18% 跳到 57%。关键:CoT 收益只在大模型上涌现,小模型无效。它发现推理是大模型的潜伏能力,只需正确唤起——o1/R1 长思维链的思想源头。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2022-cot-prompting.svg" alt="标准提示 vs Chain-of-Thought,17.9%→56.9%" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="DPO 2023" data-speaker-notes="DPO(Rafailov 2023):把 RLHF 复杂的 PPO 循环用数学变换消掉,你的语言模型偷偷就是个奖励模型。一个简单的分类损失就能做偏好优化。意义:把对齐从大厂专属工程变成一张 GPU 卡也能做,开源社区对齐由此爆发。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2023-dpo-vs-ppo.svg" alt="PPO-RLHF vs DPO:消去 RM 与在线 RL loop" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="DeepSeek-R1" data-speaker-notes="DeepSeek-R1(2025):把 CoT 从 prompt 唤起升级为 RL 训得的内生能力。纯强化学习(GRPO+可验证奖励)让 R1-Zero 无需任何 SFT 就自发涌现反思、自我纠错(aha moment),回答长度自动增长。AIME 2024 从 15.6% 升到 77.9%,达到 o1 同级,且完全开源。把 RLHF 的人类偏好奖励换成可验证正确性奖励。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2025-deepseek-r1-evolution.svg" alt="DeepSeek-R1-Zero 准确率与思考长度同步增长" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="§6 知识与工具" data-speaker-notes="参数化记忆有三个硬伤:无法更新、无法溯源、容易幻觉。RAG 用检索补知识,ReAct 让模型用工具。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.26em;color:#8a8780;">阶段六 / STAGE 06 · RAG &amp; AGENTS</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">RAG 与 Agent</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1200px;">阶段问题:参数里装不下全世界的知识且会过时,模型如何用外部知识和工具?</p>
+</section>
+
+<section data-label="RAG 2020" data-speaker-notes="RAG(Lewis 2020):生成前先检索,把参数化记忆和非参数化记忆(向量库)结合。知识更新只需换索引、不用重训。它是 2023 年后几乎所有企业级 LLM 应用的默认架构,也催生了整个向量数据库行业。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2020-rag-memory.svg" alt="RAG:参数记忆 + 非参数记忆,RAG-Sequence/RAG-Token" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="ReAct 2022" data-speaker-notes="ReAct(Yao 2022):Thought→Action→Observation 交替循环,推理指导行动、行动结果反哺推理。现代 LLM Agent 的最小闭环。防误读:ReAct 单独并非处处胜过 CoT——HotpotQA 上 27.4 反而低于 CoT 29.4,最强是二者组合(35.1)。价值是可交互、可纠错的轨迹结构。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2022-react-loop.svg" alt="ReAct:Thought/Action/Observation 闭环" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="§7 开源与效率" data-speaker-notes="GPT-3 之后最强模型全部闭源。这一阶段是开源社区的反击,以及系统工程即竞争力的集中展示。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.26em;color:#8a8780;">阶段七 / STAGE 07 · OPEN MODELS &amp; EFFICIENCY</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">LLaMA / DeepSeek-V3</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1200px;">阶段问题:前沿能力能否开源复现?训练与推理成本能否降一个数量级?</p>
+</section>
+
+<section data-label="LLaMA 2023" data-speaker-notes="LLaMA(Touvron 2023):只用公开数据,把 Chinchilla 思路推向极致——为了推理便宜,故意过训练小模型(13B 喂 1T tokens)。RMSNorm+SwiGLU+RoPE+Decoder-only 成为此后开源模型标准配方。防误读:初版是开放权重研究发布,不是 OSI 开源;13B 超 GPT-3 只对多数所测基准,MMLU 平均 63.4 仍低于 Chinchilla 67.5。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2023-llama-data-scale.svg" alt="LLaMA:更小参数 × 更多数据,开放许可边界" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="DeepSeek-V3" data-speaker-notes="DeepSeek-V3(2024):671B 总参/37B 激活的 MoE,算法×系统协同设计的教科书。MLA 压缩 KV cache + 细粒度 MoE + FP8 训练 + DualPipe + MTP。14.8T tokens 全程无不可恢复的 loss spike。防误读:557.6 万美元只是官方训练运行账本,不含研发/消融/数据/人力。它是 R1 的基座。" style="background:#ffffff;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+  <img src="assets/diagrams/2024-deepseek-v3-codesign.svg" alt="DeepSeek-V3:671B→37B 的算法系统协同设计" style="width:100%;height:100%;object-fit:cover;display:block;">
+</section>
+
+<section data-label="§8 系统工程" data-speaker-notes="这些是把前面所有模型变成现实的底层工程。面试和实战常问,但历史主线上一页足够。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.26em;color:#8a8780;">阶段八 / STAGE 08 · SYSTEMS</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">训得动、跑得起</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1200px;">阶段问题:千亿模型如何训得动、跑得起?(本阶段偏工程,一页带过)</p>
+</section>
+
+<section data-label="系统工程全景" data-speaker-notes="不用逐个讲,给一个框架:训练侧解决装得下、算得快,推理侧解决服务得起。想深入的同学看仓库 08-systems 和 P1 清单。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:92px 120px 78px;display:flex;flex-direction:column;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:#8a8780;">Systems</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:54px;font-weight:600;line-height:1.14;margin:12px 0 0;">系统工程全景</h2>
+  <div style="height:1px;background:rgba(27,27,26,0.16);margin:26px 0 0;"></div>
+  <div style="display:grid;grid-template-columns:1.1fr 0.4fr 2.4fr;margin-top:24px;font-size:25px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:12px 0;">论文</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:12px 0;">年</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.12em;text-transform:uppercase;color:#8a8780;padding:12px 0;">一句话</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-weight:500;">Megatron-LM</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-family:'IBM Plex Mono',monospace;color:#6a6862;">2019</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">张量并行:把单层矩阵乘切到多卡</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-weight:500;">ZeRO</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-family:'IBM Plex Mono',monospace;color:#6a6862;">2019</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">优化器 / 梯度 / 参数分片,消灭显存冗余</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-weight:500;">Switch Transformer</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-family:'IBM Plex Mono',monospace;color:#6a6862;">2021</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">MoE 每 token 选 1 专家,万亿参数可训</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-weight:500;">FlashAttention</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-family:'IBM Plex Mono',monospace;color:#6a6862;">2022</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">IO 感知精确注意力,不落显存,快 2–4×</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-weight:500;">Speculative Decoding</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-family:'IBM Plex Mono',monospace;color:#6a6862;">2022</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">小模型起草、大模型验证,无损加速</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-weight:500;">GQA</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-family:'IBM Plex Mono',monospace;color:#6a6862;">2023</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">分组共享 KV 头,压缩 KV cache</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-weight:500;">vLLM / PagedAttention</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);font-family:'IBM Plex Mono',monospace;color:#6a6862;">2023</div>
+    <div style="padding:16px 0;border-top:1px solid rgba(27,27,26,0.14);color:#4a4843;">用虚拟内存分页管理 KV cache,吞吐数倍</div>
+  </div>
+  <div style="border-top:1px solid rgba(27,27,26,0.16);margin-top:auto;padding-top:18px;font-size:24px;color:#6a6862;">训练侧:并行 / 显存 / MoE&nbsp;&nbsp;·&nbsp;&nbsp;推理侧:FlashAttn / KV cache / 投机解码</div>
+</section>
+
+<section data-label="§9 前沿观察" data-speaker-notes="诚实很重要:前沿不等于经典。这一区每季度回顾,证明持久影响力的才升级进主线。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.26em;color:#8a8780;">阶段九 / STAGE 09 · FRONTIER WATCH</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">2025–2026 · 暂不称经典</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1200px;">滚动更新区:可能 2–3 年后回看成为经典,但现在下结论为时尚早。</p>
+</section>
+
+<section data-label="前沿清单" data-speaker-notes="给新人一个如何持续跟进的方法,而不是一份会过期的清单。重点是判断力:什么样的论文值得从 P2 升到 P0?——看它是否改变了后续所有人的做法。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:92px 120px 78px;display:flex;flex-direction:column;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:#8a8780;">Frontier Watch</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:54px;font-weight:600;line-height:1.14;margin:12px 0 0;">前沿观察清单</h2>
+  <div style="height:1px;background:rgba(27,27,26,0.16);margin:30px 0 0;"></div>
+  <div style="display:flex;flex-direction:column;margin-top:20px;flex:1;justify-content:center;">
+    <div style="display:flex;gap:36px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(27,27,26,0.12);">
+      <div style="font-size:27px;font-weight:600;width:340px;flex-shrink:0;">推理与 test-time scaling</div>
+      <div style="font-size:26px;color:#4a4843;line-height:1.5;">OpenAI o 系列 · Kimi K1.5 · s1(极简复现测试时扩展)</div>
+    </div>
+    <div style="display:flex;gap:36px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(27,27,26,0.12);">
+      <div style="font-size:27px;font-weight:600;width:340px;flex-shrink:0;">开源旗舰迭代</div>
+      <div style="font-size:26px;color:#4a4843;line-height:1.5;">Qwen3 · Llama 4 · Kimi K2(agentic 训练)</div>
+    </div>
+    <div style="display:flex;gap:36px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(27,27,26,0.12);">
+      <div style="font-size:27px;font-weight:600;width:340px;flex-shrink:0;">非 Transformer 路线</div>
+      <div style="font-size:26px;color:#4a4843;line-height:1.5;">Mamba / SSM 状态空间模型 · 混合架构</div>
+    </div>
+    <div style="display:flex;gap:36px;align-items:baseline;padding:26px 0;border-bottom:1px solid rgba(27,27,26,0.12);">
+      <div style="font-size:27px;font-weight:600;width:340px;flex-shrink:0;">多模态原生化</div>
+      <div style="font-size:26px;color:#4a4843;line-height:1.5;">早期融合的 omni 模型</div>
+    </div>
+    <div style="display:flex;gap:36px;align-items:baseline;padding:26px 0;">
+      <div style="font-size:27px;font-weight:600;width:340px;flex-shrink:0;">Agent RL</div>
+      <div style="font-size:26px;color:#4a4843;line-height:1.5;">端到端强化学习训练的搜索 / 编码 Agent</div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(27,27,26,0.16);padding-top:16px;font-size:24px;color:#6a6862;">维护方式:每季度回顾,证明有持久影响力的,再纳入主线。</div>
+</section>
+
+<section data-label="学习路径" data-speaker-notes="把读论文变成可执行的习惯。最想传递的是第 2 点:不要记结论,要理解每一步为什么必须发生。这样你面对任何新论文,都能自己判断它在地图上的位置。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:92px 120px 78px;display:flex;flex-direction:column;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.22em;text-transform:uppercase;color:#8a8780;">For Newcomers</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:54px;font-weight:600;line-height:1.14;margin:12px 0 0;">给新人的学习路径</h2>
+  <div style="height:1px;background:rgba(27,27,26,0.16);margin:30px 0 0;"></div>
+  <div style="display:flex;flex-direction:column;margin-top:18px;flex:1;justify-content:center;">
+    <div style="display:flex;gap:34px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(27,27,26,0.12);">
+      <div style="font-family:'Noto Serif SC',serif;font-size:38px;color:#141414;font-weight:600;width:56px;flex-shrink:0;">1</div>
+      <div style="font-size:29px;"><span style="font-weight:600;">先建地图,再填细节</span> <span style="color:#6a6862;">—— 先记住九个阶段和三条主线,再逐篇深入</span></div>
+    </div>
+    <div style="display:flex;gap:34px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(27,27,26,0.12);">
+      <div style="font-family:'Noto Serif SC',serif;font-size:38px;color:#141414;font-weight:600;width:56px;flex-shrink:0;">2</div>
+      <div style="font-size:29px;"><span style="font-weight:600;">每篇只问一件事</span> <span style="color:#6a6862;">—— "它相对前作新增了什么?" 这是把论文串成线的钥匙</span></div>
+    </div>
+    <div style="display:flex;gap:34px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(27,27,26,0.12);">
+      <div style="font-family:'Noto Serif SC',serif;font-size:38px;color:#141414;font-weight:600;width:56px;flex-shrink:0;">3</div>
+      <div style="font-size:29px;"><span style="font-weight:600;">一手读经典,二手读综述</span> <span style="color:#6a6862;">—— 经典论文读原文,扩展与前沿可先读笔记</span></div>
+    </div>
+    <div style="display:flex;gap:34px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(27,27,26,0.12);">
+      <div style="font-family:'Noto Serif SC',serif;font-size:38px;color:#141414;font-weight:600;width:56px;flex-shrink:0;">4</div>
+      <div style="font-size:29px;"><span style="font-weight:600;">动手复现一行公式</span> <span style="color:#6a6862;">—— Attention、Scaling Law、DPO 各手推一遍</span></div>
+    </div>
+    <div style="display:flex;gap:34px;align-items:baseline;padding:22px 0;">
+      <div style="font-family:'Noto Serif SC',serif;font-size:38px;color:#141414;font-weight:600;width:56px;flex-shrink:0;">5</div>
+      <div style="font-size:29px;"><span style="font-weight:600;">用地图持续扩展</span> <span style="color:#6a6862;">—— 新论文先观察,季度回顾再纳入主线</span></div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(27,27,26,0.16);padding-top:16px;font-size:24px;color:#6a6862;">配套:仓库内 12 周阅读计划 + 精读笔记模板,可直接照着走。</div>
+</section>
+
+<section data-label="收尾" data-speaker-notes="回收主线:每一步都在解决上一步留下的问题。给新人一句话:看懂它在解决什么问题,就能自己判断下一篇新论文的位置。谢谢。" style="background:#ffffff;color:#141414;font-family:'Noto Sans SC',sans-serif;padding:110px 120px;display:flex;flex-direction:column;justify-content:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:0.24em;text-transform:uppercase;color:#8a8780;">回顾</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:700;line-height:1.14;margin:26px 0 0;">二十年,就是一条主线</h2>
+  <p style="font-family:'Noto Serif SC',serif;font-size:40px;font-weight:400;line-height:1.4;margin:30px 0 0;color:#565656;">表示 → 架构 → 规模 → 对齐 → 推理 → 工具 → 效率</p>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:48px 0 0;width:620px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.6;margin:34px 0 0;max-width:1200px;">看懂每一步在解决什么问题,你就能读懂下一篇新论文。</p>
+</section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,53 @@
+id,tier,stage,year,title,authors_org,link,pdf_url,one_line_zh,status
+P0-01,P0,01-foundations,2003,A Neural Probabilistic Language Model,Bengio et al. (U. Montreal),https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf,https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf,词向量与神经语言模型的源头,read
+P0-02,P0,01-foundations,2013,Efficient Estimation of Word Representations in Vector Space (Word2Vec),Mikolov et al. (Google),https://arxiv.org/abs/1301.3781,https://arxiv.org/pdf/1301.3781,高效训练词向量;简单目标+海量数据,read
+P0-03,P0,02-seq2seq-attention,2014,Sequence to Sequence Learning with Neural Networks,Sutskever et al. (Google),https://arxiv.org/abs/1409.3215,https://arxiv.org/pdf/1409.3215,Encoder-Decoder 端到端序列生成范式,read
+P0-04,P0,02-seq2seq-attention,2015,Neural Machine Translation by Jointly Learning to Align and Translate,Bahdanau et al.,https://arxiv.org/abs/1409.0473,https://arxiv.org/pdf/1409.0473,Attention 机制诞生,read
+P0-05,P0,03-transformer-pretraining,2017,Attention Is All You Need,Vaswani et al. (Google),https://arxiv.org/abs/1706.03762,https://arxiv.org/pdf/1706.03762,Transformer:自注意力取代循环,read
+P0-06,P0,03-transformer-pretraining,2018,Improving Language Understanding by Generative Pre-Training (GPT-1),Radford et al. (OpenAI),https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf,https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf,生成式预训练+微调范式,read
+P0-07,P0,03-transformer-pretraining,2018,BERT: Pre-training of Deep Bidirectional Transformers,Devlin et al. (Google),https://arxiv.org/abs/1810.04805,https://arxiv.org/pdf/1810.04805,Masked LM 双向预训练,read
+P0-08,P0,03-transformer-pretraining,2019,Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5),Raffel et al. (Google),https://arxiv.org/abs/1910.10683,https://arxiv.org/pdf/1910.10683,一切任务皆 text-to-text,read
+P0-09,P0,04-scaling,2020,Scaling Laws for Neural Language Models,Kaplan et al. (OpenAI),https://arxiv.org/abs/2001.08361,https://arxiv.org/pdf/2001.08361,损失随 N/D/C 幂律下降,read
+P0-10,P0,04-scaling,2020,Language Models are Few-Shot Learners (GPT-3),Brown et al. (OpenAI),https://arxiv.org/abs/2005.14165,https://arxiv.org/pdf/2005.14165,175B + In-context Learning,read
+P0-11,P0,04-scaling,2022,Training Compute-Optimal Large Language Models (Chinchilla),Hoffmann et al. (DeepMind),https://arxiv.org/abs/2203.15556,https://arxiv.org/pdf/2203.15556,参数与数据等比例扩展约20 tokens/参数,read
+P0-12,P0,05-alignment-reasoning,2022,Training Language Models to Follow Instructions with Human Feedback (InstructGPT),Ouyang et al. (OpenAI),https://arxiv.org/abs/2203.02155,https://arxiv.org/pdf/2203.02155,SFT→RM→PPO 经典 RLHF 管线,read
+P0-13,P0,05-alignment-reasoning,2022,Chain-of-Thought Prompting Elicits Reasoning in Large Language Models,Wei et al. (Google),https://arxiv.org/abs/2201.11903,https://arxiv.org/pdf/2201.11903,思维链提示解锁推理,read
+P0-14,P0,05-alignment-reasoning,2023,Direct Preference Optimization,Rafailov et al. (Stanford),https://arxiv.org/abs/2305.18290,https://arxiv.org/pdf/2305.18290,免 RL 的偏好优化,read
+P0-15,P0,05-alignment-reasoning,2025,DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning,DeepSeek,https://arxiv.org/abs/2501.12948,https://arxiv.org/pdf/2501.12948,纯 RL 训出长思维链推理,read
+P0-16,P0,06-rag-agents,2020,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG),Lewis et al. (Meta),https://arxiv.org/abs/2005.11401,https://arxiv.org/pdf/2005.11401,检索增强生成框架,read
+P0-17,P0,06-rag-agents,2022,ReAct: Synergizing Reasoning and Acting in Language Models,Yao et al. (Princeton/Google),https://arxiv.org/abs/2210.03629,https://arxiv.org/pdf/2210.03629,Thought-Action-Observation Agent 范式,read
+P0-18,P0,07-open-models-efficiency,2023,LLaMA: Open and Efficient Foundation Language Models,Touvron et al. (Meta),https://arxiv.org/abs/2302.13971,https://arxiv.org/pdf/2302.13971,开放权重高效基座;长期训练小模型,read
+P0-19,P0,07-open-models-efficiency,2024,DeepSeek-V3 Technical Report,DeepSeek,https://arxiv.org/abs/2412.19437,https://arxiv.org/pdf/2412.19437,MLA+MoE+FP8 的算法系统协同,read
+P1-01,P1,01-foundations,2014,GloVe: Global Vectors for Word Representation,Pennington et al. (Stanford),https://aclanthology.org/D14-1162/,https://nlp.stanford.edu/pubs/glove.pdf,全局共现矩阵词向量,skimmed
+P1-02,P1,02-seq2seq-attention,2015,Effective Approaches to Attention-based Neural Machine Translation,Luong et al. (Stanford),https://arxiv.org/abs/1508.04025,https://arxiv.org/pdf/1508.04025,简化注意力打分与变体,skimmed
+P1-03,P1,03-transformer-pretraining,2018,Deep Contextualized Word Representations (ELMo),Peters et al. (AI2),https://arxiv.org/abs/1802.05365,https://arxiv.org/pdf/1802.05365,上下文相关词向量,skimmed
+P1-04,P1,03-transformer-pretraining,2019,Language Models are Unsupervised Multitask Learners (GPT-2),Radford et al. (OpenAI),https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf,https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf,零样本多任务;LM 即多任务学习器,skimmed
+P1-05,P1,04-scaling,2022,PaLM: Scaling Language Modeling with Pathways,Chowdhery et al. (Google),https://arxiv.org/abs/2204.02311,https://arxiv.org/pdf/2204.02311,540B 训练工程报告,unread
+P1-06,P1,04-scaling,2022,Emergent Abilities of Large Language Models,Wei et al. (Google),https://arxiv.org/abs/2206.07682,https://arxiv.org/pdf/2206.07682,涌现能力(及后续争议),unread
+P1-07,P1,04-scaling,2023,GPT-4 Technical Report,OpenAI,https://arxiv.org/abs/2303.08774,https://arxiv.org/pdf/2303.08774,多模态+可预测 scaling(细节未公开),unread
+P1-08,P1,05-alignment-reasoning,2017,Deep Reinforcement Learning from Human Preferences,Christiano et al. (OpenAI/DeepMind),https://arxiv.org/abs/1706.03741,https://arxiv.org/pdf/1706.03741,RLHF 思想源头,unread
+P1-09,P1,05-alignment-reasoning,2021,Finetuned Language Models are Zero-Shot Learners (FLAN),Wei et al. (Google),https://arxiv.org/abs/2109.01652,https://arxiv.org/pdf/2109.01652,指令微调解锁零样本,unread
+P1-10,P1,05-alignment-reasoning,2022,Self-Consistency Improves Chain of Thought Reasoning,Wang et al. (Google),https://arxiv.org/abs/2203.11171,https://arxiv.org/pdf/2203.11171,多路径采样投票,unread
+P1-11,P1,05-alignment-reasoning,2022,Constitutional AI: Harmlessness from AI Feedback,Bai et al. (Anthropic),https://arxiv.org/abs/2212.08073,https://arxiv.org/pdf/2212.08073,RLAIF:AI 反馈替代人类标注,unread
+P1-12,P1,05-alignment-reasoning,2022,STaR: Bootstrapping Reasoning With Reasoning,Zelikman et al. (Stanford),https://arxiv.org/abs/2203.14465,https://arxiv.org/pdf/2203.14465,自举生成推理数据,unread
+P1-13,P1,05-alignment-reasoning,2023,Let's Verify Step by Step,Lightman et al. (OpenAI),https://arxiv.org/abs/2305.20050,https://arxiv.org/pdf/2305.20050,过程奖励模型 PRM,unread
+P1-14,P1,05-alignment-reasoning,2023,Tree of Thoughts: Deliberate Problem Solving with LLMs,Yao et al. (Princeton),https://arxiv.org/abs/2305.10601,https://arxiv.org/pdf/2305.10601,搜索式多分支推理,unread
+P1-15,P1,06-rag-agents,2021,WebGPT: Browser-assisted Question-answering with Human Feedback,Nakano et al. (OpenAI),https://arxiv.org/abs/2112.09332,https://arxiv.org/pdf/2112.09332,浏览器工具+人类反馈,unread
+P1-16,P1,06-rag-agents,2023,Toolformer: Language Models Can Teach Themselves to Use Tools,Schick et al. (Meta),https://arxiv.org/abs/2302.04761,https://arxiv.org/pdf/2302.04761,自监督学会调用 API,unread
+P1-17,P1,07-open-models-efficiency,2021,LoRA: Low-Rank Adaptation of Large Language Models,Hu et al. (Microsoft),https://arxiv.org/abs/2106.09685,https://arxiv.org/pdf/2106.09685,低秩适配参数高效微调,unread
+P1-18,P1,07-open-models-efficiency,2023,QLoRA: Efficient Finetuning of Quantized LLMs,Dettmers et al. (UW),https://arxiv.org/abs/2305.14314,https://arxiv.org/pdf/2305.14314,4bit 量化微调,unread
+P1-19,P1,07-open-models-efficiency,2023,Llama 2: Open Foundation and Fine-Tuned Chat Models,Touvron et al. (Meta),https://arxiv.org/abs/2307.09288,https://arxiv.org/pdf/2307.09288,开源+完整对齐管线,unread
+P1-20,P1,07-open-models-efficiency,2023,Mistral 7B,Jiang et al. (Mistral AI),https://arxiv.org/abs/2310.06825,https://arxiv.org/pdf/2310.06825,GQA+滑动窗口注意力,unread
+P1-21,P1,07-open-models-efficiency,2024,Mixtral of Experts,Jiang et al. (Mistral AI),https://arxiv.org/abs/2401.04088,https://arxiv.org/pdf/2401.04088,开源稀疏 MoE,unread
+P1-22,P1,07-open-models-efficiency,2024,DeepSeek-V2: A Strong Economical and Efficient Mixture-of-Experts Language Model,DeepSeek,https://arxiv.org/abs/2405.04434,https://arxiv.org/pdf/2405.04434,MLA 多头潜在注意力首次提出,unread
+P1-23,P1,08-systems,2019,Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism,Shoeybi et al. (NVIDIA),https://arxiv.org/abs/1909.08053,https://arxiv.org/pdf/1909.08053,张量并行,unread
+P1-24,P1,08-systems,2019,ZeRO: Memory Optimizations Toward Training Trillion Parameter Models,Rajbhandari et al. (Microsoft),https://arxiv.org/abs/1910.02054,https://arxiv.org/pdf/1910.02054,显存冗余消除,unread
+P1-25,P1,08-systems,2021,Switch Transformers: Scaling to Trillion Parameter Models,Fedus et al. (Google),https://arxiv.org/abs/2101.03961,https://arxiv.org/pdf/2101.03961,单专家路由 MoE,unread
+P1-26,P1,08-systems,2022,FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness,Dao et al. (Stanford),https://arxiv.org/abs/2205.14135,https://arxiv.org/pdf/2205.14135,IO 感知精确注意力,unread
+P1-27,P1,08-systems,2022,Fast Inference from Transformers via Speculative Decoding,Leviathan et al. (Google),https://arxiv.org/abs/2211.17192,https://arxiv.org/pdf/2211.17192,投机解码,unread
+P1-28,P1,08-systems,2023,GQA: Training Generalized Multi-Query Transformer Models,Ainslie et al. (Google),https://arxiv.org/abs/2305.13245,https://arxiv.org/pdf/2305.13245,分组查询注意力压缩 KV cache,unread
+P1-29,P1,08-systems,2023,Efficient Memory Management for LLM Serving with PagedAttention (vLLM),Kwon et al. (UC Berkeley),https://arxiv.org/abs/2309.06180,https://arxiv.org/pdf/2309.06180,KV cache 分页管理,unread
+P2-01,P2,09-frontier-watch,2023,Mamba: Linear-Time Sequence Modeling with Selective State Spaces,Gu & Dao,https://arxiv.org/abs/2312.00752,https://arxiv.org/pdf/2312.00752,非 Transformer 的 SSM 路线,unread
+P2-02,P2,09-frontier-watch,2025,Kimi K1.5: Scaling Reinforcement Learning with LLMs,Moonshot AI,https://arxiv.org/abs/2501.12599,https://arxiv.org/pdf/2501.12599,推理 RL 的另一份公开方案,unread
+P2-03,P2,09-frontier-watch,2025,s1: Simple Test-Time Scaling,Muennighoff et al. (Stanford),https://arxiv.org/abs/2501.19393,https://arxiv.org/pdf/2501.19393,极简复现测试时扩展,unread
+P2-04,P2,09-frontier-watch,2025,Qwen3 Technical Report,Qwen Team (Alibaba),https://arxiv.org/abs/2505.09388,https://arxiv.org/pdf/2505.09388,思考/非思考融合的开源旗舰,unread

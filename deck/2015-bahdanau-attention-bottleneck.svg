@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="header" x1="0" x2="1"><stop offset="0" stop-color="#dde1e6"></stop><stop offset="1" stop-color="#d2d7dd"></stop></linearGradient>
+    <linearGradient id="bottleneck" x1="0" x2="1">
+      <stop offset="0" stop-color="#eaf0f6"></stop>
+      <stop offset="1" stop-color="#d9e3ef"></stop>
+    </linearGradient>
+    <linearGradient id="attention" x1="0" x2="1">
+      <stop offset="0" stop-color="#e5ecf4"></stop>
+      <stop offset="1" stop-color="#d8e3ef"></stop>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#111c28" flood-opacity="0.12"></feDropShadow>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475769"></path>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#5685ba"></path>
+    </marker>
+    
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc"></rect>
+  <rect width="1600" height="128" fill="url(#header)"></rect>
+  <text x="84" y="67" class="cn title" fill="#141414">从固定瓶颈到动态注意力</text>
+  <text x="86" y="104" class="cn subtitle" fill="#141414">Seq2Seq 一次压缩整句  →  Bahdanau Attention 按生成步骤动态读取</text>
+
+  <rect x="62" y="166" width="680" height="560" rx="24" fill="#ffffff" filter="url(#shadow)"></rect>
+  <rect x="858" y="166" width="680" height="560" rx="24" fill="#ffffff" filter="url(#shadow)"></rect>
+
+  <circle cx="100" cy="211" r="16" fill="#4c7db6"></circle>
+  <text x="132" y="220" class="cn panel-title">Seq2Seq 2014</text>
+  <text x="100" y="256" class="cn panel-subtitle">compress once:所有信息必须穿过同一个向量 v</text>
+
+  <text x="100" y="317" class="cn label">源序列倒序输入</text>
+  <g>
+    <rect x="100" y="342" width="76" height="54" rx="12" fill="#e2e8f0"></rect><text x="138" y="369" class="cn node">x₅</text>
+    <rect x="190" y="342" width="76" height="54" rx="12" fill="#e2e8f0"></rect><text x="228" y="369" class="cn node">x₄</text>
+    <rect x="280" y="342" width="76" height="54" rx="12" fill="#e2e8f0"></rect><text x="318" y="369" class="cn node">x₃</text>
+    <rect x="370" y="342" width="76" height="54" rx="12" fill="#e2e8f0"></rect><text x="408" y="369" class="cn node">x₂</text>
+    <rect x="460" y="342" width="76" height="54" rx="12" fill="#e2e8f0"></rect><text x="498" y="369" class="cn node">x₁</text>
+    <path d="M176 369 H188 M266 369 H278 M356 369 H368 M446 369 H458" stroke="#64768b" stroke-width="3" marker-end="url(#arrow)"></path>
+  </g>
+
+  <rect x="100" y="435" width="436" height="74" rx="16" fill="#e5ecf4" stroke="#b1c6df" stroke-width="2"></rect>
+  <text x="318" y="473" class="cn node">4 层 Encoder LSTM</text>
+  <path d="M318 397 V432" stroke="#475769" stroke-width="3" marker-end="url(#arrow)"></path>
+
+  <path d="M536 472 H570" stroke="#4c7db6" stroke-width="5" marker-end="url(#arrow)"></path>
+  <rect x="574" y="422" width="102" height="100" rx="48" fill="url(#bottleneck)" stroke="#4c7db6" stroke-width="4"></rect>
+  <text x="625" y="462" class="cn node" fill="#345780">v</text>
+  <text x="625" y="493" class="cn small" text-anchor="middle" fill="#345780">固定向量</text>
+
+  <path d="M625 524 V556" stroke="#4c7db6" stroke-width="5" marker-end="url(#arrow)"></path>
+  <rect x="100" y="562" width="525" height="70" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"></rect>
+  <text x="362" y="598" class="cn node">Decoder LSTM → y₁ → y₂ → y₃ → &lt;EOS&gt;</text>
+
+  <rect x="93" y="658" width="582" height="44" rx="12" fill="#fef2f2"></rect>
+  <text x="384" y="686" class="cn metric" text-anchor="middle" fill="#345780">风险:句子越长,单一向量越难保留全部局部细节</text>
+
+  <rect x="732" y="369" width="136" height="104" rx="52" fill="#1f344c"></rect>
+  <text x="800" y="410" class="cn node inverse" fill="#ffffff">结构跃迁</text>
+  <text x="800" y="442" class="cn small inverse-muted" text-anchor="middle" fill="#ffffff">retrieve on demand</text>
+  <path d="M747 489 C770 521 830 521 853 489" fill="none" stroke="#5685ba" stroke-width="4" marker-end="url(#arrow-blue)"></path>
+
+  <circle cx="896" cy="211" r="16" fill="#5685ba"></circle>
+  <text x="928" y="220" class="cn panel-title">Bahdanau Attention 2015</text>
+  <text x="896" y="256" class="cn panel-subtitle">retrieve on demand:每个目标词得到不同的上下文 cᵢ</text>
+
+  <text x="896" y="310" class="cn label">BiRNN 为每个源位置保留 annotation</text>
+  <g>
+    <rect x="900" y="336" width="84" height="58" rx="12" fill="#e5ecf4"></rect><text x="942" y="365" class="cn node">h₁</text>
+    <rect x="1004" y="336" width="84" height="58" rx="12" fill="#e5ecf4"></rect><text x="1046" y="365" class="cn node">h₂</text>
+    <rect x="1108" y="336" width="84" height="58" rx="12" fill="#e5ecf4"></rect><text x="1150" y="365" class="cn node">h₃</text>
+    <rect x="1212" y="336" width="84" height="58" rx="12" fill="#e5ecf4"></rect><text x="1254" y="365" class="cn node">h₄</text>
+    <rect x="1316" y="336" width="84" height="58" rx="12" fill="#e5ecf4"></rect><text x="1358" y="365" class="cn node">h₅</text>
+  </g>
+
+  <rect x="1195" y="454" width="174" height="60" rx="16" fill="#ede9fe" stroke="#c9d8e9" stroke-width="2"></rect>
+  <text x="1282" y="484" class="cn node">query:sᵢ₋₁</text>
+
+  <line x1="942" y1="396" x2="1110" y2="526" stroke="#5685ba" stroke-width="3" opacity="0.22"></line>
+  <line x1="1046" y1="396" x2="1124" y2="526" stroke="#5685ba" stroke-width="5" opacity="0.48"></line>
+  <line x1="1150" y1="396" x2="1138" y2="526" stroke="#5685ba" stroke-width="9" opacity="0.92"></line>
+  <line x1="1254" y1="396" x2="1152" y2="526" stroke="#5685ba" stroke-width="6" opacity="0.62"></line>
+  <line x1="1358" y1="396" x2="1166" y2="526" stroke="#5685ba" stroke-width="3" opacity="0.25"></line>
+  <path d="M1240 514 C1218 527 1190 535 1173 540" fill="none" stroke="#6690c1" stroke-width="3" marker-end="url(#arrow)"></path>
+
+  <rect x="1064" y="526" width="142" height="78" rx="28" fill="url(#attention)" stroke="#5685ba" stroke-width="3"></rect>
+  <text x="1135" y="554" class="cn node">cᵢ</text>
+  <text x="1135" y="584" class="cn small" text-anchor="middle">Σⱼ αᵢⱼhⱼ</text>
+
+  <path d="M1135 606 V638" stroke="#5685ba" stroke-width="4" marker-end="url(#arrow-blue)"></path>
+  <rect x="936" y="644" width="398" height="58" rx="16" fill="#ecfeff" stroke="#b0c6df" stroke-width="2"></rect>
+  <text x="1135" y="674" class="cn node">Decoder → 当前目标词 yᵢ</text>
+
+  <text x="1372" y="446" class="cn small" text-anchor="end">αᵢⱼ 由 softmax 归一化</text>
+  <text x="1372" y="538" class="cn small" text-anchor="end">线越粗,本步关注越强</text>
+
+  <rect x="62" y="762" width="1476" height="92" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"></rect>
+  <line x1="560" y1="779" x2="560" y2="837" stroke="#e2e8f0" stroke-width="2"></line>
+  <line x1="1060" y1="779" x2="1060" y2="837" stroke="#e2e8f0" stroke-width="2"></line>
+  <text x="100" y="801" class="cn small">信息路径</text>
+  <text x="100" y="832" class="cn metric">最终状态单点传递  →  任一源位置可直达当前步骤</text>
+  <text x="598" y="801" class="cn small">完整测试集 BLEU</text>
+  <text x="598" y="832" class="cn metric">17.82  →  28.45</text>
+  <text x="1098" y="801" class="cn small">长句曲线</text>
+  <text x="1098" y="832" class="cn metric">固定向量快速下降  →  50+ 词基本稳定</text>
+
+  <text x="1538" y="884" class="cn source" text-anchor="end">数据依据:Sutskever et al., NeurIPS 2014; Bahdanau et al., ICLR 2015</text>
+</svg>

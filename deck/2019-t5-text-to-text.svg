@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="header" x1="0" x2="1"><stop offset="0" stop-color="#dde1e6"></stop><stop offset="1" stop-color="#d2d7dd"></stop></linearGradient>
+    <linearGradient id="model" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8e3ef"></stop>
+      <stop offset="1" stop-color="#e5ecf4"></stop>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#111c28" flood-opacity="0.12"></feDropShadow>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64768b"></path>
+    </marker>
+    <marker id="arrow-accent" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#27415e"></path>
+    </marker>
+    
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc"></rect>
+  <rect width="1600" height="126" fill="url(#header)"></rect>
+  <text x="72" y="64" class="cn title" fill="#141414" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="43px" font-weight="700">T5:把所有 NLP 任务改写成 Text-to-Text</text>
+  <text x="74" y="101" class="cn subtitle" fill="#141414" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="22px" font-weight="400">模型代码不再随任务变化:文本输入 -&gt; 同一 Encoder-Decoder -&gt; 文本输出</text>
+
+  <text x="68" y="171" class="cn section" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="20px" font-weight="700" fill="#0f172a">任务 + 文本输入</text>
+  <text x="1310" y="171" class="cn section" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="20px" font-weight="700" fill="#0f172a">唯一输出类型:文本</text>
+
+  
+  <g filter="url(#shadow)">
+    <rect x="60" y="192" width="500" height="102" rx="17" fill="#ffffff"></rect>
+    <rect x="60" y="310" width="500" height="102" rx="17" fill="#ffffff"></rect>
+    <rect x="60" y="428" width="500" height="102" rx="17" fill="#ffffff"></rect>
+    <rect x="60" y="546" width="500" height="102" rx="17" fill="#ffffff"></rect>
+  </g>
+  <rect x="60" y="192" width="12" height="102" rx="6" fill="#27415e"></rect>
+  <rect x="60" y="310" width="12" height="102" rx="6" fill="#5685ba"></rect>
+  <rect x="60" y="428" width="12" height="102" rx="6" fill="#6690c1"></rect>
+  <rect x="60" y="546" width="12" height="102" rx="6" fill="#416c9e"></rect>
+
+  <text x="94" y="222" class="cn task" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="18px" font-weight="700" fill="#0f172a">翻译</text>
+  <text x="94" y="252" class="mono io" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="15px" font-weight="600" fill="#0f172a">translate English to German:</text>
+  <text x="94" y="276" class="mono body" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="16px" font-weight="400" fill="#334155">That is good.</text>
+
+  <text x="94" y="340" class="cn task" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="18px" font-weight="700" fill="#0f172a">分类</text>
+  <text x="94" y="370" class="mono io" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="15px" font-weight="600" fill="#0f172a">cola sentence:</text>
+  <text x="94" y="394" class="mono body" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="16px" font-weight="400" fill="#334155">The course is jumping well.</text>
+
+  <text x="94" y="458" class="cn task" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="18px" font-weight="700" fill="#0f172a">摘要</text>
+  <text x="94" y="488" class="mono io" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="15px" font-weight="600" fill="#0f172a">summarize:</text>
+  <text x="94" y="512" class="mono body" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="16px" font-weight="400" fill="#334155">State authorities dispatched crews...</text>
+
+  <text x="94" y="576" class="cn task" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="18px" font-weight="700" fill="#0f172a">回归</text>
+  <text x="94" y="606" class="mono io" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="15px" font-weight="600" fill="#0f172a">stsb sentence1: ... sentence2: ...</text>
+  <text x="94" y="630" class="cn small" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="14px" font-weight="400" fill="#64748b">连续分数也转成数字字符串</text>
+
+  
+  <path d="M560 243 C620 243 624 315 680 337" fill="none" stroke="#64768b" stroke-width="2.5" marker-end="url(#arrow)"></path>
+  <path d="M560 361 C620 361 628 370 680 370" fill="none" stroke="#64768b" stroke-width="2.5" marker-end="url(#arrow)"></path>
+  <path d="M560 479 C620 479 628 422 680 410" fill="none" stroke="#64768b" stroke-width="2.5" marker-end="url(#arrow)"></path>
+  <path d="M560 597 C620 597 632 462 680 445" fill="none" stroke="#64768b" stroke-width="2.5" marker-end="url(#arrow)"></path>
+
+  
+  <g filter="url(#shadow)">
+    <rect x="680" y="216" width="340" height="416" rx="28" fill="url(#model)" stroke="#7ea1ca" stroke-width="2"></rect>
+  </g>
+  <rect x="726" y="259" width="248" height="90" rx="18" fill="#ffffff" fill-opacity="0.82"></rect>
+  <text x="850" y="301" class="cn model-title" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="34px" font-weight="700" fill="#0f172a" text-anchor="middle">Encoder</text>
+  <text x="850" y="329" class="cn model-sub" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="18px" font-weight="500" fill="#475569" text-anchor="middle">full attention · 双向读输入</text>
+  <path d="M850 351 V397" stroke="#27415e" stroke-width="3" marker-end="url(#arrow-accent)"></path>
+  <rect x="726" y="402" width="248" height="90" rx="18" fill="#ffffff" fill-opacity="0.82"></rect>
+  <text x="850" y="444" class="cn model-title" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="34px" font-weight="700" fill="#0f172a" text-anchor="middle">Decoder</text>
+  <text x="850" y="472" class="cn model-sub" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="18px" font-weight="500" fill="#475569" text-anchor="middle">causal · 逐 token 生成</text>
+  <rect x="726" y="520" width="248" height="72" rx="16" fill="#2a4666"></rect>
+  <text x="850" y="549" class="cn model-sub" style="fill:#ffffff" fill="#ffffff" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="18px" font-weight="500" text-anchor="middle">同一个目标函数</text>
+  <text x="850" y="576" class="mono io" style="fill:#ffffff" text-anchor="middle" fill="#ffffff" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="15px" font-weight="600">-sum log P(y_t | y_&lt;t, x)</text>
+  <text x="850" y="195" class="cn small" text-anchor="middle" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="14px" font-weight="400" fill="#64748b">T5 · Transformer Encoder-Decoder</text>
+
+  
+  <path d="M1020 337 C1080 315 1090 243 1150 243" fill="none" stroke="#64768b" stroke-width="2.5" marker-end="url(#arrow)"></path>
+  <path d="M1020 370 C1080 370 1090 361 1150 361" fill="none" stroke="#64768b" stroke-width="2.5" marker-end="url(#arrow)"></path>
+  <path d="M1020 410 C1080 422 1090 479 1150 479" fill="none" stroke="#64768b" stroke-width="2.5" marker-end="url(#arrow)"></path>
+  <path d="M1020 445 C1080 462 1090 597 1150 597" fill="none" stroke="#64768b" stroke-width="2.5" marker-end="url(#arrow)"></path>
+
+  
+  <g filter="url(#shadow)">
+    <rect x="1150" y="202" width="390" height="82" rx="17" fill="#ecfdf5"></rect>
+    <rect x="1150" y="320" width="390" height="82" rx="17" fill="#eff6ff"></rect>
+    <rect x="1150" y="438" width="390" height="82" rx="17" fill="#f5f3ff"></rect>
+    <rect x="1150" y="556" width="390" height="82" rx="17" fill="#fff7ed"></rect>
+  </g>
+  <text x="1182" y="235" class="cn small" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="14px" font-weight="400" fill="#64748b">翻译文本</text>
+  <text x="1182" y="264" class="mono output" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="18px" font-weight="700" fill="#0f172a">Das ist gut.</text>
+  <text x="1182" y="353" class="cn small" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="14px" font-weight="400" fill="#64748b">标签也是文本</text>
+  <text x="1182" y="382" class="mono output" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="18px" font-weight="700" fill="#0f172a">not acceptable</text>
+  <text x="1182" y="471" class="cn small" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="14px" font-weight="400" fill="#64748b">任意长度文本</text>
+  <text x="1182" y="500" class="mono output" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="18px" font-weight="700" fill="#0f172a">Six people hospitalized...</text>
+  <text x="1182" y="589" class="cn small" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="14px" font-weight="400" fill="#64748b">数值也是文本</text>
+  <text x="1182" y="618" class="mono output" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="18px" font-weight="700" fill="#0f172a">3.8</text>
+
+  
+  <rect x="60" y="694" width="1480" height="142" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"></rect>
+  <text x="92" y="728" class="cn section" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="20px" font-weight="700" fill="#0f172a">同一生成接口也用于预训练:Span corruption</text>
+  <text x="92" y="758" class="cn small" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="14px" font-weight="400" fill="#64748b">随机遮住 15% token · 平均 span 长度 3 · 每段用唯一 sentinel 替代 · Decoder 只生成被删内容</text>
+
+  <rect x="92" y="778" width="430" height="38" rx="10" fill="#f1f5f9"></rect>
+  <text x="112" y="803" class="mono io" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="15px" font-weight="600" fill="#0f172a">Thank you for inviting me ... last week.</text>
+  <path d="M522 797 H581" stroke="#27415e" stroke-width="2.5" marker-end="url(#arrow-accent)"></path>
+  <rect x="592" y="778" width="438" height="38" rx="10" fill="#d8e3ef"></rect>
+  <text x="612" y="803" class="mono io" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="15px" font-weight="600" fill="#0f172a">Thank you &lt;X&gt; me ... &lt;Y&gt; week.</text>
+  <path d="M1030 797 H1089" stroke="#27415e" stroke-width="2.5" marker-end="url(#arrow-accent)"></path>
+  <rect x="1100" y="778" width="402" height="38" rx="10" fill="#e5ecf4"></rect>
+  <text x="1120" y="803" class="mono io" font-family="&#39;SFMono-Regular&#39;,Consolas,&#39;Liberation Mono&#39;,monospace" font-size="15px" font-weight="600" fill="#0f172a">&lt;X&gt; for inviting &lt;Y&gt; last &lt;Z&gt;</text>
+
+  <text x="60" y="873" class="cn source" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="14px" font-weight="400" fill="#64748b">关键边界:统一的是输入输出接口和训练损失,不是零样本能力;T5 原论文最佳结果仍逐任务微调。</text>
+  <text x="1540" y="873" class="cn source" text-anchor="end" font-family="&#39;Noto Sans SC&#39;,&#39;PingFang SC&#39;,&#39;Microsoft YaHei&#39;,sans-serif" font-size="14px" font-weight="400" fill="#64748b">依据:Raffel et al., 2019/2020, Fig.1-2, Table 2/7/14/15</text>
+</svg>
