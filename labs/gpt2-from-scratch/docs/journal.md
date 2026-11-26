@@ -37,3 +37,12 @@
 - 坑 2:`h.N.attn.bias` 名字像参数,实际是 1024×1024 的因果 mask buffer,要跳过。
 - 坑 3:`lm_head.weight` 不在官方文件里,因为它和 `wte` 共享;检查遗漏参数时要排除它。
 - 冒烟:`"The capital of France is the city of"` → top-1 是 `" Paris"`(其次 Lyon、Strasbourg)。只写 `"...France is"` 时 top-1 是 `" the"`,Paris 排第二,所以测试用了更具体的前缀。
+
+## step-04 · 采样与 KV cache
+
+- `generate.py`:`sample_next()` 实现 greedy / temperature / top-k / top-p;`generate()` 是自回归循环,可开关 KV cache;命令行可加载官方权重或自己训练的 checkpoint。
+- 验收:分段喂入 + cache 的 logits 与整段前向一致(误差 < 1e-5);greedy 生成 30 个 token,有无 cache 结果逐位相同;生成长度超过 `n_ctx` 时窗口能正确滑动。
+- 实测(gpt2-large,M1 Max MPS,fp32,256 token prompt,greedy 续写 128 token):**cache 开 15.3 tok/s,关 3.7 tok/s,约 4.1×**。prompt 越长,差距越大:无 cache 每步要重算整段,总计算量 O(T²);有 cache 每步只算 1 个新 token。
+- 坑 1:**cache 下的因果 mask 不是方阵**。新 query 有 T 行,key 有 T_past+T 列,要用 `tril(diagonal=T_past)`。第一版用方阵 mask 时,单 token 步骤会直接报形状错。
+- 坑 2:**位置编码要从 T_past 开始**,否则每个新 token 都被当成位置 0,输出会悄悄变差而不报错。`test_kv_cache_logits_equal_full_forward` 能抓到这个问题。
+- 坑 3:top-p 要保留"累计概率刚超过 p"的那个 token。判断条件是"不含自己的累计概率 > p",否则 p 很小时可能一个都不剩。
