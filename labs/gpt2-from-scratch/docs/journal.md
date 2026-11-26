@@ -18,3 +18,13 @@
 - 坑 3:**一个 token 可能只是半个汉字**。"你" 是 3 个 UTF-8 字节,被切成 `ä½` + `ł` 两个 token。逐 token 解码会出现乱码,必须攒够字节再 `decode`。
 - 坑 4:`transformers` 5.x 的 `GPT2TokenizerFast(vocab_file=..., merges_file=...)` 返回空结果,测试改用 `tokenizers` 库按 GPT-2 方式组装参考实现。
 - 观察:中文在 GPT-2 词表里很"贵"。`你好,世界。` 6 个字符编码成 10 个 token,英文大约 4 个字符 1 个 token。
+
+## step-02 · 模型本体
+
+- `model.py` 约 160 行:`CausalSelfAttention` / `MLP` / `Block` / `GPT`。注意力手写(不用 `F.scaled_dot_product_attention`),方便讲清 mask 和 KV cache。
+- 验收:124M 配置参数量 **124,439,808**,与官方一致。用 `torch.device("meta")` 建模型,只算形状不占内存。
+- 手推公式:`V·d + P·d + L·(12d² + 13d) + 2d`。每层 12d² = QKV 的 3d² + 输出投影 d² + MLP 的 8d²;13d 是各种 bias 和两个 LN 的参数。
+- 坑 1:**忘了把 targets 错开一位**。`targets=idx` 时,权重共享让模型"抄输入"就能把初始 loss 从 ln(1000)=6.91 压到 6.17。训练会显得很顺,其实在学恒等映射。测试里保留了这个反例。
+- 坑 2:`targets = seq[:, 1:]` 是非连续张量,`.view(-1)` 会报错,换成 `.reshape(-1)`。
+- 坑 3:GELU 要用 tanh 近似(`approximate="tanh"`),LayerNorm 的 eps 是 1e-5。这两处在 step-03 对齐 logits 时才会暴露。
+- 初始化:所有权重 N(0, 0.02);残差路径上的 `c_proj` 再乘 1/√(2L)。随机初始化的 loss ≈ ln(V),这是训练前最便宜的体检。
