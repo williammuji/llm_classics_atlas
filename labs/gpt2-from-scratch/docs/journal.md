@@ -28,3 +28,12 @@
 - 坑 2:`targets = seq[:, 1:]` 是非连续张量,`.view(-1)` 会报错,换成 `.reshape(-1)`。
 - 坑 3:GELU 要用 tanh 近似(`approximate="tanh"`),LayerNorm 的 eps 是 1e-5。这两处在 step-03 对齐 logits 时才会暴露。
 - 初始化:所有权重 N(0, 0.02);残差路径上的 `c_proj` 再乘 1/√(2L)。随机初始化的 loss ≈ ln(V),这是训练前最便宜的体检。
+
+## step-03 · 加载官方权重,逐 logit 对齐
+
+- `load_pretrained.py` 约 80 行。从本机 HF 缓存读 `config.json` 和 `model.safetensors`,逐个张量 copy,并检查没有多余或遗漏的参数。
+- 验收:用缓存里的 **gpt2-large(774M)** 跑同一句英文,与 HF `GPT2LMHeadModel` 的 **最大 |Δlogit| = 3.4e-5**(fp32,CPU),每个位置的 argmax 完全一致。四个尺寸结构相同,124M 也走同一条代码路径。
+- 坑 1:**Conv1D 转置**。OpenAI 原版的线性层权重是 `(in, out)`,`nn.Linear` 是 `(out, in)`。四类矩阵(`c_attn`、两个 `c_proj`、`c_fc`)要 `.t()`。`c_proj` 在 attention 里是方阵,形状检查发现不了漏转置,只有 logits 对齐能发现。
+- 坑 2:`h.N.attn.bias` 名字像参数,实际是 1024×1024 的因果 mask buffer,要跳过。
+- 坑 3:`lm_head.weight` 不在官方文件里,因为它和 `wte` 共享;检查遗漏参数时要排除它。
+- 冒烟:`"The capital of France is the city of"` → top-1 是 `" Paris"`(其次 Lyon、Strasbourg)。只写 `"...France is"` 时 top-1 是 `" the"`,Paris 排第二,所以测试用了更具体的前缀。
