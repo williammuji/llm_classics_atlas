@@ -1,0 +1,8 @@
+# 官方词表由 scripts/fetch_gpt2_vocab.sh 下载,不入库
+data/vocab.json
+data/merges.txt
+# 语料 token 化产物与训练输出
+data/*.bin
+out/
+__pycache__/
+.pytest_cache/
