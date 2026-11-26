@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  a { color: #141414; }
+  /* 版式与 LLM-Evolution-Slides 保持一致:白底、衬线标题、等宽眉题 */
+  section.s { background:#ffffff; color:#141414; font-family:'Noto Sans SC',sans-serif; padding:92px 120px 78px; display:flex; flex-direction:column; }
+  section.c { background:#ffffff; color:#141414; font-family:'Noto Sans SC',sans-serif; padding:110px 120px; display:flex; flex-direction:column; justify-content:center; }
+  section.fig { background:#ffffff; padding:0; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  section.fig img { width:100%; height:100%; object-fit:cover; display:block; }
+  .eyebrow { font-family:'IBM Plex Mono',monospace; font-size:24px; letter-spacing:0.22em; text-transform:uppercase; color:#8a8780; }
+  .h2 { font-family:'Noto Serif SC',serif; font-size:54px; font-weight:600; line-height:1.14; margin:12px 0 0; }
+  .rule { height:1px; background:rgba(27,27,26,0.16); margin:28px 0 0; }
+  .lead { font-size:30px; line-height:1.6; color:#4a4843; }
+  .muted { color:#6a6862; }
+  .foot { border-top:1px solid rgba(27,27,26,0.16); padding-top:16px; font-size:24px; color:#6a6862; margin-top:auto; }
+  .mono { font-family:'IBM Plex Mono',monospace; }
+  pre.code { font-family:'IBM Plex Mono',monospace; font-size:24px; line-height:1.5; background:#f6f7f9; border:1px solid rgba(27,27,26,0.10); border-radius:10px; padding:24px 30px; margin:0; color:#1f2937; white-space:pre; overflow:hidden; }
+  pre.code .k { color:#5685ba; font-weight:600; }
+  pre.code .c { color:#8a8780; }
+  pre.code .hl { background:#fff1e0; display:inline-block; width:100%; }
+  .grid { display:grid; font-size:26px; }
+  .grid > .th { font-family:'IBM Plex Mono',monospace; font-size:22px; letter-spacing:0.12em; text-transform:uppercase; color:#8a8780; padding:12px 0; }
+  .grid > .td { padding:16px 0; border-top:1px solid rgba(27,27,26,0.14); color:#4a4843; }
+  .grid > .td.b { color:#141414; font-weight:600; }
+  .grid > .td.warn { color:#c2410c; }
+  .grid > .td.m { font-family:'IBM Plex Mono',monospace; color:#141414; font-size:24px; }
+  .row { display:flex; gap:56px; }
+  .col { flex:1; min-width:0; }
+  .num { font-family:'Noto Serif SC',serif; font-size:72px; font-weight:700; line-height:1.1; }
+  .numlbl { font-size:24px; color:#6a6862; margin-top:6px; }
+  .accent { color:#5685ba; }
+  .warn { color:#c2410c; }
+  .item { display:flex; gap:30px; align-items:baseline; padding:18px 0; border-bottom:1px solid rgba(27,27,26,0.12); font-size:27px; }
+  .item:last-child { border-bottom:none; }
+  .item .n { font-family:'Noto Serif SC',serif; font-size:34px; font-weight:600; width:48px; flex-shrink:0; }
+  .box { background:#f6f7f9; border-radius:10px; padding:22px 28px; font-size:25px; line-height:1.6; color:#4a4843; }
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%" data-uneditable="">
+
+<!-- ============ 开场 ============ -->
+
+<section data-label="封面" class="c" data-speaker-notes="开场:今天不讲论文,讲一件事——亲手写出一个 GPT-2。从文本怎么变成数字,到模型怎么吐出下一个字,全程只用 PyTorch 的张量运算。讲完你会知道:你每天调用的大模型,最底层就是这么一百多行代码。">
+  <div class="eyebrow">LLM Classics Atlas · Lab 01</div>
+  <h1 style="font-family:'Noto Serif SC',serif;font-size:104px;font-weight:700;line-height:1.08;margin:26px 0 0;letter-spacing:0.01em;">自己实现 GPT-2</h1>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:40px 0 0;width:560px;"></div>
+  <p style="font-family:'Noto Serif SC',serif;font-size:38px;font-weight:400;line-height:1.4;margin:36px 0 0;color:#565656;">tokenizer → 模型 → 官方权重 → 采样 → 训练,一步一个验收标准</p>
+  <p class="mono" style="font-size:24px;color:#8a8780;margin:48px 0 0;">labs/gpt2-from-scratch · git tag step-00 … step-05</p>
+</section>
+
+<section data-label="缘起" class="s" data-speaker-notes="选题灵感:姚顺宇分享过他准备 Anthropic 面试的经历——参考 Karpathy 的项目,自己手写了一个能在 Colab 上训练的小 GPT。这件事值得每个新人做一遍,原因很简单:读论文能让你'看懂',但只有自己写一遍,才会撞上那几十个论文里一笔带过的细节。今天的课就是我把这条路完整走了一遍之后的复盘。">
+  <div class="eyebrow">Why</div>
+  <h2 class="h2">一道面试题:不看答案,写出一个 GPT</h2>
+  <div class="rule"></div>
+  <div style="margin:auto 0;max-width:1500px;">
+    <p style="font-family:'Noto Serif SC',serif;font-size:46px;font-weight:600;line-height:1.4;margin:0;">"看懂"和"写出来"之间,隔着几十个细节。</p>
+    <p class="lead" style="margin:36px 0 0;">灵感来自姚顺宇分享的备考经历:准备 Anthropic 面试时,他参考 Andrej Karpathy 的项目,手写了一个可以在 Colab 上训练的小型 GPT。</p>
+    <p class="lead" style="margin:24px 0 0;">这门课把同一件事拆成 6 步。每一步先定"怎么证明我写对了",再动手。</p>
+  </div>
+  <div class="foot">参考:张小珺访谈(YouTube)· karpathy/nanoGPT · 本仓库 labs/gpt2-from-scratch/README.md</div>
+</section>
+
+<section data-label="为什么 GPT-2" class="s" data-speaker-notes="为什么偏偏是 GPT-2?三个理由。第一,它的词表、代码、权重全部公开,我们可以拿同一句话,逐位置比较自己写的模型和官方实现输出的 logits——这是最硬的验收标准。第二,它的结构就是今天所有 decoder-only 大模型的骨架,后面讲的 LLaMA、DeepSeek 都是在它身上换零件。第三,124M 版本笔记本就能跑。">
+  <div class="eyebrow">Why GPT-2</div>
+  <h2 class="h2">为什么选 GPT-2 当练习对象</h2>
+  <div class="rule"></div>
+  <div class="row" style="margin-top:56px;">
+    <div class="col">
+      <div class="num accent">可对拍</div>
+      <p class="lead" style="margin:18px 0 0;">词表、代码、权重全部公开。同一句话,逐位置比较我们和官方的 logits。</p>
+    </div>
+    <div class="col">
+      <div class="num accent">是骨架</div>
+      <p class="lead" style="margin:18px 0 0;">今天的 decoder-only LLM 都在它身上换零件:RoPE、RMSNorm、SwiGLU、GQA……</p>
+    </div>
+    <div class="col">
+      <div class="num accent">跑得动</div>
+      <p class="lead" style="margin:18px 0 0;">124M 参数,笔记本 CPU / MPS 就能推理;缩小配置几分钟就能训练出 loss 曲线。</p>
+    </div>
+  </div>
+  <div class="foot">对照:GPT-3 论文中的 125M 配置在 GPT-2 结构上交替使用稠密与局部稀疏注意力,主要研究规模与少样本能力。</div>
+</section>
+
+<section data-label="课程地图" class="s" data-speaker-notes="这是整门课的地图,也是 git 历史。每一步都是一个 commit 加一个 tag,右边一列是这一步的验收标准——注意每一条都是可以自动跑的测试,不是'看起来对了'。新人可以 checkout 到任意一步,从那里接着写。">
+  <div class="eyebrow">Roadmap</div>
+  <h2 class="h2">6 步,每步一个可自动验证的标准</h2>
+  <div class="rule"></div>
+  <div class="grid" style="grid-template-columns:170px 1.3fr 1.6fr;margin-top:18px;">
+    <div class="th">Tag</div><div class="th">做什么</div><div class="th">怎么证明做对了</div>
+    <div class="td m">step-00</div><div class="td b">搭架子、下载词表</div><div class="td">词表就位,依赖只有 PyTorch</div>
+    <div class="td m">step-01</div><div class="td b">byte-level BPE tokenizer</div><div class="td">与 HF tokenizers 逐 token 一致</div>
+    <div class="td m">step-02</div><div class="td b">GPT-2 模型本体</div><div class="td">参数量 = 124,439,808;因果性;初始 loss ≈ ln V</div>
+    <div class="td m">step-03</div><div class="td b">加载 OpenAI 官方权重</div><div class="td">与 HF 逐 logit 对齐,误差 3.4e-5</div>
+    <div class="td m">step-04</div><div class="td b">采样 + KV cache</div><div class="td">有无 cache 输出逐 token 相同;实测 4.1×</div>
+    <div class="td m">step-05</div><div class="td b">从零训练小 GPT</div><div class="td">单 batch 过拟合到 ≈0;val loss 下降</div>
+  </div>
+</section>
+
+<section data-label="工作方式" class="s" data-speaker-notes="方法比代码更重要。三条纪律:一,参考实现只能出现在测试里,核心代码不 import transformers——这就是面试题的约束。二,先写验收测试,再写实现;测试红了就停下来查,不要往下走。三,每一步一个 commit 和 tag,出了问题可以二分回去。演示一下 git tag 和 checkout。">
+  <div class="eyebrow">Method</div>
+  <h2 class="h2">工作方式:对拍 + 小步提交</h2>
+  <div class="rule"></div>
+  <div class="row" style="margin-top:44px;flex:1;">
+    <div class="col">
+      <div class="item"><div class="n">1</div><div><b>核心代码只依赖 PyTorch</b><br><span class="muted">transformers / tokenizers 只出现在 tests/ 里,当"标准答案"</span></div></div>
+      <div class="item"><div class="n">2</div><div><b>先写验收测试,再写实现</b><br><span class="muted">红了就停,不带着 bug 往下走</span></div></div>
+      <div class="item"><div class="n">3</div><div><b>一步一个 commit + tag</b><br><span class="muted">出问题可以回到上一个绿色的点</span></div></div>
+    </div>
+    <div class="col">
+<pre class="code"><span class="c"># 课程就是 git 历史</span>
+git log --oneline --decorate
+
+<span class="c"># 回到第 2 步,自己重写第 3 步</span>
+git checkout step-02
+python -m pytest -q
+
+<span class="c"># 对照参考答案</span>
+git diff step-02 step-03</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Step 01 ============ -->
+
+<section data-label="§ Tokenizer" class="c" data-speaker-notes="第一步:模型只认识数字,先把文本变成数字。">
+  <div class="eyebrow" style="letter-spacing:0.26em;">Step 01 · Tokenizer</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">文本 → 数字</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1300px;">问题:怎样用 5 万个 token 覆盖任意语言、任意符号,而且永远不出现 &lt;unk&gt;?</p>
+</section>
+
+<section data-label="BPE 四步" class="fig" data-speaker-notes="按图从左往右讲。第一步正则预分词,注意空格归到后一个词的开头。第二步把 UTF-8 字节映射成可见字符——这就是词表里满屏 Ġ 的来历。第三步按 merges.txt 的顺序合并。第四步查表。重点停在第三列:'你'被切成两个 token,一个 token 可能只是半个汉字。底部数字:同样的笔记,中文 0.92 个字符一个 token,英文大约 4 个字符一个 token——GPT-2 的词表对中文很不友好。">
+  <img src="assets/diagrams/gpt2-lab-tokenizer.svg" alt="GPT-2 byte-level BPE 四步:预分词、字节映射、BPE 合并、查词表">
+</section>
+
+<section data-label="BPE 代码" class="s" data-speaker-notes="BPE 编码的核心就这十几行。每轮在当前词里找 rank 最小的相邻 pair——rank 就是 merges.txt 的行号,越早学到越优先——然后把它所有出现位置合并。直到没有可合并的 pair。右边强调最容易混淆的一点:编码时看 rank,训练时才看频次。训练 BPE 的代码也在 tokenizer.py 里,叫 train_bpe,就是反复'数最频繁的 pair、合并、记下来'。">
+  <div class="eyebrow">Step 01 · tokenizer.py</div>
+  <h2 class="h2">BPE 编码:反复合并优先级最高的相邻 pair</h2>
+  <div class="rule"></div>
+  <div class="row" style="margin-top:36px;flex:1;align-items:flex-start;">
+    <div style="flex:1.35;">
+<pre class="code"><span class="k">def</span> bpe(self, token):
+    word = tuple(token)          <span class="c"># 从单字节开始</span>
+    <span class="k">while</span> len(word) &gt; 1:
+        pairs = get_pairs(word)
+        best = min(pairs, key=<span class="k">lambda</span> p:
+                   self.bpe_ranks.get(p, inf))
+        <span class="k">if</span> best <span class="k">not in</span> self.bpe_ranks:
+            <span class="k">break</span>                <span class="c"># 没有可合并的了</span>
+        word = merge(word, best)  <span class="c"># 合并所有出现</span>
+    <span class="k">return</span> word</pre>
+    </div>
+    <div class="col">
+      <div class="box"><b style="color:#141414;">编码看 rank</b><br>merges.txt 的行号。越早学到的合并越优先。</div>
+      <div class="box" style="margin-top:20px;"><b style="color:#141414;">训练看频次</b><br><span class="mono" style="font-size:22px;">train_bpe()</span>:数语料里最频繁的 pair → 合并 → 记为下一行 merge,重复 5 万次。</div>
+      <div class="box" style="margin-top:20px;"><b style="color:#141414;">50,257 从哪来</b><br>256 个字节 + 50,000 次合并 + 1 个 <span class="mono" style="font-size:22px;">&lt;|endoftext|&gt;</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Step 02 ============ -->
+
+<section data-label="§ 模型" class="c" data-speaker-notes="第二步:模型本体。">
+  <div class="eyebrow" style="letter-spacing:0.26em;">Step 02 · Model</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">约 160 行的 GPT-2</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1300px;">问题:给定前面的 token,怎样算出"下一个 token"的概率分布?</p>
+</section>
+
+<section data-label="GPT-2 结构" class="fig" data-speaker-notes="左边是数据流:token embedding 加位置 embedding,过 L 个 block,最后一层 LayerNorm,再乘以 embedding 矩阵的转置得到 logits。每个 block 两个子层,都是'先 LN、再子层、再加回残差'——这叫 Pre-LN,是 GPT-2 相对 GPT-1 的改动之一。右边展开一个注意力层的形状变化,建议大家对着形状手推一遍。底部是参数量公式,124,439,808,跟官方完全一致。">
+  <img src="assets/diagrams/gpt2-lab-architecture.svg" alt="GPT-2 结构:embedding、Pre-LN Block、共享输出层与注意力张量形状">
+</section>
+
+<section data-label="Attention 代码" class="s" data-speaker-notes="这是全片最重要的一页代码,注意力就这么几行。讲三个点:第一,c_attn 一次矩阵乘同时算出 Q、K、V;第二,view 加 transpose 把 d 维切成 h 个头,每个头独立做注意力;第三,mask 把未来位置设成负无穷,softmax 之后权重就是 0。我们故意没用 PyTorch 自带的 scaled_dot_product_attention,因为手写才能讲清楚 mask,也为后面的 KV cache 留好接口。">
+  <div class="eyebrow">Step 02 · model.py</div>
+  <h2 class="h2">因果自注意力:手写,不调库</h2>
+  <div class="rule"></div>
+<pre class="code" style="margin-top:34px;font-size:25px;"><span class="k">def</span> forward(self, x, past=<span class="k">None</span>):
+    B, T, C = x.shape
+    q, k, v = self.c_attn(x).split(C, dim=2)                    <span class="c"># 一次算出 QKV</span>
+    q, k, v = (t.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
+               <span class="k">for</span> t <span class="k">in</span> (q, k, v))                                 <span class="c"># (B, h, T, d/h)</span>
+    <span class="k">if</span> past <span class="k">is not None</span>:                                        <span class="c"># KV cache,step-04 再讲</span>
+        k, v = torch.cat([past[0], k], 2), torch.cat([past[1], v], 2)
+    T_past = k.size(2) - T
+<span class="hl">    att = (q @ k.transpose(-2, -1)) / math.sqrt(self.head_dim)
+    mask = torch.ones(T, T_past + T, dtype=torch.bool).tril(diagonal=T_past)
+    att = att.masked_fill(~mask, float("-inf")).softmax(-1)</span>
+    y = (att @ v).transpose(1, 2).contiguous().view(B, T, C)        <span class="c"># 多头拼接</span>
+    <span class="k">return</span> self.c_proj(y), (k, v)</pre>
+</section>
+
+<section data-label="参数与初始化" class="s" data-speaker-notes="两个训练前就能做的体检。左边:参数量。用 meta device 建模型,不分配内存,瞬间数出 124,439,808。公式自己推一遍:每层 12 d 平方,其中 QKV 3 个、输出投影 1 个、MLP 8 个。右边:初始化。所有权重 N(0, 0.02),残差路径上的输出投影再除以根号 2L,这是 GPT-2 论文里写的。体检标准:随机初始化时 loss 应该约等于 ln V,也就是 10.82。偏太多就说明初始化有问题。">
+  <div class="eyebrow">Step 02 · 训练前的体检</div>
+  <h2 class="h2">数参数、看初始 loss</h2>
+  <div class="rule"></div>
+  <div class="row" style="margin-top:44px;flex:1;">
+    <div class="col">
+      <div class="eyebrow" style="font-size:20px;">参数量 · GPT-2 124M</div>
+      <div class="num" style="margin-top:12px;">124,439,808</div>
+      <div class="box" style="margin-top:28px;font-family:'IBM Plex Mono',monospace;font-size:24px;">V·d + P·d + L·(12d² + 13d) + 2d<br><span class="muted">12d² = QKV 3d² + 输出 d² + MLP 8d²</span></div>
+      <p class="lead" style="font-size:25px;margin:22px 0 0;">用 <span class="mono">torch.device("meta")</span> 建模型:只算形状,不占内存。</p>
+    </div>
+    <div class="col">
+      <div class="eyebrow" style="font-size:20px;">初始化 · GPT-2 论文</div>
+      <div class="item" style="font-size:26px;"><div>所有矩阵 <span class="mono">N(0, 0.02)</span>,bias 置 0</div></div>
+      <div class="item" style="font-size:26px;"><div>残差路径的 <span class="mono">c_proj</span> 再乘 <span class="mono">1/√(2L)</span><br><span class="muted">L 层共 2L 次残差相加,防止方差累积</span></div></div>
+      <div class="item" style="font-size:26px;"><div>体检:初始 loss ≈ <span class="mono">ln V</span><br><span class="muted">V = 50257 → 10.82;实测 10.87</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="第一个 bug" class="s" data-speaker-notes="讲一个最常见的 bug:忘了把 targets 错开一位。语言模型的目标是预测下一个 token,所以 y 应该是 x 往后挪一位。如果直接把输入当目标,因为输出层和输入 embedding 共享权重,模型'抄输入'就能拿到很低的 loss。我们在测试里量了:正确做法初始 loss 6.91,也就是 ln 1000;错误做法一开始就只有 6.17。训练曲线会显得特别顺,实际上在学恒等映射。顺带一个小坑:错位切片得到的是非连续张量,view 会报错,要用 reshape。">
+  <div class="eyebrow">Step 02 · 坑</div>
+  <h2 class="h2">第一个 bug:目标没有错开一位</h2>
+  <div class="rule"></div>
+  <div class="row" style="margin-top:44px;flex:1;">
+    <div style="flex:1.2;">
+<pre class="code"><span class="c"># ✗ 模型在学"抄输入"</span>
+_, loss, _ = model(idx, targets=idx)
+
+<span class="c"># ✓ 预测下一个 token</span>
+x, y = seq[:, :-1], seq[:, 1:]
+_, loss, _ = model(x, targets=y)
+
+<span class="c"># y 是非连续张量:
+# targets.view(-1)    → RuntimeError</span>
+targets.reshape(-1)</pre>
+    </div>
+    <div class="col">
+      <div class="row" style="gap:40px;">
+        <div><div class="num">6.91</div><div class="numlbl">正确错位<br>= ln(1000)</div></div>
+        <div><div class="num warn">6.17</div><div class="numlbl">没错位<br>一开始就"太好"</div></div>
+      </div>
+      <p class="lead" style="font-size:26px;margin:36px 0 0;">权重共享让 logits 与输入 embedding 天然相关,模型"抄输入"就能降 loss。<b style="color:#141414;">loss 一开始就低得可疑,先查数据错位。</b></p>
+      <p class="muted" style="font-size:22px;margin:20px 0 0;">tests/test_model.py · test_forgetting_to_shift_targets…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Step 03 ============ -->
+
+<section data-label="§ 官方权重" class="c" data-speaker-notes="第三步,也是整门课最硬的一关:把 OpenAI 的权重装进我们的模型,和官方实现逐 logit 对齐。">
+  <div class="eyebrow" style="letter-spacing:0.26em;">Step 03 · Pretrained Weights</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">逐 logit 对拍</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1300px;">问题:怎样证明我们写的就是 GPT-2,而不只是"一个能跑的 Transformer"?</p>
+</section>
+
+<section data-label="加载权重" class="s" data-speaker-notes="权重文件就是一个名字到张量的字典。因为我们的命名和官方一致,加载基本就是逐个 copy。只有两件事要处理:一,OpenAI 原版用 TensorFlow 写,线性层叫 Conv1D,权重形状是 in 乘 out,而 PyTorch 的 Linear 是 out 乘 in,所以四类矩阵要转置。二,h.N.attn.bias 名字像参数,其实是因果 mask 的 buffer,跳过。还有一个小点:lm_head 不在文件里,因为它和 wte 共享。">
+  <div class="eyebrow">Step 03 · load_pretrained.py</div>
+  <h2 class="h2">权重文件就是一个 {名字: 张量} 字典</h2>
+  <div class="rule"></div>
+  <div class="grid" style="grid-template-columns:1.25fr 0.9fr 1.4fr;margin-top:18px;">
+    <div class="th">官方参数名</div><div class="th">形状(124M)</div><div class="th">处理</div>
+    <div class="td m">wte / wpe / ln_*</div><div class="td m">(50257,768) …</div><div class="td">直接 copy</div>
+    <div class="td m">h.N.attn.c_attn.weight</div><div class="td m">(768, 2304)</div><div class="td b warn">Conv1D (in,out) → 转置</div>
+    <div class="td m">h.N.attn.c_proj.weight</div><div class="td m">(768, 768)</div><div class="td b warn">转置 · 方阵,形状检查抓不到</div>
+    <div class="td m">h.N.mlp.c_fc / c_proj</div><div class="td m">(768,3072) …</div><div class="td b warn">转置</div>
+    <div class="td m">h.N.attn.bias</div><div class="td m">(1,1,1024,1024)</div><div class="td">因果 mask buffer,跳过</div>
+    <div class="td m">lm_head.weight</div><div class="td m">—</div><div class="td">文件里没有:与 wte 共享</div>
+  </div>
+  <div class="foot">加载后检查"没有多余参数、没有遗漏参数",任何一条不满足就直接报错。</div>
+</section>
+
+<section data-label="对拍结果" class="s" data-speaker-notes="结果:用本机缓存的 gpt2-large,7.74 亿参数,同一句英文,和 HF 的 GPT2LMHeadModel 比,最大 logit 误差 3.4 乘 10 的负 5 次方,每个位置的 argmax 完全一致。四个尺寸结构完全相同,所以 124M 也走同一套代码。为什么说这是最硬的标准?右边列的每一个细节,写错任何一个,误差都会远大于这个数——而且很多错误单看生成结果是发现不了的。">
+  <div class="eyebrow">Step 03 · tests/test_pretrained.py</div>
+  <h2 class="h2">与官方实现对齐到 10⁻⁵</h2>
+  <div class="rule"></div>
+  <div class="row" style="margin-top:44px;flex:1;">
+    <div class="col">
+      <div class="num accent">3.4 × 10⁻⁵</div>
+      <div class="numlbl">max |Δlogit| · gpt2-large(774M)· fp32 · CPU</div>
+      <div class="num" style="margin-top:40px;">100%</div>
+      <div class="numlbl">每个位置 argmax 一致</div>
+      <div class="box" style="margin-top:40px;"><span class="mono" style="font-size:23px;">"The capital of France is the city of"</span><br>→ top-5:<b style="color:#141414;">Paris</b>、Lyon、Stras(bourg)、Mont…、Nice</div>
+    </div>
+    <div class="col">
+      <div class="eyebrow" style="font-size:20px;">写错任何一个,误差都远大于此</div>
+      <div class="item"><div class="n">1</div><div>Conv1D 权重忘了转置</div></div>
+      <div class="item"><div class="n">2</div><div>GELU 用了精确版,而不是 tanh 近似</div></div>
+      <div class="item"><div class="n">3</div><div>LayerNorm eps 不是 1e-5</div></div>
+      <div class="item"><div class="n">4</div><div>缩放用了 √d 而不是 √(d/h)</div></div>
+      <div class="item"><div class="n">5</div><div>漏了最后一层 ln_f / 位置编码错位</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Step 04 ============ -->
+
+<section data-label="采样策略" class="s" data-speaker-notes="第四步:让模型说话。自回归生成就是一个循环:喂进序列、取最后一个位置的 logits、选一个 token、拼回去。怎么选?四种策略。greedy 永远选最大的,稳定但容易重复;temperature 调分布的尖锐程度;top-k 只在前 k 个里抽;top-p 保留累计概率刚超过 p 的最小集合。top-p 有个边界:要用'不含自己的累计概率是否超过 p'来判断,否则 p 很小时可能一个都不剩。">
+  <div class="eyebrow">Step 04 · generate.py</div>
+  <h2 class="h2">怎么从分布里"选"下一个 token</h2>
+  <div class="rule"></div>
+  <div class="grid" style="grid-template-columns:260px 1fr 1.25fr;margin-top:18px;">
+    <div class="th">策略</div><div class="th">做法</div><div class="th">效果</div>
+    <div class="td b">greedy</div><div class="td m">logits.argmax(-1)</div><div class="td">确定、可复现;容易陷入重复</div>
+    <div class="td b">temperature</div><div class="td m">logits / T</div><div class="td">T&lt;1 更保守,T&gt;1 更发散</div>
+    <div class="td b">top-k</div><div class="td m">只保留前 k 个</div><div class="td">砍掉长尾里的"胡话"</div>
+    <div class="td b">top-p</div><div class="td m">累计概率刚过 p 的最小集合</div><div class="td">候选数随分布自适应</div>
+  </div>
+<pre class="code" style="margin-top:30px;font-size:23px;"><span class="k">for</span> _ <span class="k">in</span> range(max_new_tokens):
+    logits, _, past = model(idx[:, -1:] <span class="k">if</span> past <span class="k">else</span> idx, past=past)
+    nxt = sample_next(logits[:, -1, :], temperature, top_k, top_p)
+    idx = torch.cat([idx, nxt], dim=1)</pre>
+</section>
+
+<section data-label="KV cache" class="fig" data-speaker-notes="KV cache 的直觉:生成第 t 个 token 时,前面所有 token 的 K 和 V 都不会变,算一次就存起来。左边无 cache,每步重算整段,大部分计算是重复的;右边有 cache,每步只喂 1 个新 token。代价是两处必须跟着改:mask 不再是方阵,位置编码要从 T_past 开始。第二处忘了不会报错,只是输出悄悄变差——所以测试要求有无 cache 的输出逐 token 相同。实测 gpt2-large 在 M1 Max 上 4.1 倍加速。">
+  <img src="assets/diagrams/gpt2-lab-kv-cache.svg" alt="KV cache:无 cache 每步重算整段,有 cache 每步只算一个新 token">
+</section>
+
+<!-- ============ Step 05 ============ -->
+
+<section data-label="§ 训练" class="c" data-speaker-notes="最后一步:不用官方权重,从随机初始化开始训练。">
+  <div class="eyebrow" style="letter-spacing:0.26em;">Step 05 · Training</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:600;line-height:1.12;margin:26px 0 0;">从零训练一个小 GPT</h2>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:44px 0 0;width:520px;"></div>
+  <p style="font-size:32px;color:#565656;line-height:1.55;margin:36px 0 0;max-width:1300px;">语料:本仓库自己的 25 篇中文精读笔记 —— 让模型学会写"论文笔记腔"。</p>
+</section>
+
+<section data-label="训练循环" class="s" data-speaker-notes="训练循环五个零件。取 batch:从 token 流里随机截一段,x 和 y 错开一位。前向算交叉熵。反向之后做梯度裁剪,防止偶发的大梯度把参数打飞。优化器用 AdamW,注意只对矩阵做 weight decay,bias 和 LayerNorm 不做。学习率先线性 warmup,再 cosine 衰减。这些都是 GPT 系列论文和 nanoGPT 里的标准配置。">
+  <div class="eyebrow">Step 05 · train.py</div>
+  <h2 class="h2">训练循环的五个零件</h2>
+  <div class="rule"></div>
+  <div class="row" style="margin-top:36px;flex:1;align-items:flex-start;">
+    <div style="flex:1.35;">
+<pre class="code" style="font-size:23px;"><span class="k">for</span> step <span class="k">in</span> range(steps):
+    <span class="k">for</span> g <span class="k">in</span> opt.param_groups:
+        g[<span class="k">"lr"</span>] = lr_at(step)            <span class="c"># ⑤ warmup + cosine</span>
+    x, y = get_batch(train)             <span class="c"># ① 错开一位</span>
+    _, loss, _ = model(x, y)            <span class="c"># ② 交叉熵</span>
+    opt.zero_grad(set_to_none=<span class="k">True</span>)
+    loss.backward()
+    clip_grad_norm_(params, 1.0)        <span class="c"># ③ 梯度裁剪</span>
+    opt.step()                          <span class="c"># ④ AdamW</span></pre>
+    </div>
+    <div class="col">
+      <div class="box"><b style="color:#141414;">AdamW 分组</b><br>矩阵(dim ≥ 2)decay 0.1;bias、LayerNorm 不 decay。betas = (0.9, 0.95)。</div>
+      <div class="box" style="margin-top:20px;"><b style="color:#141414;">学习率</b><br>100 步线性 warmup 到 1e-3,再 cosine 衰减到 1e-4。</div>
+      <div class="box" style="margin-top:20px;"><b style="color:#141414;">模型</b><br>4 层 · 256 维 · 4 头 · ctx 256,约 16.1M 参数(其中 12.9M 是 embedding)。</div>
+    </div>
+  </div>
+</section>
+
+<section data-label="先过拟合一个 batch" class="s" data-speaker-notes="正式训练之前,一定先做这个冒烟测试:拿同一个 batch 反复训练,loss 应该迅速接近 0。如果连一个 batch 都背不下来,说明模型或训练循环有 bug,跑完整训练只是浪费时间。我们实测 200 步从 10.88 降到 0.0007。顺带一个经验:一开始用 16 乘 256 的大 batch,200 步只降到 2.4,差点误判成 bug——冒烟测试要用小 batch。">
+  <div class="eyebrow">Step 05 · 冒烟测试</div>
+  <h2 class="h2">先让模型背下一个 batch</h2>
+  <div class="rule"></div>
+  <div class="row" style="margin-top:56px;flex:1;">
+    <div class="col">
+      <div class="num">10.88 <span class="muted" style="font-size:56px;">→</span> <span class="accent">0.0007</span></div>
+      <div class="numlbl">同一个 4×64 的 batch,200 步 · <span class="mono">python train.py --overfit-one-batch</span></div>
+      <p class="lead" style="margin:48px 0 0;">背不下来 = 模型或训练循环有 bug。<br><b style="color:#141414;">这一步不过,不要开始正式训练。</b></p>
+    </div>
+    <div class="col">
+      <div class="box"><b class="warn">踩过的坑</b><br>第一版用 16×256 的 batch,200 步后 loss 还在 2.42,差点误判成 bug。<br>要背下的 token 多了 16 倍,自然慢。冒烟测试要用<b style="color:#141414;">小 batch</b>。</div>
+    </div>
+  </div>
+</section>
+
+<section data-label="训练曲线" class="fig" data-speaker-notes="正式训练的曲线。起点 10.87,约等于 ln V,说明初始化健康。val loss 在第 700 步达到最低 2.73,之后 train 继续往下掉、val 反而回升——典型的过拟合。原因很直白:12 万 token 对 1600 万参数,数据太少了。GPT-2 用了 40GB 的 WebText。这张图本身就是个好教材:train 和 val 一定要分开看。">
+  <img src="assets/diagrams/gpt2-lab-training.svg" alt="小 GPT 在本仓库笔记上的训练曲线:val loss 先降后升">
+</section>
+
+<section data-label="生成样例" class="s" data-speaker-notes="看看它学会了什么。用验证集最好的 checkpoint(第 700 步),给开头'Transformer 的核心',温度 0.8、top-k 50。它学会了笔记的格式:列表、加粗字段、小标题;但句子还不通顺——这正是 1600 万参数、12 万 token 的极限。注意那个问号方块:模型是逐字节生成的,一个汉字要连续生成 3 个字节都对才能拼出来,生成错了就是非法 UTF-8,这正好呼应第一步讲的'一个 token 可能只是半个汉字'。对比一下:同样的代码,装上官方权重,就能续写流畅的英文。模型代码一样,差别全在规模和数据。这就把我们带回 Scaling Law 那一课。">
+  <div class="eyebrow">Step 05 · generate.py --ckpt out/ckpt.pt --seed 42</div>
+  <h2 class="h2">它学会了格式,还没学会说话</h2>
+  <div class="rule"></div>
+  <div class="row" style="margin-top:40px;flex:1;">
+    <div style="flex:1.4;">
+      <div class="box" style="font-size:30px;line-height:1.8;white-space:pre-wrap;color:#1f2937;padding:32px 36px;"><b>Transformer 的核心</b>后确要造适。
+- **优**:定只小不是更新性、问<span class="warn">�</span>推理写性、示便本件、才需义全性、赖格式。
+- **法号结解础短<span class="warn">�</span></div>
+    </div>
+    <div class="col">
+      <div class="item"><div><b>学会了</b><br><span class="muted">笔记的格式:列表、加粗字段、"一句话创新"这类小标题</span></div></div>
+      <div class="item"><div><b>没学会</b><br><span class="muted">通顺的句子,更谈不上事实</span></div></div>
+      <div class="item"><div><b class="warn">新现象:�</b><br><span class="muted">byte-level 模型逐字节生成,会拼出非法 UTF-8,或把半个字接成别的字</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 收束 ============ -->
+
+<section data-label="踩坑清单" class="s" data-speaker-notes="把整条路上的坑汇总成一张清单,建议大家自己实现时对照检查。前四个是'不报错但结果错'的类型,最危险,只有对拍测试能发现;后四个会直接报错或者表现异常,相对好查。">
+  <div class="eyebrow">Checklist</div>
+  <h2 class="h2">踩坑清单:自己写的时候对照查</h2>
+  <div class="rule"></div>
+  <div class="row" style="margin-top:28px;flex:1;">
+    <div class="col">
+      <div class="eyebrow" style="font-size:20px;margin-bottom:6px;">不报错,结果悄悄错 · 靠对拍</div>
+      <div class="item"><div class="n">1</div><div>Conv1D 权重没转置(方阵查不出)</div></div>
+      <div class="item"><div class="n">2</div><div>GELU 版本、LN eps 不对</div></div>
+      <div class="item"><div class="n">3</div><div>KV cache 下位置编码没偏移 T_past</div></div>
+      <div class="item"><div class="n">4</div><div>targets 没错位,loss 低得可疑</div></div>
+    </div>
+    <div class="col">
+      <div class="eyebrow" style="font-size:20px;margin-bottom:6px;">会报错或明显异常 · 靠测试</div>
+      <div class="item"><div class="n">5</div><div>cache 下 mask 仍按方阵构造</div></div>
+      <div class="item"><div class="n">6</div><div>非连续张量用 <span class="mono">view</span></div></div>
+      <div class="item"><div class="n">7</div><div>逐 token 解码中文出现 �</div></div>
+      <div class="item"><div class="n">8</div><div>BPE 编码按频次而不是 rank 合并</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="GPT-2 到今天" class="s" data-speaker-notes="GPT-2 是 2019 年的模型,今天的开源大模型在它身上换了哪些零件?位置编码从可学习的绝对位置换成 RoPE;LayerNorm 换成更省的 RMSNorm;MLP 的 GELU 换成 SwiGLU;注意力用 GQA 压缩 KV cache;线性层普遍去掉 bias;词表从 5 万扩到 10 万以上,中文效率高很多;训练用 bf16 加 FlashAttention。但骨架没变:embedding、N 个 Pre-Norm block、输出层。这些替换正好是下面的课后作业。">
+  <div class="eyebrow">From 2019 to Today</div>
+  <h2 class="h2">从 GPT-2 到今天:骨架不变,换了零件</h2>
+  <div class="rule"></div>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1.4fr;margin-top:18px;">
+    <div class="th">零件</div><div class="th">GPT-2</div><div class="th">今天常见(LLaMA 系)</div>
+    <div class="td b">位置编码</div><div class="td">可学习绝对位置 wpe</div><div class="td">RoPE(旋转位置编码)</div>
+    <div class="td b">归一化</div><div class="td">LayerNorm</div><div class="td">RMSNorm</div>
+    <div class="td b">MLP</div><div class="td">GELU,4d</div><div class="td">SwiGLU,约 8d/3</div>
+    <div class="td b">注意力</div><div class="td">多头 MHA</div><div class="td">GQA / MLA:压缩 KV cache</div>
+    <div class="td b">bias</div><div class="td">处处有</div><div class="td">线性层普遍去掉</div>
+    <div class="td b">词表</div><div class="td">50,257,中文约 1 字 1 token</div><div class="td">10 万+,中文效率高得多</div>
+  </div>
+  <div class="foot">对照阅读:notes/2023-llama.md · notes/2024-deepseek-v3.md</div>
+</section>
+
+<section data-label="课后作业" class="s" data-speaker-notes="课后作业,按难度递增。第一题最基础:不看参考,从 step-02 重写 step-03,让对拍测试变绿。后面几题都是把上一页的'新零件'换进来,并且自己设计验收标准。最后一题开放:训练一个中文 BPE,看同样的语料 token 数能少多少,训练出来的 val loss 怎么比较——提示:不同 tokenizer 的 per-token loss 不能直接比,要换算成每字符。">
+  <div class="eyebrow">Homework</div>
+  <h2 class="h2">课后作业</h2>
+  <div class="rule"></div>
+  <div style="display:flex;flex-direction:column;margin-top:18px;flex:1;justify-content:center;">
+    <div class="item"><div class="n">1</div><div><b>重写一步</b> <span class="muted">—— <span class="mono">git checkout step-02</span>,不看答案写出权重加载,让对拍测试变绿</span></div></div>
+    <div class="item"><div class="n">2</div><div><b>换上 SDPA</b> <span class="muted">—— 用 <span class="mono">F.scaled_dot_product_attention</span> 替换手写注意力,误差与速度各是多少?</span></div></div>
+    <div class="item"><div class="n">3</div><div><b>换上 RoPE + RMSNorm</b> <span class="muted">—— 官方权重不能用了,你用什么做验收标准?</span></div></div>
+    <div class="item"><div class="n">4</div><div><b>训练中文 BPE</b> <span class="muted">—— 用 <span class="mono">train_bpe()</span> 在笔记上学一份词表,token 数少多少?loss 怎么公平比较?</span></div></div>
+    <div class="item"><div class="n">5</div><div><b>扩大数据</b> <span class="muted">—— 同样的模型换成更多语料,过拟合的拐点往后挪了多少?</span></div></div>
+  </div>
+</section>
+
+<section data-label="收尾" class="c" data-speaker-notes="回收一句话:GPT-2 只有一百多行,真正的难点不在结构,而在那几十个细节,以及'怎么证明自己写对了'。这套'先定验收标准、再小步实现'的方法,换到任何新模型、新论文上都适用。代码和每一步的 tag 都在仓库里,欢迎大家 checkout 下来自己走一遍。谢谢。">
+  <div class="eyebrow" style="letter-spacing:0.24em;">回顾</div>
+  <h2 style="font-family:'Noto Serif SC',serif;font-size:76px;font-weight:700;line-height:1.14;margin:26px 0 0;">结构只有一百多行</h2>
+  <p style="font-family:'Noto Serif SC',serif;font-size:40px;font-weight:400;line-height:1.4;margin:30px 0 0;color:#565656;">难的是细节,以及"怎么证明我写对了"</p>
+  <div style="height:1px;background:rgba(0,0,0,0.12);margin:48px 0 0;width:620px;"></div>
+  <p class="mono" style="font-size:28px;color:#565656;line-height:1.6;margin:34px 0 0;">git checkout step-00 &amp;&amp; 自己走一遍</p>
+</section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

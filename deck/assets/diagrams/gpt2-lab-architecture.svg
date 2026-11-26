@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">GPT-2 结构全貌与张量形状</title>
+  <desc id="desc">左侧为 GPT-2 的 Pre-LN decoder 数据流,右侧展开一个注意力层的张量形状,底部给出 124M 配置的参数量拆解。</desc>
+  <style>
+    text { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; fill: #141414; }
+    .T { font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 40px; font-weight: 700; }
+    .S { font-size: 22px; fill: #3b4654; }
+    .step { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 17px; letter-spacing: 3px; fill: #5685ba; font-weight: 600; }
+    .H { font-size: 26px; font-weight: 700; }
+    .B { font-size: 22px; font-weight: 600; }
+    .sm { font-size: 18px; fill: #64748b; }
+    .mono { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 19px; fill: #27415e; }
+    .code { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 18px; fill: #334155; }
+    .note { font-size: 19px; fill: #334155; }
+  </style>
+  <defs>
+    <linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#dde1e6"/><stop offset="1" stop-color="#d2d7dd"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#111c28" flood-opacity="0.12"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475769"/></marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#5685ba"/></marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc"/>
+  <rect width="1600" height="124" fill="url(#top)"/>
+  <text x="70" y="64" class="T">Step 02 · GPT-2 = embedding + L 个 Pre-LN Block + 共享输出层</text>
+  <text x="72" y="101" class="S">model.py 约 160 行 · 命名与 OpenAI / HF 一致(wte, wpe, h.N.attn.c_attn …),为 step-03 加载权重铺路</text>
+
+  <!-- 左:数据流 -->
+  <rect x="52" y="156" width="660" height="560" rx="24" fill="#ffffff" filter="url(#shadow)"/>
+  <text x="84" y="200" class="step">FORWARD</text>
+
+  <rect x="92" y="222" width="250" height="52" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="217" y="256" class="B" text-anchor="middle">token ids (B, T)</text>
+  <path d="M217 278 V300" stroke="#475769" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="92" y="304" width="250" height="56" rx="12" fill="#e5ecf4" stroke="#87a8ce" stroke-width="2"/>
+  <text x="217" y="339" class="B" text-anchor="middle">wte[idx] + wpe[pos]</text>
+  <path d="M217 364 V384" stroke="#475769" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- block -->
+  <rect x="76" y="390" width="440" height="214" rx="18" fill="#f8fafc" stroke="#87a8ce" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="500" y="416" class="sm" text-anchor="end">× L(12 / 24 / 36 / 48)</text>
+  <!-- residual line -->
+  <path d="M110 396 V598" stroke="#5685ba" stroke-width="4"/>
+  <text x="122" y="436" class="sm" fill="#5685ba">残差</text>
+  <rect x="180" y="426" width="96" height="44" rx="10" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/><text x="228" y="455" class="B" text-anchor="middle">LN₁</text>
+  <path d="M110 448 H176" stroke="#5685ba" stroke-width="2.5" marker-end="url(#arrowB)"/>
+  <path d="M280 448 H306" stroke="#475769" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="310" y="426" width="150" height="44" rx="10" fill="#dbe5f0" stroke="#5685ba" stroke-width="2"/><text x="385" y="455" class="B" text-anchor="middle">Causal Attn</text>
+  <path d="M385 474 V496 H122" fill="none" stroke="#475769" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="110" cy="496" r="13" fill="#ffffff" stroke="#5685ba" stroke-width="3"/><text x="110" y="503" class="B" text-anchor="middle" fill="#5685ba">+</text>
+
+  <rect x="180" y="520" width="96" height="44" rx="10" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/><text x="228" y="549" class="B" text-anchor="middle">LN₂</text>
+  <path d="M110 542 H176" stroke="#5685ba" stroke-width="2.5" marker-end="url(#arrowB)"/>
+  <path d="M280 542 H306" stroke="#475769" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="310" y="520" width="150" height="44" rx="10" fill="#ecfdf5" stroke="#7cc8a4" stroke-width="2"/><text x="385" y="549" class="B" text-anchor="middle">MLP 4d</text>
+  <path d="M385 568 V588 H122" fill="none" stroke="#475769" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle cx="110" cy="588" r="13" fill="#ffffff" stroke="#5685ba" stroke-width="3"/><text x="110" y="595" class="B" text-anchor="middle" fill="#5685ba">+</text>
+
+  <path d="M217 606 V626" stroke="#475769" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="92" y="630" width="120" height="50" rx="12" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/><text x="152" y="663" class="B" text-anchor="middle">LN_f</text>
+  <path d="M216 655 H240" stroke="#475769" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="244" y="630" width="240" height="50" rx="12" fill="#e5ecf4" stroke="#87a8ce" stroke-width="2"/><text x="364" y="663" class="B" text-anchor="middle">logits = h · wteᵀ</text>
+
+  <text x="540" y="452" class="note">先 LN 再进子层</text>
+  <text x="540" y="478" class="note">残差走"高速公路"</text>
+  <text x="540" y="546" class="note">GELU 用 tanh 近似</text>
+  <text x="540" y="572" class="note">LN eps = 1e-5</text>
+  <text x="508" y="662" class="note">输出层共享 wte</text>
+  <text x="508" y="688" class="sm">124M 里省掉 38.6M</text>
+
+  <!-- 右:attention 展开 -->
+  <rect x="740" y="156" width="808" height="560" rx="24" fill="#ffffff" filter="url(#shadow)"/>
+  <text x="772" y="200" class="step">INSIDE ONE ATTENTION LAYER</text>
+  <text x="772" y="236" class="H">一次矩阵乘出 QKV,拆成 h 个头并行</text>
+
+  <g>
+    <text x="772" y="286" class="code">x</text><text x="1180" y="286" class="mono">(B, T, d)</text>
+    <text x="772" y="324" class="code">q, k, v = c_attn(x).split(d)</text><text x="1180" y="324" class="mono">3 × (B, T, d)</text>
+    <text x="772" y="362" class="code">→ view + transpose</text><text x="1180" y="362" class="mono">(B, h, T, d/h)</text>
+    <text x="772" y="400" class="code">att = q @ kᵀ / √(d/h)</text><text x="1180" y="400" class="mono">(B, h, T, T)</text>
+    <text x="772" y="438" class="code">att[future] = -∞; softmax</text><text x="1180" y="438" class="mono">(B, h, T, T)</text>
+    <text x="772" y="476" class="code">y = att @ v</text><text x="1180" y="476" class="mono">(B, h, T, d/h)</text>
+    <text x="772" y="514" class="code">→ transpose + view</text><text x="1180" y="514" class="mono">(B, T, d)</text>
+    <text x="772" y="552" class="code">c_proj(y)</text><text x="1180" y="552" class="mono">(B, T, d)</text>
+    <line x1="1160" y1="262" x2="1160" y2="566" stroke="#e2e8f0" stroke-width="2"/>
+  </g>
+
+  <!-- mask mini -->
+  <g transform="translate(1390,262)">
+    <text x="60" y="-6" class="sm" text-anchor="middle">因果 mask</text>
+    <rect x="0" y="6" width="30" height="30" fill="#5685ba"/><rect x="30" y="6" width="30" height="30" fill="#f1f5f9"/><rect x="60" y="6" width="30" height="30" fill="#f1f5f9"/><rect x="90" y="6" width="30" height="30" fill="#f1f5f9"/>
+    <rect x="0" y="36" width="30" height="30" fill="#5685ba"/><rect x="30" y="36" width="30" height="30" fill="#5685ba"/><rect x="60" y="36" width="30" height="30" fill="#f1f5f9"/><rect x="90" y="36" width="30" height="30" fill="#f1f5f9"/>
+    <rect x="0" y="66" width="30" height="30" fill="#5685ba"/><rect x="30" y="66" width="30" height="30" fill="#5685ba"/><rect x="60" y="66" width="30" height="30" fill="#5685ba"/><rect x="90" y="66" width="30" height="30" fill="#f1f5f9"/>
+    <rect x="0" y="96" width="30" height="30" fill="#5685ba"/><rect x="30" y="96" width="30" height="30" fill="#5685ba"/><rect x="60" y="96" width="30" height="30" fill="#5685ba"/><rect x="90" y="96" width="30" height="30" fill="#5685ba"/>
+    <rect x="0" y="6" width="120" height="120" fill="none" stroke="#87a8ce" stroke-width="2"/>
+    <text x="60" y="156" class="sm" text-anchor="middle">行 = query</text>
+    <text x="60" y="180" class="sm" text-anchor="middle">列 = key</text>
+  </g>
+
+  <rect x="772" y="598" width="744" height="88" rx="14" fill="#eff6ff"/>
+  <text x="796" y="634" class="note">÷√(d/h):防止点积方差随维度变大、softmax 过饱和</text>
+  <text x="796" y="666" class="note">h 个头 = 在 h 个子空间里各做一次"检索",最后拼回 d 维</text>
+
+  <!-- 底部参数量 -->
+  <rect x="52" y="740" width="1496" height="110" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="84" y="778" class="sm">124M 配置参数量拆解(V=50257, P=1024, d=768, L=12)</text>
+  <text x="84" y="824" class="H">V·d + P·d + L·(12d² + 13d) + 2d = <tspan fill="#5685ba">124,439,808</tspan></text>
+  <text x="1516" y="778" class="sm" text-anchor="end">12d² = QKV 3d² + 输出 d² + MLP 8d²</text>
+  <text x="1516" y="824" class="note" text-anchor="end">与官方一致 · tests/test_model.py</text>
+</svg>

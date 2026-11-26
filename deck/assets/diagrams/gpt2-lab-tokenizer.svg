@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">GPT-2 byte-level BPE:文本如何变成 token id</title>
+  <desc id="desc">以 "Hello 你好" 为例,展示预分词、字节映射、BPE 合并、查词表四步,以及中文被切成半个字的现象。</desc>
+  <style>
+    text { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; fill: #141414; }
+    .T { font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 40px; font-weight: 700; }
+    .S { font-size: 22px; fill: #3b4654; }
+    .step { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 17px; letter-spacing: 3px; fill: #5685ba; font-weight: 600; }
+    .H { font-size: 26px; font-weight: 700; }
+    .sm { font-size: 18px; fill: #64748b; }
+    .mono { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 24px; }
+    .monosm { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 17px; fill: #475569; }
+    .tok { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 24px; font-weight: 600; }
+    .id { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 18px; fill: #27415e; }
+    .note { font-size: 20px; fill: #334155; }
+  </style>
+  <defs>
+    <linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#dde1e6"/><stop offset="1" stop-color="#d2d7dd"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#111c28" flood-opacity="0.12"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#5685ba"/></marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc"/>
+  <rect width="1600" height="124" fill="url(#top)"/>
+  <text x="70" y="64" class="T">Step 01 · 文本 → token id:四步走完</text>
+  <text x="72" y="101" class="S">GPT-2 的 byte-level BPE · 示例输入 "Hello 你好" · 永远不会出现 &lt;unk&gt;</text>
+
+  <!-- 四列流程 -->
+  <rect x="52" y="156" width="1496" height="470" rx="24" fill="#ffffff" filter="url(#shadow)"/>
+
+  <!-- 1 预分词 -->
+  <text x="88" y="206" class="step">STEP 1 · SPLIT</text>
+  <text x="88" y="242" class="H">正则预分词</text>
+  <text x="88" y="270" class="sm">BPE 只在"词"内部合并</text>
+  <rect x="88" y="300" width="290" height="68" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="233" y="343" class="mono" text-anchor="middle">"Hello 你好"</text>
+  <path d="M233 374 V406" stroke="#5685ba" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="88" y="414" width="130" height="58" rx="12" fill="#e5ecf4" stroke="#87a8ce" stroke-width="2"/>
+  <text x="153" y="452" class="mono" text-anchor="middle">Hello</text>
+  <rect x="236" y="414" width="142" height="58" rx="12" fill="#e5ecf4" stroke="#87a8ce" stroke-width="2"/>
+  <text x="307" y="452" class="mono" text-anchor="middle">␣你好</text>
+  <text x="88" y="514" class="note">空格归到<tspan font-weight="700">后一个词</tspan>的开头</text>
+  <text x="88" y="546" class="monosm">'s|'t| ?\p{L}+| ?\p{N}+|...</text>
+
+  <path d="M404 390 H440" stroke="#5685ba" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- 2 字节映射 -->
+  <text x="458" y="206" class="step">STEP 2 · BYTES</text>
+  <text x="458" y="242" class="H">UTF-8 字节 → 可见字符</text>
+  <text x="458" y="270" class="sm">256 个字节各对应一个 unicode 字符</text>
+  <rect x="458" y="300" width="330" height="172" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="478" y="336" class="monosm">48 65 6c 6c 6f</text>
+  <text x="478" y="368" class="mono">H e l l o</text>
+  <line x1="478" y1="386" x2="768" y2="386" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="478" y="418" class="monosm">20 e4 bd a0 e5 a5 bd</text>
+  <text x="478" y="452" class="mono"><tspan fill="#5685ba" font-weight="700">Ġ</tspan> ä ½ ł å ¥ ½</text>
+  <text x="458" y="514" class="note">空格 0x20 → <tspan font-weight="700">Ġ</tspan>,换行 0x0A → <tspan font-weight="700">Ċ</tspan></text>
+  <text x="458" y="546" class="note">一个汉字 = 3 个字节</text>
+
+  <path d="M814 390 H850" stroke="#5685ba" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- 3 BPE 合并 -->
+  <text x="868" y="206" class="step">STEP 3 · MERGE</text>
+  <text x="868" y="242" class="H">按 merges.txt 优先级合并</text>
+  <text x="868" y="270" class="sm">每轮选 rank 最小的相邻 pair</text>
+  <rect x="868" y="300" width="300" height="172" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="888" y="336" class="monosm">H e l l o → … → Hello</text>
+  <rect x="888" y="348" width="118" height="40" rx="10" fill="#ffffff" stroke="#87a8ce" stroke-width="2"/><text x="947" y="376" class="tok" text-anchor="middle">Hello</text>
+  <line x1="888" y1="400" x2="1148" y2="400" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="888" y="426" class="monosm">Ġ ä ½ ł å ¥ ½ → 5 段</text>
+  <g>
+    <rect x="888" y="436" width="34" height="30" rx="7" fill="#ffffff" stroke="#87a8ce" stroke-width="2"/><text x="905" y="459" class="monosm" text-anchor="middle" fill="#141414">Ġ</text>
+    <rect x="928" y="436" width="50" height="30" rx="7" fill="#fff7ed" stroke="#f0b37e" stroke-width="2"/><text x="953" y="459" class="monosm" text-anchor="middle" fill="#141414">ä½</text>
+    <rect x="984" y="436" width="34" height="30" rx="7" fill="#fff7ed" stroke="#f0b37e" stroke-width="2"/><text x="1001" y="459" class="monosm" text-anchor="middle" fill="#141414">ł</text>
+    <rect x="1024" y="436" width="50" height="30" rx="7" fill="#ecfdf5" stroke="#7cc8a4" stroke-width="2"/><text x="1049" y="459" class="monosm" text-anchor="middle" fill="#141414">å¥</text>
+    <rect x="1080" y="436" width="34" height="30" rx="7" fill="#ecfdf5" stroke="#7cc8a4" stroke-width="2"/><text x="1097" y="459" class="monosm" text-anchor="middle" fill="#141414">½</text>
+  </g>
+  <text x="868" y="514" class="note"><tspan fill="#c2410c" font-weight="700">"你"</tspan> 被切成两个 token:</text>
+  <text x="868" y="546" class="note">单个 token 只是半个汉字</text>
+
+  <path d="M1194 390 H1230" stroke="#5685ba" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- 4 查表 -->
+  <text x="1248" y="206" class="step">STEP 4 · LOOKUP</text>
+  <text x="1248" y="242" class="H">查 vocab.json</text>
+  <text x="1248" y="270" class="sm">50,257 = 256 + 50,000 + 1</text>
+  <rect x="1248" y="300" width="268" height="172" rx="14" fill="#e5ecf4" stroke="#87a8ce" stroke-width="2"/>
+  <text x="1270" y="340" class="id">Hello → 15496</text>
+  <text x="1270" y="370" class="id">Ġ     → 220</text>
+  <text x="1270" y="400" class="id">ä½    → 19526</text>
+  <text x="1270" y="430" class="id">ł     → 254</text>
+  <text x="1270" y="460" class="id">å¥ ½  → 25001 121</text>
+  <text x="1248" y="514" class="note">字节 + 合并 + &lt;|endoftext|&gt;</text>
+  <text x="1248" y="546" class="note">最后一个是文档分隔符</text>
+
+  <text x="88" y="596" class="sm">合并顺序看 <tspan font-weight="700" fill="#141414">rank</tspan>(merges.txt 的行号),不看当前频次;频次只在<tspan font-weight="700" fill="#141414">训练</tspan> BPE 时用来决定 rank。</text>
+
+  <!-- 底部指标 -->
+  <rect x="52" y="656" width="1496" height="176" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="426" y1="680" x2="426" y2="808" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="800" y1="680" x2="800" y2="808" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="1174" y1="680" x2="1174" y2="808" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="84" y="712" class="sm">验收标准</text>
+  <text x="84" y="754" class="H">与 HF tokenizers</text>
+  <text x="84" y="790" class="H">逐 token 一致</text>
+  <text x="458" y="712" class="sm">英文压缩率</text>
+  <text x="458" y="754" class="H">≈ 4 字符 / token</text>
+  <text x="458" y="790" class="note">" world" → 1 个 token</text>
+  <text x="832" y="712" class="sm">中文压缩率(本仓库笔记)</text>
+  <text x="832" y="754" class="H">0.92 字符 / token</text>
+  <text x="832" y="790" class="note">" 世界" → 5 个 token</text>
+  <text x="1206" y="712" class="sm">解码时的坑</text>
+  <text x="1206" y="754" class="H">攒够字节再 decode</text>
+  <text x="1206" y="790" class="note">逐 token 解码会出现 �</text>
+
+  <text x="1538" y="870" class="sm" text-anchor="end">实现:labs/gpt2-from-scratch/tokenizer.py · tag step-01</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">小 GPT 在本仓库笔记上的训练曲线</title>
+  <desc id="desc">train 与 val loss 随步数变化:val 在第 700 步达到最低 2.73,之后 train 继续下降而 val 回升,出现过拟合。</desc>
+  <style>
+    text { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; fill: #141414; }
+    .T { font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 40px; font-weight: 700; }
+    .S { font-size: 22px; fill: #3b4654; }
+    .ax { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 18px; fill: #64748b; }
+    .H { font-size: 26px; font-weight: 700; }
+    .note { font-size: 20px; fill: #334155; }
+    .sm { font-size: 18px; fill: #64748b; }
+    .big { font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 44px; font-weight: 700; }
+  </style>
+  <defs><linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#dde1e6"/><stop offset="1" stop-color="#d2d7dd"/></linearGradient>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#111c28" flood-opacity="0.12"/></filter></defs>
+  <rect width="1600" height="900" fill="#f8fafc"/>
+  <rect width="1600" height="124" fill="url(#top)"/>
+  <text x="70" y="64" class="T">Step 05 · 从零训练:loss 会降,也会过拟合</text>
+  <text x="72" y="101" class="S">4 层 · 256 维 · 4 头 · ctx 256 · 在本仓库 25 篇中文笔记(12 万 token)上训练 2000 步</text>
+  <rect x="52" y="146" width="1130" height="700" rx="24" fill="#ffffff" filter="url(#shadow)"/>
+  <line x1="150" y1="760.0" x2="1130" y2="760.0" stroke="#e2e8f0" stroke-width="1.5"/><text x="134" y="766.0" class="ax" text-anchor="end">0</text><line x1="150" y1="658.2" x2="1130" y2="658.2" stroke="#e2e8f0" stroke-width="1.5"/><text x="134" y="664.2" class="ax" text-anchor="end">2</text><line x1="150" y1="556.4" x2="1130" y2="556.4" stroke="#e2e8f0" stroke-width="1.5"/><text x="134" y="562.4" class="ax" text-anchor="end">4</text><line x1="150" y1="454.5" x2="1130" y2="454.5" stroke="#e2e8f0" stroke-width="1.5"/><text x="134" y="460.5" class="ax" text-anchor="end">6</text><line x1="150" y1="352.7" x2="1130" y2="352.7" stroke="#e2e8f0" stroke-width="1.5"/><text x="134" y="358.7" class="ax" text-anchor="end">8</text><line x1="150" y1="250.9" x2="1130" y2="250.9" stroke="#e2e8f0" stroke-width="1.5"/><text x="134" y="256.9" class="ax" text-anchor="end">10</text><text x="150.0" y="792" class="ax" text-anchor="middle">0</text><text x="395.0" y="792" class="ax" text-anchor="middle">500</text><text x="640.0" y="792" class="ax" text-anchor="middle">1000</text><text x="885.0" y="792" class="ax" text-anchor="middle">1500</text><text x="1130.0" y="792" class="ax" text-anchor="middle">2000</text>
+  <line x1="150" y1="208.9" x2="1130" y2="208.9" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="1122" y="198.9" class="sm" text-anchor="end">ln(50257) = 10.82:随机猜的起点</text>
+  <rect x="491.0" y="200" width="639.0" height="560" fill="#fff7ed" opacity="0.6"/>
+  <text x="507.0" y="230" class="note" fill="#c2410c">val 不再下降 → 开始背训练集</text>
+  <polyline points="150.0,206.8 199.0,562.7 248.0,599.1 297.0,616.4 346.0,634.7 395.0,650.6 444.0,663.6 493.0,675.5 542.0,685.2 591.0,694.7 640.0,704.8 689.0,712.6 738.0,719.1 787.0,726.3 836.0,730.0 885.0,735.0 934.0,738.5 983.0,740.1 1032.0,742.2 1081.0,743.7 1130.0,744.9" fill="none" stroke="#5685ba" stroke-width="4" stroke-linejoin="round"/>
+  <polyline points="150.0,206.4 199.0,545.7 248.0,577.4 297.0,589.5 346.0,600.3 395.0,610.6 444.0,614.9 493.0,620.9 542.0,617.3 591.0,619.2 640.0,616.7 689.0,614.5 738.0,615.9 787.0,615.7 836.0,612.6 885.0,613.0 934.0,605.1 983.0,608.1 1032.0,604.1 1081.0,599.6 1130.0,598.1" fill="none" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="493.0" cy="620.9" r="9" fill="#c2410c"/>
+  <text x="493.0" y="598.9" class="note" text-anchor="middle">最佳 val 2.73 @ 700</text>
+  <text x="640.0" y="826" class="ax" text-anchor="middle">step</text>
+  <text x="80" y="480.0" class="ax" text-anchor="middle" transform="rotate(-90 80 480.0)">cross-entropy (nats / token)</text>
+  <rect x="900" y="270" width="210" height="88" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="920" y1="300" x2="960" y2="300" stroke="#5685ba" stroke-width="4"/><text x="972" y="307" class="note">train</text>
+  <line x1="920" y1="336" x2="960" y2="336" stroke="#c2410c" stroke-width="4"/><text x="972" y="343" class="note">val</text>
+
+  <rect x="1206" y="146" width="342" height="700" rx="24" fill="#ffffff" filter="url(#shadow)"/>
+  <text x="1236" y="200" class="sm">起点</text>
+  <text x="1236" y="250" class="big">10.87</text>
+  <text x="1236" y="282" class="sm">≈ ln V,初始化健康</text>
+  <line x1="1236" y1="312" x2="1518" y2="312" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="1236" y="354" class="sm">最佳 val loss</text>
+  <text x="1236" y="404" class="big" fill="#c2410c">2.73</text>
+  <text x="1236" y="436" class="sm">第 700 步,保存为 ckpt.pt</text>
+  <line x1="1236" y1="466" x2="1518" y2="466" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="1236" y="508" class="sm">终点 train / val</text>
+  <text x="1236" y="558" class="big">0.30 / 3.18</text>
+  <text x="1236" y="590" class="sm">差距越拉越大 = 过拟合</text>
+  <line x1="1236" y1="620" x2="1518" y2="620" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="1236" y="662" class="H">数据才是瓶颈</text>
+  <text x="1236" y="698" class="note">12 万 token 对 1600 万参数</text>
+  <text x="1236" y="730" class="note">远远不够;GPT-2 用了</text>
+  <text x="1236" y="762" class="note">40GB 的 WebText</text>
+  <text x="1518" y="822" class="sm" text-anchor="end">数据:out/log.csv</text>
+</svg>

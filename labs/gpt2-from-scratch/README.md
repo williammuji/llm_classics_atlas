@@ -23,7 +23,19 @@ GPT-2 124M 有公开的词表、代码和权重，能用同一组输入逐位置
 | `step-05` | 从零训练一个小 GPT | `prepare_data.py`, `train.py` | 单 batch 过拟合;验证集 loss 下降 |
 
 实现过程中踩过的坑与实测数字记在 [`docs/journal.md`](docs/journal.md)。
-配套讲义:[`../../deck/GPT2-From-Scratch-Slides.dc.html`](../../deck/GPT2-From-Scratch-Slides.dc.html)。
+
+## 实测结果(Apple M1 Max)
+
+| 指标 | 数值 |
+|------|------|
+| tokenizer 对拍 | 9 类样本与 HF `tokenizers` 逐 token 一致 |
+| 124M 配置参数量 | 124,439,808(与官方一致) |
+| gpt2-large 对拍 | 最大 \|Δlogit\| = 3.4e-5,argmax 全部一致 |
+| KV cache | 3.7 → 15.3 tok/s(gpt2-large,MPS,256 token prompt,约 4.1×) |
+| 单 batch 过拟合 | 200 步 10.88 → 0.0007 |
+| 从零训练(16.1M 参数,12 万 token 中文笔记) | 最佳 val loss 2.73 @ step 700,之后过拟合 |
+
+配套讲义:[幻灯片](../../deck/GPT2-From-Scratch-Slides.dc.html) · [演讲稿](../../deck/GPT2-From-Scratch-Speaker-Script.dc.html)(放映方式见 [`deck/README.md`](../../deck/README.md))。
 
 ## 环境
 
@@ -50,7 +62,8 @@ python generate.py --model gpt2-large --prompt "The meaning of life is" --max-ne
 python prepare_data.py
 python train.py --overfit-one-batch   # 先做冒烟测试
 python train.py                       # 正式训练
-python generate.py --ckpt out/ckpt.pt --prompt "Transformer 的核心是"
+python generate.py --ckpt out/ckpt.pt --prompt "Transformer 的核心"
+python scripts/plot_loss.py            # 重新生成讲义里的训练曲线
 ```
 
 ## 文件
@@ -63,6 +76,7 @@ gpt2-from-scratch/
 ├── generate.py           # 采样策略 + KV cache + 命令行
 ├── prepare_data.py       # 把 notes/ 切成 train/val token 流
 ├── train.py              # AdamW + warmup/cosine + 梯度裁剪
+├── scripts/              # 下载词表;把训练日志画成讲义 SVG
 ├── tests/                # 每一步的"验收标准"
 ├── docs/journal.md       # 实现日志
 └── data/                 # 词表(下载)与 token 流(生成),均不入库

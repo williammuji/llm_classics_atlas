@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  doc-page:not(:defined){visibility:hidden}
+  body{margin:0;}
+  .ss h2{font-family:'Noto Serif SC',serif;font-size:24px;font-weight:600;margin:34px 0 4px;padding-bottom:8px;border-bottom:2px solid #1a1a1a;}
+  .ss h3{font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;margin:22px 0 2px;}
+  .ss p{font-size:16px;margin:6px 0;}
+  .ss p.aside{font-size:15px;color:#565656;}
+  .ss code{font-family:'IBM Plex Mono',monospace;font-size:14px;background:#f3f4f6;padding:1px 5px;border-radius:3px;}
+  .ss pre{font-family:'IBM Plex Mono',monospace;font-size:13.5px;background:#f6f7f9;border:1px solid rgba(0,0,0,0.1);border-radius:4px;padding:10px 14px;margin:8px 0;white-space:pre-wrap;break-inside:avoid;}
+</style>
+<script src="./doc-page.js"></script>
+</helmet>
+<doc-page margin="0.9in">
+
+<div class="ss" style="font-family:'Noto Sans SC',sans-serif;color:#1a1a1a;line-height:1.75;">
+
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#8a8780;">Speaker Script · 配套演讲稿</div>
+  <h1 style="font-family:'Noto Serif SC',serif;font-size:34px;font-weight:700;line-height:1.2;margin:8px 0 0;">自己实现 GPT-2 · 演讲稿</h1>
+  <p style="font-size:16px;color:#565656;margin:10px 0 0;">配合《自己实现 GPT-2》幻灯片(27 页)使用。代码在 <code>labs/gpt2-from-scratch/</code>,每一步对应一个 git tag。建议时长 45 分钟;如果安排成工作坊,每个 Step 后留 15–30 分钟让大家从上一个 tag 开始自己写。</p>
+
+  <div style="border:1px solid rgba(0,0,0,0.14);border-radius:4px;padding:16px 20px;margin:20px 0 6px;background:#fafafa;break-inside:avoid;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#8a8780;margin-bottom:8px;">开讲前先记住三句话</div>
+    <p style="font-size:16px;margin:0;line-height:1.7;"><strong>① 结构不难</strong>:GPT-2 本体约 160 行,tokenizer 约 170 行。<br><strong>② 难在细节</strong>:转置、GELU 版本、mask、位置偏移、目标错位……很多错误不报错,只会让结果悄悄变差。<br><strong>③ 方法是关键</strong>:每一步先定"怎么证明我写对了",再动手;参考实现只用于对拍。</p>
+    <p style="font-size:15px;color:#565656;margin:10px 0 0;">全程反复问同一个问题:<strong>这一步的验收标准是什么?</strong></p>
+  </div>
+
+  <div style="border:1px solid rgba(0,0,0,0.14);border-radius:4px;padding:16px 20px;margin:14px 0 6px;break-inside:avoid;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#8a8780;margin-bottom:8px;">讲前准备(10 分钟)</div>
+<pre>cd labs/gpt2-from-scratch
+pip install -r requirements.txt
+bash scripts/fetch_gpt2_vocab.sh
+python -m pytest -q                 # 应全部通过;没有权重缓存时 step-03 测试会跳过
+python prepare_data.py              # 生成 data/train.bin, val.bin
+python train.py                     # 可选:现场演示时提前跑好,M1 Max 约 6 分钟</pre>
+    <p class="aside" style="margin:6px 0 0;">现场演示建议准备两个终端:一个跑 <code>pytest</code>,一个跑 <code>generate.py</code>。官方权重从本机 Hugging Face 缓存读取;实测用的是 gpt2-large(774M),四个尺寸结构相同。</p>
+  </div>
+
+  <h2>开场(第 1–5 页 · 约 6 分钟)</h2>
+
+  <h3>P1 · 封面</h3>
+  <p>今天不讲论文,讲一件事:亲手写出一个 GPT-2。从文本怎么变成数字,到模型怎么吐出下一个字,只用 PyTorch 的张量运算。讲完你会发现,每天调用的大模型,最底层就是这一百多行代码。</p>
+
+  <h3>P2 · 缘起</h3>
+  <p>选题灵感来自姚顺宇分享的备考经历:准备 Anthropic 面试时,他参考 Andrej Karpathy 的项目,手写了一个能在 Colab 上训练的小型 GPT。这件事值得每个新人做一遍。读论文让你"看懂",但只有自己写一遍,才会撞上那几十个论文里一笔带过的细节。今天这门课,就是我把这条路完整走了一遍之后的复盘。</p>
+  <p class="aside">出处见 lab README:张小珺访谈视频与 karpathy/nanoGPT。不要替当事人补充访谈里没有说过的细节。</p>
+
+  <h3>P3 · 为什么选 GPT-2</h3>
+  <p>三个理由。<strong>可对拍</strong>:词表、代码、权重全公开,同一句话可以逐位置比较我们和官方实现输出的 logits,这是最硬的验收标准。<strong>是骨架</strong>:今天所有 decoder-only 大模型都是在它身上换零件。<strong>跑得动</strong>:124M 版本笔记本就能推理,缩小配置几分钟就能训练出曲线。</p>
+  <p class="aside">页脚的 GPT-3 125M:同样是 GPT-2 结构,交替使用稠密与局部稀疏注意力,GPT-3 论文用它研究规模与少样本能力。被问到"为什么不选 GPT-3"时可以这么答:它没有公开权重,无法对拍。</p>
+
+  <h3>P4 · 课程地图</h3>
+  <p>这是整门课的地图,也是 git 历史。每一步一个 commit 加一个 tag。请大家盯住右边一列:每一条验收标准都是可以自动跑的测试,不是"看起来对了"。</p>
+
+  <h3>P5 · 工作方式</h3>
+  <p>方法比代码更重要,三条纪律。一,核心代码只依赖 PyTorch,<code>transformers</code> 和 <code>tokenizers</code> 只出现在 <code>tests/</code> 里当标准答案——这就是面试题的约束。二,先写验收测试再写实现,测试红了就停下来查。三,每一步一个 tag,出了问题能回到上一个绿色的点。</p>
+  <p class="aside">现场演示:<code>git log --oneline --decorate</code> 看 6 个 tag;<code>git diff step-02 step-03 --stat</code> 看第 3 步改了哪些文件。</p>
+
+  <h2>Step 01 · Tokenizer(第 6–8 页 · 约 7 分钟)</h2>
+
+  <h3>P6 · 分节:文本 → 数字</h3>
+  <p>抛出问题:怎样用 5 万个 token 覆盖任意语言、任意符号,而且永远不出现 <code>&lt;unk&gt;</code>?答案是在字节层面做 BPE。</p>
+
+  <h3>P7 · BPE 四步(图)</h3>
+  <p>从左往右讲。<strong>预分词</strong>:正则把文本切成"词",BPE 不跨词合并;注意空格归到后一个词的开头。<strong>字节映射</strong>:UTF-8 的 256 个字节各映射成一个可见字符,这就是词表里满屏 <code>Ġ</code> 的来历(空格 0x20 → Ġ)。<strong>合并</strong>:按 merges.txt 的顺序合并相邻 pair。<strong>查表</strong>:得到 id。</p>
+  <p>重点停在第三列:"你"的 3 个字节被切成 <code>ä½</code> 和 <code>ł</code> 两个 token——一个 token 可能只是半个汉字。所以解码时要攒够字节再 decode,逐 token 解码会出现 <code>�</code>。底部数字:我们这份中文笔记 0.92 个字符一个 token;英文大约 4 个字符一个 token。GPT-2 的词表对中文很不友好。</p>
+
+  <h3>P8 · BPE 代码</h3>
+  <p>编码的核心就十几行:每轮在当前词里找 rank 最小的相邻 pair,把它的所有出现合并,直到没有可合并的。最容易混淆的一点:<strong>编码看 rank,训练看频次</strong>。rank 是 merges.txt 的行号;训练 BPE 时才去数语料里哪个 pair 最频繁。<code>tokenizer.py</code> 里的 <code>train_bpe()</code> 就是"数、合并、记下来"重复 N 次。50,257 = 256 个字节 + 50,000 次合并 + 1 个 <code>&lt;|endoftext|&gt;</code>。</p>
+  <p class="aside">验收:9 类样本(英文缩写、首尾空格、数字、中文、emoji、制表与换行、代码、特殊 token、空串)与 HF <code>tokenizers</code> 逐 token 一致,且往返无损。实现时遇到一个工具坑:<code>transformers</code> 5.x 的 <code>GPT2TokenizerFast(vocab_file=…)</code> 返回空列表,于是改用 <code>tokenizers</code> 库按 GPT-2 方式组装参考实现。</p>
+
+  <h2>Step 02 · 模型(第 9–13 页 · 约 10 分钟)</h2>
+
+  <h3>P9 · 分节:约 160 行的 GPT-2</h3>
+  <p>问题:给定前面的 token,怎样算出"下一个 token"的概率分布?</p>
+
+  <h3>P10 · GPT-2 结构(图)</h3>
+  <p>左边是数据流:token embedding 加位置 embedding,过 L 个 block,最后一层 LayerNorm,再乘 embedding 矩阵的转置得到 logits。每个 block 两个子层,都是"先 LN、再子层、再加回残差",这叫 Pre-LN,是 GPT-2 相对 GPT-1 的改动之一,另一个改动是最后加的 <code>ln_f</code>。右边展开一个注意力层的形状变化,建议大家对着形状手推一遍。底部:参数量公式,124,439,808,与官方一致。</p>
+  <p class="aside">命名刻意与 OpenAI / HF 保持一致(<code>wte</code>、<code>h.N.attn.c_attn</code>…),这样 step-03 加载权重几乎是一一对应。</p>
+
+  <h3>P11 · Attention 代码</h3>
+  <p>全片最重要的一页代码。三个点:<code>c_attn</code> 一次矩阵乘同时算出 Q、K、V;<code>view</code> + <code>transpose</code> 把 d 维切成 h 个头,每个头独立做注意力;mask 把未来位置设成负无穷,softmax 后权重为 0。我们故意不用 <code>F.scaled_dot_product_attention</code>:手写才能讲清楚 mask,也给 KV cache 留好接口(<code>past</code> 参数和非方阵 mask)。</p>
+  <p class="aside">验收:改动第 10 个 token 之后的内容,前 10 个位置的 logits 不变(因果性测试)。</p>
+
+  <h3>P12 · 参数与初始化</h3>
+  <p>两个训练前就能做的体检。参数量:用 <code>torch.device("meta")</code> 建模型,只算形状不占内存,瞬间数出 124,439,808。手推一遍:每层 12d²,其中 QKV 3d²、输出投影 d²、MLP 8d²;13d 是各种 bias 和两个 LN。初始化:所有矩阵 N(0, 0.02),残差路径上的 <code>c_proj</code> 再乘 1/√(2L),因为 L 层一共做 2L 次残差相加,不缩放的话方差会累积。体检标准:随机初始化的 loss ≈ ln V。V = 50257 时是 10.82,我们实测 10.87。</p>
+
+  <h3>P13 · 第一个 bug</h3>
+  <p>讲最常见的 bug:忘了把 targets 错开一位。语言模型预测的是下一个 token,y 应该是 x 往后挪一位。如果把输入直接当目标,因为输出层和输入 embedding 共享权重,模型"抄输入"就能把 loss 降下来。测试里量过:正确做法初始 loss 6.91(= ln 1000),错误做法一开始就是 6.17。训练曲线会显得特别顺,其实在学恒等映射。<strong>loss 一开始就低得可疑,先查数据错位。</strong></p>
+  <p>顺带一个小坑:<code>seq[:, 1:]</code> 是非连续张量,<code>.view(-1)</code> 会报错,换成 <code>.reshape(-1)</code>。这两个都是实现时真实遇到的,测试里保留了反例。</p>
+
+  <h2>Step 03 · 官方权重(第 14–16 页 · 约 7 分钟)</h2>
+
+  <h3>P14 · 分节:逐 logit 对拍</h3>
+  <p>整门课最硬的一关。问题:怎样证明我们写的就是 GPT-2,而不只是"一个能跑的 Transformer"?答案:装上 OpenAI 的权重,和官方实现逐 logit 比。</p>
+
+  <h3>P15 · 加载权重</h3>
+  <p>权重文件就是一个"名字 → 张量"的字典。命名一致,所以基本是逐个 copy。只有两件事要处理:一,OpenAI 原版用 TensorFlow 写,线性层叫 Conv1D,权重形状是 (in, out),而 <code>nn.Linear</code> 是 (out, in),四类矩阵要转置。注意 attention 的 <code>c_proj</code> 是方阵,漏转置形状检查抓不到,只有对拍能发现。二,<code>h.N.attn.bias</code> 名字像参数,其实是因果 mask 的 buffer,跳过。另外 <code>lm_head</code> 不在文件里,因为它和 <code>wte</code> 共享。</p>
+
+  <h3>P16 · 对拍结果</h3>
+  <p>用本机缓存的 gpt2-large(7.74 亿参数),同一句英文,与 HF <code>GPT2LMHeadModel</code> 比:<strong>最大 logit 误差 3.4×10⁻⁵</strong>,每个位置的 argmax 完全一致。冒烟:"The capital of France is the city of" 的 top-1 是 Paris,其次 Lyon、Strasbourg。</p>
+  <p>右边五条细节,写错任何一个,误差都会远大于这个数,而且很多错误只看生成结果是发现不了的。这就是为什么要对拍。</p>
+  <p class="aside">如果被问"为什么不是 0":CPU 上两边的矩阵乘顺序和融合方式不同,fp32 累积误差在 1e-5 量级是正常的。实现时还有个小插曲:只写 "The capital of France is" 时 top-1 是 " the",Paris 排第二,所以测试改用了更具体的前缀。</p>
+
+  <h2>Step 04 · 采样与 KV cache(第 17–18 页 · 约 6 分钟)</h2>
+
+  <h3>P17 · 采样策略</h3>
+  <p>自回归生成就是一个循环:喂进序列、取最后一个位置的 logits、选一个 token、拼回去。四种选法:greedy 永远选最大,稳定但容易重复;temperature 调分布的尖锐程度;top-k 只在前 k 个里抽;top-p 保留累计概率刚超过 p 的最小集合。top-p 的边界:判断条件要用"不含自己的累计概率是否已超过 p",否则 p 很小时可能一个候选都不剩。</p>
+  <p class="aside">现场演示:<code>python generate.py --model gpt2-large --prompt "The meaning of life is"</code>,再加 <code>--temperature 0</code> 看 greedy 的重复。</p>
+
+  <h3>P18 · KV cache(图)</h3>
+  <p>直觉:生成第 t 个 token 时,前面所有 token 的 K 和 V 都不会变,算一次就存起来。左边无 cache,每步重算整段;右边有 cache,每步只喂 1 个新 token。代价是两处必须跟着改:mask 不再是方阵,要用 <code>tril(diagonal=T_past)</code>;位置编码要从 T_past 开始。第二处忘了不会报错,只是输出悄悄变差,所以验收要求有无 cache 的 greedy 输出逐 token 相同。</p>
+  <p>实测:gpt2-large,M1 Max MPS,256 token 的 prompt 续写 128 token,cache 关 3.7 tok/s,开 15.3 tok/s,约 4.1 倍。prompt 越长差距越大。</p>
+
+  <h2>Step 05 · 从零训练(第 19–23 页 · 约 8 分钟)</h2>
+
+  <h3>P19 · 分节:从零训练一个小 GPT</h3>
+  <p>不用官方权重,从随机初始化开始。语料挑了本仓库自己的 25 篇中文精读笔记——让模型学写"论文笔记"。</p>
+
+  <h3>P20 · 训练循环的五个零件</h3>
+  <p>取 batch:从 token 流里随机截一段,x、y 错开一位。前向算交叉熵。反向之后梯度裁剪,防止偶发的大梯度把参数打飞。AdamW 只对矩阵做 weight decay,bias 和 LayerNorm 不做。学习率先 warmup 再 cosine。模型 4 层、256 维、4 头、上下文 256,共 16.1M 参数,其中 12.9M 是 embedding——词表 5 万的代价。</p>
+
+  <h3>P21 · 先过拟合一个 batch</h3>
+  <p>正式训练前一定先做冒烟测试:同一个 batch 反复训练,loss 应该迅速接近 0。背不下来说明模型或训练循环有 bug,跑完整训练只是浪费时间。实测 200 步从 10.88 降到 0.0007。</p>
+  <p>真实踩过的坑:第一版用 16×256 的大 batch,200 步后 loss 还在 2.42,断言失败,差点误判成 bug。要背下的 token 多了 16 倍,当然慢。冒烟测试要用小 batch。</p>
+
+  <h3>P22 · 训练曲线(图)</h3>
+  <p>起点 10.87 ≈ ln V,初始化健康。val loss 在第 700 步达到最低 2.73,之后 train 一路降到 0.30,val 回升到 3.18——典型的过拟合。原因很直白:12 万 token 对 1600 万参数,数据太少;GPT-2 训练用了 40GB 的 WebText。这张图本身就是好教材:train 和 val 一定要分开看,checkpoint 要按 val 保存。</p>
+  <p class="aside">如果被问"2.73 算好吗":per-token loss 依赖 tokenizer。中文在这个词表里很多 token 只是半个字,后面的字节很好猜,所以不能和英文模型的 loss 直接比。要比较,换算成每字符:约 2.73 / 0.92 ≈ 2.97 nats。</p>
+
+  <h3>P23 · 生成样例</h3>
+  <p>用第 700 步的 checkpoint,开头"Transformer 的核心",温度 0.8、top-k 50、seed 42。它学会了笔记的格式:列表、加粗字段、小标题;句子还不通顺。注意那个 <code>�</code>:模型是逐字节生成的,一个汉字要连续 3 个字节都对才能拼出来,错了就是非法 UTF-8。这正好呼应 Step 01 的"一个 token 可能只是半个汉字"。</p>
+  <p>对比:同一份模型代码装上官方权重,就能流畅续写英文。代码一样,差别全在规模和数据——这就把我们带回 Scaling Law 那一课。</p>
+  <p class="aside">采样结果和设备有关,换机器后同一个 seed 不保证逐字相同。</p>
+
+  <h2>收束(第 24–27 页 · 约 8 分钟)</h2>
+
+  <h3>P24 · 踩坑清单</h3>
+  <p>把整条路上的坑汇总成一张清单,建议大家自己实现时对照检查。左边四个是"不报错但结果错"的类型,最危险,只有对拍测试能发现;右边四个会报错或表现明显异常,靠单元测试就能抓到。</p>
+
+  <h3>P25 · 从 GPT-2 到今天</h3>
+  <p>GPT-2 是 2019 年的模型。今天的开源大模型换了哪些零件?位置编码换成 RoPE,LayerNorm 换成 RMSNorm,MLP 换成 SwiGLU,注意力用 GQA(或 DeepSeek 的 MLA)压缩 KV cache,线性层普遍去掉 bias,词表扩到 10 万以上、中文效率高得多。骨架没变:embedding、N 个 Pre-Norm block、输出层。对照阅读本仓库的 LLaMA 和 DeepSeek-V3 笔记。</p>
+
+  <h3>P26 · 课后作业</h3>
+  <p>按难度递增。第 1 题最基础:<code>git checkout step-02</code>,不看答案写出权重加载,让对拍测试变绿。第 2–3 题把新零件换进来,重点是自己设计验收标准——换了 RoPE 之后官方权重就不能用了,你拿什么证明写对了?(提示:因果性、KV cache 一致性、单 batch 过拟合这些"性质测试"依然有效。)第 4 题训练中文 BPE,比较 token 数,并想清楚 loss 怎么公平比较。第 5 题扩大数据,看过拟合的拐点往后挪多少。</p>
+
+  <h3>P27 · 收尾</h3>
+  <p>回收一句话:GPT-2 的结构只有一百多行,难的是细节,以及"怎么证明我写对了"。这套先定验收标准、再小步实现的方法,换到任何新模型、新论文上都适用。代码和每一步的 tag 都在仓库里,欢迎大家从 <code>step-00</code> 开始自己走一遍。谢谢。</p>
+
+</div>
+
+</doc-page>
+</x-dc>
+</body>
+</html>

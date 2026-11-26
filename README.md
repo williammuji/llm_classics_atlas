@@ -15,8 +15,9 @@
 | [00-overview/LLM经典论文演进史.md](00-overview/LLM经典论文演进史.md) | 九个阶段与全部 P0 论文卡片 |
 | [00-overview/12周阅读计划.md](00-overview/12周阅读计划.md) | 逐周精读安排与产出清单 |
 | [notes/](notes/) | 19 篇 P0、4 篇 P1 笔记及写作模板 |
+| [自己实现 GPT-2](labs/gpt2-from-scratch/README.md) | 从零实现、训练和验证 GPT-2 的实践课题 |
 | [references/paper_manifest.csv](references/paper_manifest.csv) | P0/P1/P2 论文清单、阶段、链接与阅读状态 |
-| [deck/README.md](deck/README.md) | 37 页 HTML 幻灯片与配套演讲稿的使用说明 |
+| [deck/README.md](deck/README.md) | 两套 HTML 幻灯片(论文演进史 37 页、自己实现 GPT-2 27 页)与配套演讲稿的使用说明 |
 | [slides/README.md](slides/README.md) | Marp 版幻灯片的编辑与导出说明 |
 
 ## 当前内容
@@ -36,6 +37,8 @@ llm_classics_atlas/
 ├── 00-overview/            # 演进史主文档与 12 周阅读计划
 ├── notes/                  # 逐篇论文笔记与模板
 ├── references/             # 论文 manifest
+├── labs/
+│   └── gpt2-from-scratch/  # 自己实现 GPT-2:代码、测试、实现日志;git tag step-00…05
 ├── papers/                 # 本地论文 PDF;仅 .gitkeep 入库
 ├── deck/                   # HTML 幻灯片、演讲稿、运行时与 SVG 图
 │   └── assets/diagrams/    # 16 张讲解图的唯一仓库内图源
@@ -48,6 +51,7 @@ llm_classics_atlas/
 - `papers/*.pdf`:下载的论文原文。
 - `slides/*.pdf`、`slides/*.pptx`:Marp 导出物。
 - `tmp/`:PDF 页面截图等临时文件。
+- `labs/gpt2-from-scratch/data/` 下的官方词表与 token 流、`out/` 下的训练产物。
 
 ## 快速开始
 

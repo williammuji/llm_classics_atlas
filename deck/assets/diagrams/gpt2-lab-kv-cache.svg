@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">KV cache:每步只算一个新 token</title>
+  <desc id="desc">对比无 cache 时每步重算整段注意力与有 cache 时只计算新 token 的一行注意力,说明 mask 与位置编码的偏移,并给出实测加速。</desc>
+  <style>
+    text { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; fill: #141414; }
+    .T { font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 40px; font-weight: 700; }
+    .S { font-size: 22px; fill: #3b4654; }
+    .step { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 17px; letter-spacing: 3px; font-weight: 600; }
+    .H { font-size: 26px; font-weight: 700; }
+    .sm { font-size: 18px; fill: #64748b; }
+    .mono { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 18px; fill: #334155; }
+    .note { font-size: 20px; fill: #334155; }
+    .big { font-family: 'Noto Serif SC', 'Songti SC', serif; font-size: 44px; font-weight: 700; }
+  </style>
+  <defs>
+    <linearGradient id="top" x1="0" x2="1"><stop offset="0" stop-color="#dde1e6"/><stop offset="1" stop-color="#d2d7dd"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#111c28" flood-opacity="0.12"/></filter>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fde8d7"/><line x1="0" y1="0" x2="0" y2="8" stroke="#f0b37e" stroke-width="3"/></pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#f8fafc"/>
+  <rect width="1600" height="124" fill="url(#top)"/>
+  <text x="70" y="64" class="T">Step 04 · KV cache:过去的 K、V 算一次就存起来</text>
+  <text x="72" y="101" class="S">生成第 t 个 token 时,只有它自己的 Q/K/V 是新的 · 结果必须与不用 cache 逐位相同</text>
+
+  <!-- 左:无 cache -->
+  <rect x="52" y="156" width="730" height="520" rx="24" fill="#ffffff" filter="url(#shadow)"/>
+  <text x="84" y="202" class="step" fill="#c2410c">WITHOUT CACHE</text>
+  <text x="84" y="238" class="H">每一步都把整段重新喂进去</text>
+  <text x="84" y="266" class="sm">第 t 步算 t×t 的注意力 → 生成 n 个 token 总计 O(n²) 次 token 前向</text>
+
+  <g transform="translate(110,300)">
+    <text x="150" y="-8" class="sm" text-anchor="middle">第 6 步:6 个 query × 6 个 key</text>
+    <!-- 6x6 grid, lower-tri hatched (recomputed), last row solid -->
+    <g>
+      <rect x="0" y="0" width="300" height="300" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    </g>
+    <g fill="url(#hatch)">
+      <rect x="0" y="0" width="50" height="50"/>
+      <rect x="0" y="50" width="100" height="50"/>
+      <rect x="0" y="100" width="150" height="50"/>
+      <rect x="0" y="150" width="200" height="50"/>
+      <rect x="0" y="200" width="250" height="50"/>
+    </g>
+    <rect x="0" y="250" width="300" height="50" fill="#5685ba"/>
+    <g stroke="#ffffff" stroke-width="2">
+      <line x1="50" y1="0" x2="50" y2="300"/><line x1="100" y1="0" x2="100" y2="300"/><line x1="150" y1="0" x2="150" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="250" y1="0" x2="250" y2="300"/>
+      <line x1="0" y1="50" x2="300" y2="50"/><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="150" x2="300" y2="150"/><line x1="0" y1="200" x2="300" y2="200"/><line x1="0" y1="250" x2="300" y2="250"/>
+    </g>
+  </g>
+  <g transform="translate(450,330)">
+    <rect x="0" y="0" width="28" height="28" fill="url(#hatch)"/><text x="40" y="22" class="note">上一步已经算过,又算一遍</text>
+    <rect x="0" y="48" width="28" height="28" fill="#5685ba"/><text x="40" y="70" class="note">真正需要的只有最后一行</text>
+    <text x="0" y="132" class="mono">model(idx[:, -n_ctx:])</text>
+    <text x="0" y="168" class="sm">输入长度 = 当前整段</text>
+  </g>
+
+  <!-- 右:有 cache -->
+  <rect x="818" y="156" width="730" height="520" rx="24" fill="#ffffff" filter="url(#shadow)"/>
+  <text x="850" y="202" class="step" fill="#5685ba">WITH KV CACHE</text>
+  <text x="850" y="238" class="H">只喂 1 个新 token,K/V 接在缓存后面</text>
+  <text x="850" y="266" class="sm">每层缓存 (B, h, T_past, d/h) 的 K 和 V,每步追加一列</text>
+
+  <g transform="translate(876,300)">
+    <text x="150" y="-8" class="sm" text-anchor="middle">第 6 步:1 个 query × 6 个 key</text>
+    <rect x="0" y="0" width="250" height="40" rx="6" fill="#e5ecf4" stroke="#87a8ce" stroke-width="2"/>
+    <text x="125" y="27" class="mono" text-anchor="middle">cached K (5 列)</text>
+    <rect x="250" y="0" width="50" height="40" rx="6" fill="#ecfdf5" stroke="#7cc8a4" stroke-width="2"/>
+    <text x="275" y="27" class="mono" text-anchor="middle">新</text>
+    <rect x="0" y="60" width="300" height="50" fill="#5685ba"/>
+    <g stroke="#ffffff" stroke-width="2"><line x1="50" y1="60" x2="50" y2="110"/><line x1="100" y1="60" x2="100" y2="110"/><line x1="150" y1="60" x2="150" y2="110"/><line x1="200" y1="60" x2="200" y2="110"/><line x1="250" y1="60" x2="250" y2="110"/></g>
+    <text x="150" y="140" class="sm" text-anchor="middle">注意力只算这一行</text>
+    <rect x="0" y="166" width="322" height="134" rx="12" fill="#eff6ff"/>
+    <text x="18" y="200" class="mono">k = cat([past_k, k], dim=2)</text>
+    <text x="18" y="232" class="mono">v = cat([past_v, v], dim=2)</text>
+    <text x="18" y="264" class="mono">model(idx[:, -1:], past)</text>
+    <text x="18" y="290" class="sm">输入长度 = 1</text>
+  </g>
+  <g transform="translate(1232,330)">
+    <text x="0" y="0" class="H">两处必须跟着改</text>
+    <text x="0" y="44" class="note">① mask 不再是方阵</text>
+    <text x="0" y="74" class="mono">ones(T, T_past+T)</text>
+    <text x="0" y="100" class="mono">  .tril(diagonal=T_past)</text>
+    <text x="0" y="148" class="note">② 位置从 T_past 开始</text>
+    <text x="0" y="178" class="mono">arange(T_past, T_past+T)</text>
+    <text x="0" y="214" class="sm">忘了②不会报错,</text>
+    <text x="0" y="238" class="sm">只是输出悄悄变差</text>
+  </g>
+
+  <!-- 底部 -->
+  <rect x="52" y="700" width="1496" height="140" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="560" y1="724" x2="560" y2="816" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="1060" y1="724" x2="1060" y2="816" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="84" y="740" class="sm">实测 · gpt2-large · M1 Max · 256 prompt + 128 新 token</text>
+  <text x="84" y="800" class="big"><tspan fill="#c2410c">3.7</tspan> → <tspan fill="#5685ba">15.3</tspan> tok/s</text>
+  <text x="592" y="740" class="sm">加速比</text>
+  <text x="592" y="800" class="big">≈ 4.1×</text>
+  <text x="800" y="800" class="note">prompt 越长越明显</text>
+  <text x="1092" y="740" class="sm">验收标准</text>
+  <text x="1092" y="784" class="H">有/无 cache 的 greedy 输出</text>
+  <text x="1092" y="818" class="H">逐 token 完全相同</text>
+
+  <text x="1538" y="872" class="sm" text-anchor="end">实现:labs/gpt2-from-scratch/generate.py · tag step-04</text>
+</svg>
