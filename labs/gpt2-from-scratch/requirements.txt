@@ -5,3 +5,4 @@ regex            # GPT-2 预分词正则需要 \p{L} \p{N}
 safetensors      # 读取 HF 的 model.safetensors
 pytest
 transformers     # 仅测试中作为"标准答案"对拍,核心代码不 import
+tokenizers       # 同上:HF 的 Rust BPE,用来对拍手写 tokenizer

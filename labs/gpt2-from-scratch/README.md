@@ -1,10 +1,15 @@
 # Lab · 自己实现 GPT-2
 
-> 选题灵感:一道"从零写出 GPT-2"的面试题。不调 `transformers`,不抄 nanoGPT,
-> 只用 PyTorch 的张量运算,把 tokenizer → 模型 → 加载官方权重 → 采样 → 训练全程走一遍。
+> 选题灵感来自姚顺宇分享的备考经历。他准备 Anthropic 面试时，参考 Andrej Karpathy 的项目，手写了一个可在 Colab 训练的小型 GPT。[张小珺访谈](https://www.youtube.com/watch?v=Gk_KUg3qED0) · [nanoGPT](https://github.com/karpathy/nanoGPT)
+>
+> 用 PyTorch 的张量运算把 tokenizer → 模型 → 加载官方权重 → 采样 → 训练全程走一遍。`transformers` 用作测试参考。
 
 这个目录既是实现,也是课程。每完成一步就提交一次并打一个 `step-XX` 标签,
 新人可以 `git checkout step-02` 回到任意一步,从那里接着写。
+
+## 为什么选 GPT-2
+
+GPT-2 124M 有公开的词表、代码和权重，能用同一组输入逐位置比较手写实现和参考实现的 logits。训练实验沿用同一套模型代码的缩小配置，从随机初始化跑通。GPT-3 论文也有 125M 的配置，在 GPT-2 的基础上交替使用稠密注意力与局部稀疏注意力，主要研究模型规模与少样本表现的关系。[OpenAI GPT-2 仓库](https://github.com/openai/gpt-2) · [GPT-3 论文](https://arxiv.org/abs/2005.14165)
 
 ## 课程地图
 
